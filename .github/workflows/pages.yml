@@ -40,9 +40,12 @@ jobs:
           # Reads public release metadata; a token with read access to the
           # release repository is needed only while that repository is private.
           GITHUB_TOKEN: ${{ secrets.RELEASE_READ_TOKEN || github.token }}
+      # The deploy is named after the branch the run was started on: main is the
+      # production deployment; any other branch is a preview at
+      # https://<branch>.<project>.pages.dev (production is untouched).
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=${{ github.ref_name }}

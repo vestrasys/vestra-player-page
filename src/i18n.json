@@ -28,7 +28,7 @@
 
     "tour.kicker": "Features",
     "tour.title": "Made to be explored",
-    "tour.lede": "A complete player from the first launch. Then it grows: with plugins from the store, and with AI.",
+    "tour.lede": "Everything you need from the first launch. Add more from the store, or ask the player.",
 
     "os.kicker": "Open source",
     "os.title": "Open from the engine to the store",
@@ -45,7 +45,7 @@
     "os.stores.text": "Sharing plugins doesn't need our approval: anyone can run their own plugin store, even on GitHub, and the player installs and updates from it.",
     "os.stores.link": "Store guide",
 
-    "end.title": "Free, open source, and every feature is yours to shape.",
+    "end.title": "Free and open source. Add what you need, or make your own.",
 
     "pf.title": "All downloads",
     "pf.close": "Close",
@@ -102,7 +102,7 @@
 
     "tour.kicker": "功能",
     "tour.title": "处处都值得一试",
-    "tour.lede": "第一次打开就是完整的播放器。然后它继续成长：靠商城里的插件，也靠 AI。",
+    "tour.lede": "装好就能用。想要更多，去商店装，或者直接问播放器。",
 
     "os.kicker": "开源",
     "os.title": "从引擎到商城，全部开放",
@@ -119,7 +119,7 @@
     "os.stores.text": "分享插件不必经过我们审核：任何人都可以开自己的插件商店，放在 GitHub 上也行，播放器可以从中安装和更新插件。",
     "os.stores.link": "自建指南",
 
-    "end.title": "免费、开源，每个功能都由你决定。",
+    "end.title": "免费开源。需要什么装什么，也能自己做。",
 
     "pf.title": "全部下载",
     "pf.close": "关闭",
@@ -176,7 +176,7 @@
 
     "tour.kicker": "功能",
     "tour.title": "處處都值得一試",
-    "tour.lede": "第一次開啟就是完整的播放器。接著它會繼續成長：靠商店裡的外掛，也靠 AI。",
+    "tour.lede": "裝好就能用。想要更多，去商店裝，或者直接問播放器。",
 
     "os.kicker": "開源",
     "os.title": "從引擎到商店，全部開放",
@@ -193,7 +193,7 @@
     "os.stores.text": "分享外掛不必經過我們審核：任何人都能架設自己的外掛商店，放在 GitHub 上也行，播放器可以從中安裝和更新外掛。",
     "os.stores.link": "自架指南",
 
-    "end.title": "免費、開源，每項功能都由你決定。",
+    "end.title": "免費開源。需要什麼裝什麼，也能自己做。",
 
     "pf.title": "全部下載",
     "pf.close": "關閉",
@@ -250,7 +250,7 @@
 
     "tour.kicker": "機能",
     "tour.title": "触るほど、発見がある",
-    "tour.lede": "初回起動から、完成されたプレーヤー。そこからストアのプラグインと AI で、さらに成長していきます。",
+    "tour.lede": "最初の起動から、必要なものはそろっています。もっと欲しければストアから追加するか、プレーヤーに聞くだけ。",
 
     "os.kicker": "オープンソース",
     "os.title": "エンジンからストアまで、すべてオープン",
@@ -267,7 +267,7 @@
     "os.stores.text": "プラグインの公開に私たちの承認は要りません。誰でも自分のプラグインストアを運営でき（GitHub 上でも可）、プレーヤーはそこからインストールや更新ができます。",
     "os.stores.link": "ストアガイド",
 
-    "end.title": "無料で、オープンソース。どの機能も、あなた好みに。",
+    "end.title": "無料でオープンソース。必要なものを足すのも、自分で作るのも自由。",
 
     "pf.title": "すべてのダウンロード",
     "pf.close": "閉じる",
@@ -324,7 +324,7 @@
 
     "tour.kicker": "기능",
     "tour.title": "써 볼수록 새로운 발견",
-    "tour.lede": "처음 실행할 때부터 완성된 플레이어. 그리고 스토어의 플러그인과 AI로 계속 성장합니다.",
+    "tour.lede": "처음 실행부터 필요한 건 다 있습니다. 더 필요하면 스토어에서 추가하거나, 플레이어에게 물어보세요.",
 
     "os.kicker": "오픈 소스",
     "os.title": "엔진부터 스토어까지, 모두 공개",
@@ -341,7 +341,7 @@
     "os.stores.text": "플러그인 공유에 저희 승인은 필요 없습니다. 누구나 GitHub에서도 자신만의 스토어를 운영할 수 있고, 플레이어는 거기서 설치하고 업데이트합니다.",
     "os.stores.link": "스토어 가이드",
 
-    "end.title": "무료, 오픈 소스, 그리고 모든 기능을 원하는 대로.",
+    "end.title": "무료 오픈 소스. 필요한 걸 더하거나, 직접 만들어 보세요.",
 
     "pf.title": "전체 다운로드",
     "pf.close": "닫기",
@@ -398,7 +398,7 @@
 
     "tour.kicker": "Funktionen",
     "tour.title": "Gemacht zum Entdecken",
-    "tour.lede": "Vom ersten Start an komplett. Dann wächst er: mit Plugins aus dem Store und mit KI.",
+    "tour.lede": "Vom ersten Start an ist alles da. Mehr gibt es im Store, oder fragen Sie einfach den Player.",
 
     "os.kicker": "Open Source",
     "os.title": "Offen von der Engine bis zum Store",
@@ -415,7 +415,7 @@
     "os.stores.text": "Ohne unsere Freigabe: Jeder kann einen eigenen Plugin-Store betreiben, auch auf GitHub, und der Player installiert und aktualisiert daraus.",
     "os.stores.link": "Store-Anleitung",
 
-    "end.title": "Kostenlos, Open Source, und jede Funktion gestalten Sie selbst.",
+    "end.title": "Kostenlos und Open Source. Holen Sie sich, was Sie brauchen, oder bauen Sie es selbst.",
 
     "pf.title": "Alle Downloads",
     "pf.close": "Schließen",
@@ -472,7 +472,7 @@
 
     "tour.kicker": "Funciones",
     "tour.title": "Hecho para explorarlo",
-    "tour.lede": "Completo desde el primer inicio. Luego crece: con complementos de la tienda y con IA.",
+    "tour.lede": "Todo lo que necesitas desde el primer inicio. Añade más desde la tienda o pregúntale al reproductor.",
 
     "os.kicker": "Código abierto",
     "os.title": "Abierto, del motor a la tienda",
@@ -489,7 +489,7 @@
     "os.stores.text": "Sin pedirnos permiso: cualquiera puede crear su tienda de complementos, incluso en GitHub, y el reproductor instala y actualiza desde ahí.",
     "os.stores.link": "Guía de tiendas",
 
-    "end.title": "Gratis, de código abierto, y cada función a tu manera.",
+    "end.title": "Gratis y de código abierto. Añade lo que necesites o crea lo tuyo.",
 
     "pf.title": "Todas las descargas",
     "pf.close": "Cerrar",
@@ -546,7 +546,7 @@
 
     "tour.kicker": "Fonctionnalités",
     "tour.title": "Fait pour être exploré",
-    "tour.lede": "Complet dès le premier lancement. Puis il grandit : avec les plugins du catalogue et l’IA.",
+    "tour.lede": "Tout ce qu’il faut dès le premier lancement. Ajoutez-en d’autres depuis le catalogue, ou demandez au lecteur.",
 
     "os.kicker": "Open source",
     "os.title": "Ouvert, du moteur au catalogue",
@@ -563,7 +563,7 @@
     "os.stores.text": "Pas besoin de notre accord : chacun peut héberger son catalogue de plugins, même sur GitHub, d’où le lecteur installe et met à jour.",
     "os.stores.link": "Guide du catalogue",
 
-    "end.title": "Gratuit, open source, et chaque fonction se façonne à votre goût.",
+    "end.title": "Gratuit et open source. Ajoutez ce qu’il vous faut, ou créez le vôtre.",
 
     "pf.title": "Tous les téléchargements",
     "pf.close": "Fermer",
@@ -620,7 +620,7 @@
 
     "tour.kicker": "Recursos",
     "tour.title": "Feito para ser explorado",
-    "tour.lede": "Completo desde a primeira abertura. Depois cresce: com plugins da loja e com IA.",
+    "tour.lede": "Tudo o que você precisa desde a primeira abertura. Adicione mais pela loja ou pergunte ao player.",
 
     "os.kicker": "Código aberto",
     "os.title": "Aberto do motor à loja",
@@ -637,7 +637,7 @@
     "os.stores.text": "Sem precisar da nossa aprovação: qualquer pessoa pode ter a própria loja de plugins, até no GitHub, e o player instala e atualiza por ela.",
     "os.stores.link": "Guia da loja",
 
-    "end.title": "Gratuito, de código aberto, e cada recurso do seu jeito.",
+    "end.title": "Gratuito e de código aberto. Adicione o que precisar ou crie o seu.",
 
     "pf.title": "Todos os downloads",
     "pf.close": "Fechar",
@@ -694,7 +694,7 @@
 
     "tour.kicker": "Возможности",
     "tour.title": "Создан для открытий",
-    "tour.lede": "Готов с первого запуска, а дальше растёт: с плагинами из магазина и с ИИ.",
+    "tour.lede": "Всё нужное — с первого запуска. Хотите больше — добавьте из магазина или просто спросите плеер.",
 
     "os.kicker": "Открытый код",
     "os.title": "Открыт от движка до магазина",
@@ -711,7 +711,7 @@
     "os.stores.text": "Наше одобрение не нужно: любой может завести свой магазин плагинов, хоть на GitHub, а плеер будет ставить и обновлять плагины оттуда.",
     "os.stores.link": "Как создать магазин",
 
-    "end.title": "Бесплатный, открытый, и каждая функция — по-вашему.",
+    "end.title": "Бесплатный и открытый. Добавьте то, что нужно, или сделайте своё.",
 
     "pf.title": "Все загрузки",
     "pf.close": "Закрыть",

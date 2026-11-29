@@ -12,7 +12,8 @@
 // intermediates>", "font": "<a .ttf for the wipe labels>", "punch"?: false
 // (no punch: for footage that a host scene punches itself, such as the promo
 // video's cards), "out"?: "<result path>", "beats": [ { "id",
-// "dur" (s), "hidden"?, "parts": [...] } ] }. A hidden beat is left out of the
+// "dur" (s), "hidden"?, "punch"?: false (this beat only, e.g. an intermediate that
+// was punched already), "parts": [...] } ] }. A hidden beat is left out of the
 // video (and the page). A beat's parts play in order, hard cuts between them:
 //
 //   { "src", "in", "out", "crop": [x, y, w, h], "speed"?, "fit"? }  a span of a
@@ -21,8 +22,9 @@
 //       takes a crop of any shape instead (a strip that must leave out what is
 //       around it), scaled to that width and centred on black.
 //   { "image", "dur" }        a still (a placeholder frame), the size's pixels
-//   { "wipe": { "a", "b", "crop", "from", "to", "at", "move", "labels"? }, "dur" }
-//       two captures of the same frame, b revealed right of a divider that moves
+//   { "wipe": { "a", "b", "crop", "from", "to", "at", "move", "labels"?, "in"? }, "dur" }
+//       two captures of the same frame (stills, or two videos of the same span,
+//       played from "in" seconds), b revealed right of a divider that moves
 //       from "from" to "to" (fractions of the width) between "at" and
 //       "at" + "move" seconds (cubic-bezier(0.65, 0, 0.35, 1)); labels: [left, right].
 //
@@ -104,7 +106,7 @@ function composeBeat(beat, row) {
   const p = `min(on/${fps}/${PUNCH.dur},1)`;
   const z = `1+${f(zMax - 1)}*(1-pow(2,-10*${p}))`;
   chains.push(`${body}tpad=stop_mode=clone:stop_duration=1,trim=end_frame=${row.frames},setpts=PTS-STARTPTS,` +
-    (punchOn ? `pad=${PW}:${PH}:(ow-iw)/2:(oh-ih)/2:black,zoompan=z='${z}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=${W}x${H}:fps=${fps},` : "") +
+    ((beat.punch ?? punchOn) !== false ? `pad=${PW}:${PH}:(ow-iw)/2:(oh-ih)/2:black,zoompan=z='${z}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=${W}x${H}:fps=${fps},` : "") +
     `trim=end_frame=${row.frames},format=yuv420p[v]`);
   const graph = join(work, `${id}-${beat.id}.filter.txt`);
   writeFileSync(graph, chains.join(";\n"));
@@ -117,9 +119,11 @@ function composeBeat(beat, row) {
 /** Two captures of one frame and a moving divider (4 px brand gradient, 24 px magenta glow). */
 function wipe(w, dur, inputs, out) {
   const [cx, cy, cw, ch] = w.crop;
-  inputs.push("-loop", "1", "-framerate", String(fps), "-t", f(dur), "-i", w.a);
-  inputs.push("-loop", "1", "-framerate", String(fps), "-t", f(dur), "-i", w.b);
+  const video = (path) => /.(mp4|mkv|webm|mov)$/i.test(path);
+  for (const src of [w.a, w.b]) inputs.push(...(video(src) ? [] : ["-loop", "1", "-framerate", String(fps), "-t", f(dur)]), "-i", src);
   const b = countInputs(inputs) - 1, a = b - 1;
+  // A video is cut to the beat's span from "in" and resampled to the beat's rate; a still loops.
+  const span = (src) => (video(src) ? `trim=start=${f(w.in ?? 0)}:duration=${f(dur)},setpts=PTS-STARTPTS,fps=${fps},` : "");
   // Divider position in px: from -> to with cubic-bezier(0.65, 0, 0.35, 1) (approximated by easeInOutCubic).
   const q = `clip((t-${f(w.at)})/${f(w.move)},0,1)`;
   const e = `if(lt(${q},0.5),4*pow(${q},3),1-pow(-2*${q}+2,3)/2)`;
@@ -138,8 +142,8 @@ function wipe(w, dur, inputs, out) {
   const core = `lt(abs(X-${G}),2)`;
   const glowA = `255*0.55*exp(-pow(X-${G},2)/(2*64))`;
   const lines = [
-    `[${a}:v]crop=${cw}:${ch}:${cx}:${cy},scale=${W}:${H}:flags=lanczos,setsar=1,format=rgba[wa]`,
-    `[${b}:v]crop=${cw}:${ch}:${cx}:${cy},scale=${W}:${H}:flags=lanczos,setsar=1,format=rgba,pad=${2 * W}:${H}:0:0:black@0[wbp]`,
+    `[${a}:v]${span(w.a)}crop=${cw}:${ch}:${cx}:${cy},scale=${W}:${H}:flags=lanczos,setsar=1,format=rgba[wa]`,
+    `[${b}:v]${span(w.b)}crop=${cw}:${ch}:${cx}:${cy},scale=${W}:${H}:flags=lanczos,setsar=1,format=rgba,pad=${2 * W}:${H}:0:0:black@0[wbp]`,
     // b from the divider on: the crop window follows the divider, so b's pixels stay where they are.
     `[wbp]crop=${W}:${H}:x='${X}':y=0[wb]`,
     `[wa][wb]overlay=x='${X}':y=0:eval=frame[w1]`,
