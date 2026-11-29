@@ -266,8 +266,8 @@ the before/after wipe) and encoded with a key frame at every beat start:
 
 ```sh
 node scripts/compose-theme.mjs media/themes/store.json     # prints the beat times and the encode line
-npm run encode -- C:/vestra/rec/page-v3/store.mp4 --id theme-store --keyframes 0,4.8333,8.65,13.0333,19.0333,22.8333,26.8333,30.2333,33.2333 \
-  --sm 960x600 --poster-at 22.23 --crf-av1 40 --crf-sm 46 --crf-h264 28 --poster-quality 50
+npm run encode -- C:/vestra/rec/page-v3/store.mp4 --id theme-store --keyframes 0,9.5,15.5,19.3,23.3,26.7,29.7 \
+  --sm 960x600 --poster-at 18.7 --crf-av1 40 --crf-sm 46 --crf-h264 28 --poster-quality 50
 ```
 
 Copy the printed times into the theme's beats in `media/slides.json`.
@@ -287,7 +287,7 @@ which track.mjs does not know, is covered by a pointer parked on it).
 | Theme | Beats | Waiting for |
 | --- | --- | --- |
 | player | Picture (R1), Sound (R2, cropped to the equalizer), Seek preview (R4), Playlist (R5), Command Palette (explainer `palette`: R6 through a camera, "Reset: Picture" outlined, Enter on the whole picture). Subtitles left out (user ruling 2026-11-12: a basic feature) | |
-| store | Clip Export (R52 at 1-1.25x on the clicks in three steps, each ending on the promo callout box held about 1 s: a range marked and + Add, the transition picker and Crossfade, Export Merged; then the merged result through its first crossfade; key frames at the step starts 4.8333 and 8.65), VestraTube (R9: the sidebar with the search and about six result rows, centred on black, `"fit"`; the double-click; then Spring from the middle of the film, R9b), Shader Upscale (a `wipe` of two videos: God Eater at 480p, original and Anime4K A+A Ultra, the promo film's `v27/work/off.mp4` and `on.mp4`), Motion Smoothing (explainer `motion`), Loudness (the meter over Sintel), VestraNES (the composed 2026-11-15 segment, `"punch": false`), outro (`x-outro3` with the Auto Frame tile cut out: six icons and names, "All from the Plugin Store.") | |
+| store | Clip Export (a wordless animation, C:/vestra/marketing/video/page-clip-concepts/build/keep.html rendered with v9/tools/render2.mjs: seven Sintel frames, three kept in pink boxes, the rest greyed and dropped while a counter runs 14:48 to 0:20, the kept frames joined, then the joined Sintel excerpts playing), VestraTube (R9: the sidebar with the search and about six result rows, centred on black, `"fit"`; the double-click; then Spring from the middle of the film, R9b), Shader Upscale (a `wipe` of two videos: God Eater at 480p, original and Anime4K A+A Ultra, the promo film's `v27/work/off.mp4` and `on.mp4`), Motion Smoothing (explainer `motion`), Loudness (the meter over Sintel), VestraNES (the composed 2026-11-15 segment, `"punch": false`), outro (`x-outro3` with the Auto Frame tile cut out: six icons and names, "All from the Plugin Store.") | |
 | ai | Ask Vestra (`x-ask3`, the caption-free render of the promo video v10d's palette ask and its Run), Vestra Player AI (explainer `build`, four captioned steps; Colour Wheels as a before/after) | Highlights hidden until the sound model (R18) |
 
 Explainers (2026-11-12): motion graphics that explain what a feature does, with real frames, real data and real

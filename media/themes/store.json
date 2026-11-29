@@ -1,5 +1,5 @@
 {
-  "$comment": "Theme 02 'It grows with its community' (SPEC 3.4, without VestraBili: user ruling 2026-11-12). Rebuilt 2026-11-12 for readability (user rulings: one idea per beat; explain an effect with motion design outside any player UI). Clip Export and Auto Frame are explainers rendered by the promo's pipeline (C:/vestra/marketing/video/v9/main/explain.html at 1728x1080; real Sintel frames, Sintel's real loudness curve, the real Auto Frame file and R12's after frame). Shader Upscale: Anime4K (Mode A+A, Ultra), a zoomed wipe between two real player captures of one 240p frame of Morevna Episode 3 (CC BY-SA 4.0). VestraTube: R9's sidebar with the search and about six result rows (user ruling 2026-11-12, overrides D8), the pointer's double-click on the Spring row (click ripple), the row selected, 'Opening...' zoomed, then 2.5 s of Spring's girl from the middle of the film (R9b, played through VestraTube in an isolated profile, user ruling 2026-11-12). VestraNES: the existing take. Outro: the five plugin icons with their names and 'All from the Plugin Store.' (replaces the store window). 2026-11-23 (user-approved design, promo v10): NVIDIA Motion Smoothing after Auto Frame, a 4.0 s beat rendered by the promo pipeline (v10/main/explain.html?s=motion at 1728x1080, d=4.0): the same crop of Big Buck Bunny's 6:03 pan side by side, the 30 fps file vs the real fruc_vulkan output (RTX 4070, FFmpeg 9.1), then slowed 4x with a frame rail. 2026-11-27 (owner): one Motion Smoothing tile for both plugins (NVIDIA RTX and AMD Radeon) keeps the NVIDIA segment; Loudness is the meter over Sintel (C:/vestra/rec/page02, player 0.11.5, isolated profile, muted); Silence Skipper is not shown. The outro is x-outro3 (v10/main/explain/explain.js outro3): one row with the seven icons page 02 shows. VestraNES is the 2026-11-15 intermediate (store-vestranes.mp4), since nes-td-cut.mkv is gone. 2026-11-29 (owner, promo v26):  Shader Upscale is the God Eater wipe (Original -> Anime4K A+A Ultra, the label-free v27/work/off.mp4 and on.mp4, 1114x696, divider sweeping across, then the upscaled picture). Auto Frame is removed (beat and footage). Motion Smoothing (NVIDIA, AMD and Apple plugins) is only in this theme. The outro is x-outro3 with the Auto Frame tile cut out and the other six re-centred (C:/vestra/rec/page-v3/outro6.filter.txt -> x-outro6.mp4). VestraNES uses the composed 2026-11-15 segment as is (punch off: it is punched already), since nes-td-cut.mkv is gone. 2026-11-29 (owner review 2): Clip Export is a usage demo from R52 at 1-1.25x on the clicks (dead time 4x or cut) in three steps, each ending on the promo callout box held about 1 s (no text): 1 a range marked and + Add (box: Added and the Collection), 2 the transition picker and Crossfade (box: the transition list), 3 Export Merged (box: the button); then 1.7 s of the merged result through its first crossfade. The page captions each step (beat steps in media/slides.json).",
+  "$comment": "Theme 02 'It grows with its community' (SPEC 3.4, without VestraBili: user ruling 2026-11-12). Rebuilt 2026-11-12 for readability (user rulings: one idea per beat; explain an effect with motion design outside any player UI). Clip Export and Auto Frame are explainers rendered by the promo's pipeline (C:/vestra/marketing/video/v9/main/explain.html at 1728x1080; real Sintel frames, Sintel's real loudness curve, the real Auto Frame file and R12's after frame). Shader Upscale: Anime4K (Mode A+A, Ultra), a zoomed wipe between two real player captures of one 240p frame of Morevna Episode 3 (CC BY-SA 4.0). VestraTube: R9's sidebar with the search and about six result rows (user ruling 2026-11-12, overrides D8), the pointer's double-click on the Spring row (click ripple), the row selected, 'Opening...' zoomed, then 2.5 s of Spring's girl from the middle of the film (R9b, played through VestraTube in an isolated profile, user ruling 2026-11-12). VestraNES: the existing take. Outro: the five plugin icons with their names and 'All from the Plugin Store.' (replaces the store window). 2026-11-23 (user-approved design, promo v10): NVIDIA Motion Smoothing after Auto Frame, a 4.0 s beat rendered by the promo pipeline (v10/main/explain.html?s=motion at 1728x1080, d=4.0): the same crop of Big Buck Bunny's 6:03 pan side by side, the 30 fps file vs the real fruc_vulkan output (RTX 4070, FFmpeg 9.1), then slowed 4x with a frame rail. 2026-11-27 (owner): one Motion Smoothing tile for both plugins (NVIDIA RTX and AMD Radeon) keeps the NVIDIA segment; Loudness is the meter over Sintel (C:/vestra/rec/page02, player 0.11.5, isolated profile, muted); Silence Skipper is not shown. The outro is x-outro3 (v10/main/explain/explain.js outro3): one row with the seven icons page 02 shows. VestraNES is the 2026-11-15 intermediate (store-vestranes.mp4), since nes-td-cut.mkv is gone. 2026-11-29 (owner, promo v26):  Shader Upscale is the God Eater wipe (Original -> Anime4K A+A Ultra, the label-free v27/work/off.mp4 and on.mp4, 1114x696, divider sweeping across, then the upscaled picture). Auto Frame is removed (beat and footage). Motion Smoothing (NVIDIA, AMD and Apple plugins) is only in this theme. The outro is x-outro3 with the Auto Frame tile cut out and the other six re-centred (C:/vestra/rec/page-v3/outro6.filter.txt -> x-outro6.mp4). VestraNES uses the composed 2026-11-15 segment as is (punch off: it is punched already), since nes-td-cut.mkv is gone. 2026-11-29 (owner, concept 2 \"Keep the good parts\"): Clip Export is a wordless animation (page-clip-concepts/build/keep.html, rendered headless with v9/tools/render2.mjs): a strip of seven Sintel frames, three kept ones boxed in pink one by one, the rest greyed and dropped while the counter runs 14:48 -> 0:20, the kept frames joined (seams glow), then the joined video plays (Sintel 3:00.6, 5:19.9, 6:20.6, 1 s each, 0.3 s cross-fades). Replaces the R52 screen demo.",
   "size": [
     1728,
     1080
@@ -10,183 +10,18 @@
   "beats": [
     {
       "id": "clipexport",
-      "dur": 13.03,
+      "dur": 9.5,
       "parts": [
         {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 2.9,
-          "out": 3.8,
-          "speed": 1.25,
-          "crop": [
-            1560,
-            300,
-            1000,
-            625
-          ]
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 3.8,
-          "out": 6.2,
-          "speed": 4,
-          "crop": [
-            1560,
-            300,
-            1000,
-            625
-          ]
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 6.2,
-          "out": 7,
-          "speed": 1.25,
-          "crop": [
-            1560,
-            300,
-            1000,
-            625
-          ]
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 7,
-          "out": 8.4,
-          "speed": 4,
-          "crop": [
-            1560,
-            300,
-            1000,
-            625
-          ]
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 8.4,
-          "out": 9.8,
-          "speed": 1,
-          "crop": [
-            1560,
-            300,
-            1000,
-            625
-          ]
-        },
-        {
-          "callout": {
-            "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-            "at": 9.8,
-            "crop": [
-              1560,
-              300,
-              1000,
-              625
-            ],
-            "box": [
-              790,
-              610,
-              900,
-              250
-            ]
-          },
-          "dur": 1.1
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 40.2,
-          "out": 41.8,
-          "speed": 1.25,
-          "crop": [
-            1560,
-            560,
-            1000,
-            625
-          ]
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 48.8,
-          "out": 50.6,
-          "speed": 1.25,
-          "crop": [
-            1560,
-            560,
-            1000,
-            625
-          ]
-        },
-        {
-          "callout": {
-            "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-            "at": 50.6,
-            "crop": [
-              1560,
-              560,
-              1000,
-              625
-            ],
-            "box": [
-              800,
-              460,
-              895,
-              520
-            ]
-          },
-          "dur": 1.1
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 77.6,
-          "out": 78.3,
-          "speed": 1,
-          "crop": [
-            1560,
-            930,
-            1000,
-            625
-          ]
-        },
-        {
-          "callout": {
-            "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-            "at": 78.3,
-            "crop": [
-              1560,
-              930,
-              1000,
-              625
-            ],
-            "box": [
-              785,
-              790,
-              925,
-              215
-            ]
-          },
-          "dur": 1
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 78.3,
-          "out": 79.3,
-          "speed": 1,
-          "crop": [
-            1560,
-            930,
-            1000,
-            625
-          ]
-        },
-        {
-          "src": "C:/vestra/rec/v16/R52-join-ptr-pad.mkv",
-          "in": 118.9,
-          "out": 120.6,
+          "src": "C:/vestra/marketing/video/page-clip-concepts/build/keep.mp4",
+          "in": 0,
+          "out": 9.5,
           "speed": 1,
           "crop": [
             0,
-            98,
-            2000,
-            1250
+            0,
+            1728,
+            1080
           ]
         }
       ]
