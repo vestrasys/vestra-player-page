@@ -311,7 +311,7 @@
         "ru": "Добавьте то, что нужно"
       },
       "rail": "icons",
-      "duration": 41.2,
+      "duration": 39.9,
       "poster": "media/posters/theme-store.webp",
       "sources": [
         {
@@ -333,7 +333,7 @@
           "id": "clipexport",
           "icon": "media/icons/clipexport.webp",
           "start": 0,
-          "end": 18.4,
+          "end": 17.1,
           "label": {
             "en": "Clip Export",
             "zh-Hans": "片段导出",
@@ -394,8 +394,8 @@
         {
           "id": "vestratube",
           "icon": "media/icons/vestratube.webp",
-          "start": 18.4,
-          "end": 24.4,
+          "start": 17.1,
+          "end": 23.1,
           "label": {
             "en": "VestraTube",
             "zh-Hans": "VestraTube",
@@ -424,8 +424,8 @@
         {
           "id": "shaderupscale",
           "icon": "media/icons/shaderupscale.webp",
-          "start": 24.4,
-          "end": 28.2,
+          "start": 23.1,
+          "end": 26.9,
           "label": {
             "en": "Shader Upscale",
             "zh-Hans": "着色器超分",
@@ -454,8 +454,8 @@
         {
           "id": "nvidiamotion",
           "icon": "media/icons/motion.webp",
-          "start": 28.2,
-          "end": 32.2,
+          "start": 26.9,
+          "end": 30.9,
           "label": {
             "en": "Motion Smoothing",
             "zh-Hans": "超帧",
@@ -484,8 +484,8 @@
         {
           "id": "loudness",
           "icon": "media/icons/loudness.webp",
-          "start": 32.2,
-          "end": 35.6,
+          "start": 30.9,
+          "end": 34.3,
           "label": {
             "en": "Loudness",
             "zh-Hans": "响度计",
@@ -514,8 +514,8 @@
         {
           "id": "vestranes",
           "icon": "media/icons/vestranes.webp",
-          "start": 35.6,
-          "end": 38.6,
+          "start": 34.3,
+          "end": 37.3,
           "label": {
             "en": "VestraNES",
             "zh-Hans": "VestraNES",
@@ -543,8 +543,8 @@
         }
       ],
       "outro": {
-        "start": 38.6,
-        "end": 41.2,
+        "start": 37.3,
+        "end": 39.9,
         "name": {
           "en": "All from the Plugin Store",
           "zh-Hans": "全部来自插件商城",
