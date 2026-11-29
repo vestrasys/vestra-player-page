@@ -311,7 +311,7 @@
         "ru": "Добавьте то, что нужно"
       },
       "rail": "icons",
-      "duration": 29.0333,
+      "duration": 35.8333,
       "poster": "media/posters/theme-store.webp",
       "sources": [
         {
@@ -333,7 +333,7 @@
           "id": "clipexport",
           "icon": "media/icons/clipexport.webp",
           "start": 0,
-          "end": 6.2333,
+          "end": 13.0333,
           "label": {
             "en": "Clip Export",
             "zh-Hans": "片段导出",
@@ -357,13 +357,60 @@
             "fr": "Choisissez les meilleurs moments et réunissez-les en une seule vidéo.",
             "pt-BR": "Escolha os melhores momentos e junte tudo num só vídeo.",
             "ru": "Выберите лучшие моменты и склейте их в одно видео."
-          }
+          },
+          "steps": [
+            {
+              "start": 0,
+              "caption": {
+                "en": "Add the shots you want, even from different videos.",
+                "zh-Hans": "把想要的镜头加进来，不同视频也行。",
+                "zh-Hant": "把想要的鏡頭加進來，不同影片也行。",
+                "ja": "欲しいシーンを追加。別々の動画からでも OK。",
+                "ko": "원하는 장면을 추가하세요. 다른 영상에서 가져와도 됩니다.",
+                "de": "Fügen Sie die gewünschten Szenen hinzu, auch aus verschiedenen Videos.",
+                "es": "Añade las escenas que quieras, aunque sean de videos distintos.",
+                "fr": "Ajoutez les plans que vous voulez, même issus de vidéos différentes.",
+                "pt-BR": "Adicione as cenas que quiser, mesmo de vídeos diferentes.",
+                "ru": "Добавьте нужные фрагменты, даже из разных видео."
+              }
+            },
+            {
+              "start": 4.8333,
+              "caption": {
+                "en": "Pick how the shots blend together.",
+                "zh-Hans": "选择镜头之间怎么过渡。",
+                "zh-Hant": "選擇鏡頭之間怎麼過渡。",
+                "ja": "シーンのつなぎ方を選ぶ。",
+                "ko": "장면이 어떻게 이어질지 고르세요.",
+                "de": "Wählen Sie, wie die Szenen ineinander übergehen.",
+                "es": "Elige cómo se enlazan las escenas.",
+                "fr": "Choisissez comment les plans s’enchaînent.",
+                "pt-BR": "Escolha como as cenas se misturam.",
+                "ru": "Выберите, как фрагменты переходят друг в друга."
+              }
+            },
+            {
+              "start": 8.65,
+              "caption": {
+                "en": "Export them as one video.",
+                "zh-Hans": "导出成一个视频。",
+                "zh-Hant": "匯出成一部影片。",
+                "ja": "1 本の動画として書き出す。",
+                "ko": "하나의 영상으로 내보내세요.",
+                "de": "Exportieren Sie alles als ein Video.",
+                "es": "Expórtalas como un solo video.",
+                "fr": "Exportez-les en une seule vidéo.",
+                "pt-BR": "Exporte tudo como um só vídeo.",
+                "ru": "Экспортируйте их одним видео."
+              }
+            }
+          ]
         },
         {
           "id": "vestratube",
           "icon": "media/icons/vestratube.webp",
-          "start": 6.2333,
-          "end": 12.2333,
+          "start": 13.0333,
+          "end": 19.0333,
           "label": {
             "en": "VestraTube",
             "zh-Hans": "VestraTube",
@@ -392,8 +439,8 @@
         {
           "id": "shaderupscale",
           "icon": "media/icons/shaderupscale.webp",
-          "start": 12.2333,
-          "end": 16.0333,
+          "start": 19.0333,
+          "end": 22.8333,
           "label": {
             "en": "Shader Upscale",
             "zh-Hans": "着色器超分",
@@ -422,8 +469,8 @@
         {
           "id": "nvidiamotion",
           "icon": "media/icons/motion.webp",
-          "start": 16.0333,
-          "end": 20.0333,
+          "start": 22.8333,
+          "end": 26.8333,
           "label": {
             "en": "Motion Smoothing",
             "zh-Hans": "超帧",
@@ -452,8 +499,8 @@
         {
           "id": "loudness",
           "icon": "media/icons/loudness.webp",
-          "start": 20.0333,
-          "end": 23.4333,
+          "start": 26.8333,
+          "end": 30.2333,
           "label": {
             "en": "Loudness",
             "zh-Hans": "响度计",
@@ -482,8 +529,8 @@
         {
           "id": "vestranes",
           "icon": "media/icons/vestranes.webp",
-          "start": 23.4333,
-          "end": 26.4333,
+          "start": 30.2333,
+          "end": 33.2333,
           "label": {
             "en": "VestraNES",
             "zh-Hans": "VestraNES",
@@ -511,8 +558,8 @@
         }
       ],
       "outro": {
-        "start": 26.4333,
-        "end": 29.0333,
+        "start": 33.2333,
+        "end": 35.8333,
         "name": {
           "en": "All from the Plugin Store",
           "zh-Hans": "全部来自插件商城",

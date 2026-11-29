@@ -27,6 +27,11 @@
 //       played from "in" seconds), b revealed right of a divider that moves
 //       from "from" to "to" (fractions of the width) between "at" and
 //       "at" + "move" seconds (cubic-bezier(0.65, 0, 0.35, 1)); labels: [left, right].
+//   { "callout": { "src", "at", "crop", "box": [x, y, w, h] }, "dur" }
+//       the frame of "src" at "at" seconds (cropped and scaled like a src part), held
+//       for "dur": the promo film's callout without its caption. The picture outside
+//       the box dims a little and a rounded brand-gradient box (glowing, 5 px at
+//       1080p) draws itself in around "box" (the size's pixels); no text.
 //
 // Beat lengths are rounded to whole frames; the printed times are the frame
 // times, so they tile the video exactly.
@@ -93,9 +98,11 @@ function composeBeat(beat, row) {
     } else if (p.image) {
       inputs.push("-loop", "1", "-framerate", String(fps), "-t", f(p.dur), "-i", p.image);
       chains.push(`[${countInputs(inputs) - 1}:v]scale=${W}:${H}:flags=lanczos,setsar=1,format=yuv420p[${out}]`);
+    } else if (p.callout) {
+      chains.push(callout(p.callout, p.dur, inputs, out));
     } else if (p.wipe) {
       chains.push(wipe(p.wipe, p.dur, inputs, out));
-    } else fail(`beat "${beat.id}" part ${k}: needs "src", "image" or "wipe"`);
+    } else fail(`beat "${beat.id}" part ${k}: needs "src", "image", "callout" or "wipe"`);
     labels.push(`[${out}]`);
   });
   // Hard cuts between the parts; exactly the beat's frames (the last frame held if a part runs short).
@@ -162,6 +169,53 @@ function wipe(w, dur, inputs, out) {
   }
   lines.push(`[${last}]format=yuv420p[${out}]`);
   return lines.join(";\n");
+}
+
+/** A held frame with the promo callout box drawn in around one area (see the header); no caption. */
+function callout(c, dur, inputs, out) {
+  const [x, y, w, h] = c.box;
+  const [cx0, cy0, cw, ch] = c.crop;
+  const frames = Math.round(dur * fps);
+  inputs.push("-i", c.src);
+  const src = countInputs(inputs) - 1;
+  const k = H / 1080; // the film's callout is drawn at 1080p
+  const R = 20 * k, half = 2.5 * k, sigma = 7 * k;
+  const bx = x + w / 2, by = y + h / 2;
+  // Signed distance to the rounded rectangle (negative inside).
+  const qx = `(abs(X-${f(bx)})-${f(w / 2 - R)})`, qy = `(abs(Y-${f(by)})-${f(h / 2 - R)})`;
+  const d = `(hypot(max(${qx},0),max(${qy},0))+min(max(${qx},${qy}),0)-${f(R)})`;
+  // The film's gradient (#ffd23a #ff7a5c #ff3cc0 #9a46ff #45c0ff) across the box, left to right.
+  const stops = [[0, [255, 210, 58]], [0.2, [255, 122, 92]], [0.45, [255, 60, 192]], [0.72, [154, 70, 255]], [1, [69, 192, 255]]];
+  const u = `clip((X-${f(x)})/${f(w)},0,1)`;
+  const channel = (ci) => {
+    let expr = `${stops.at(-1)[1][ci]}`;
+    for (let i = stops.length - 2; i >= 0; i--) {
+      const [a0, c0] = stops[i], [a1, c1] = stops[i + 1];
+      expr = `if(lt(${u},${a1}),${c0[ci]}+(${c1[ci] - c0[ci]})*(${u}-${a0})/${f(a1 - a0)},${expr})`;
+    }
+    return expr;
+  };
+  const alpha = `255*max(clip(1-(abs(${d})-${f(half)}),0,1),0.55*exp(-pow(abs(${d})-${f(half)},2)/(2*${f(sigma * sigma)})))`;
+  // Draw-in order: the angle around the box's centre, clockwise from its top-left corner.
+  const a0 = Math.atan2(-h / 2, -w / 2);
+  const order = `255*mod(atan2(Y-${f(by)},X-${f(bx)})-(${f(a0)})+4*PI,2*PI)/(2*PI)`;
+  // outExpo over 0.12-0.85 s, as in the film.
+  const P = `if(lte(T,0.12),0,if(gte(T,0.85),1,1-pow(2,-10*(T-0.12)/0.73)))`;
+  const dimA = `if(lte(${d},0),0,128)`;
+  const one = `s=${W}x${H}:r=${fps}:d=${f(1 / fps)}`;
+  return [
+    `[${src}:v]trim=start=${f(c.at)}:duration=${f(2 / fps)},setpts=PTS-STARTPTS,crop=${cw}:${ch}:${cx0}:${cy0},scale=${W}:${H}:flags=lanczos,setsar=1,format=yuv444p,trim=end_frame=1,loop=loop=${frames - 1}:size=1:start=0,setpts=N/${fps}/TB[${out}s]`,
+    // The dim: a still layer faded in over 0.4 s.
+    `color=c=black:${one},format=rgba,geq=r=6:g=4:b=12:a='${dimA}',loop=loop=${frames - 1}:size=1:start=0,setpts=N/${fps}/TB,fade=t=in:st=0:d=0.4:alpha=1[${out}d]`,
+    // The box: gradient colour and stroke alpha (computed once), its alpha revealed in draw-in order.
+    `color=c=black:${one},format=rgba,geq=r='${channel(0)}':g='${channel(1)}':b='${channel(2)}':a='${alpha}',loop=loop=${frames - 1}:size=1:start=0,setpts=N/${fps}/TB,split[${out}c][${out}ca]`,
+    `[${out}ca]alphaextract[${out}sa]`,
+    `color=c=black:${one},format=gray,geq=lum='${order}',loop=loop=${frames - 1}:size=1:start=0,setpts=N/${fps}/TB[${out}o]`,
+    `[${out}sa][${out}o]blend=all_expr='if(lte(B,255*(${P})),A,0)'[${out}m]`,
+    `[${out}c][${out}m]alphamerge[${out}b]`,
+    `[${out}s][${out}d]overlay=format=auto[${out}s1]`,
+    `[${out}s1][${out}b]overlay=format=auto,format=yuv420p[${out}]`,
+  ].join(";\n");
 }
 
 function countInputs(args) {

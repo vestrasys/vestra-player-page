@@ -164,6 +164,9 @@
     const spans = spec.beats.map((b) => [b.start, b.end]);
     if (spec.outro) spans.push([spec.outro.start, spec.outro.end]);
     let current = 0;
+    let step = 0; // the caption step within the current beat ("steps" in media/slides.json)
+    const steps = (k) => spec.beats[k]?.steps;
+    const stepAt = (k, t) => (steps(k) ?? []).reduce((i, s, j) => (t >= s.start - 1e-3 ? j : i), 0);
     let fading = false;
     let swapTimer = 0;
     let active = false;
@@ -176,7 +179,7 @@
     function caption(k) {
       clearTimeout(swapTimer);
       name.textContent = texts[k].name;
-      textEl.textContent = texts[k].text;
+      textEl.textContent = steps(k)?.[step]?.text ?? texts[k].text;
       if (texts[k].fine) textEl.append(" ", Object.assign(document.createElement("small"), { className: "th-fine", textContent: texts[k].fine }));
       cap.classList.remove("out", "in");
       void cap.offsetWidth; // restart the entrance
@@ -193,6 +196,7 @@
     function setBeat(k, animate) {
       if (k === current) return;
       current = k;
+      step = 0;
       const outro = k >= spec.beats.length;
       items.forEach((item, j) => {
         item.toggleAttribute("aria-current", j === k);
@@ -207,6 +211,8 @@
     function onTime(t) {
       const k = beatAt(t);
       if (k !== current) setBeat(k, true);
+      const sp = stepAt(k, t);
+      if (sp !== step) { step = sp; if (!fading) fadeOut(() => caption(current)); }
       const [s, e] = spans[k];
       if (k < items.length) items[k].style.setProperty("--p", Math.max(0, Math.min(1, (t - s) / (e - s))).toFixed(4));
       // The outgoing caption starts fading 60 ms before the boundary.

@@ -203,7 +203,8 @@ function renderPage(lang) {
     // Each theme's beat times (the captions are in the HTML).
     data: JSON.stringify({
       themes: manifest.themes.map((th) => ({
-        beats: th.beats.map((b) => ({ start: b.start, end: b.end })),
+        // Steps: captions that follow one another within a beat (2026-11-29), in this page's language.
+        beats: th.beats.map((b) => ({ start: b.start, end: b.end, ...(b.steps ? { steps: b.steps.map((s) => ({ start: s.start, text: s.caption[lang] })) } : {}) })),
         ...(th.outro ? { outro: { start: th.outro.start, end: th.outro.end } } : {}),
       })),
     }).replace(/</g, "\\u003c"),
@@ -623,6 +624,12 @@ function checkThemes(themes, slideIds) {
       if (beat.icon) files.push(beat.icon);
       if (beat.clip) fail(`${at}: "clip" is no longer supported (the full clips were removed on 2026-11-12)`);
       if (Math.abs(beat.start - t) > frame || !(beat.end > beat.start)) fail(`${at}: starts at ${beat.start} s, expected ${t} s (visible beats tile the video; a hidden beat's span must be cut out of it)`);
+      // "steps": captions shown one after another within the beat; the first starts with it, each later inside it.
+      (beat.steps ?? []).forEach((s, j) => {
+        for (const lang of LANGS) if (!s.caption?.[lang]) fail(`${at} step ${j + 1}: caption needs "${lang}"`);
+        const prev = j ? beat.steps[j - 1].start : null;
+        if (j ? !(s.start > prev && s.start < beat.end) : Math.abs(s.start - beat.start) > frame) fail(`${at} step ${j + 1}: starts at ${s.start} s, outside the beat or out of order`);
+      });
       t = beat.end;
     }
     for (const p of th.more ?? []) {
@@ -935,7 +942,7 @@ function renderThemes(lang) {
             <p class="ch-num" aria-hidden="true">${n(i + 1)}<span>/${n(count)}</span></p><h3 id="theme-${th.id}-title">${escape(L(th.title))}</h3>
           </div>
           <div class="th-live js-only">
-            <p class="th-cap"><b class="th-name">${escape(L(first.label))}</b> <span class="th-text">${escape(L(first.caption))}${fine(first)}</span></p>
+            <p class="th-cap"><b class="th-name">${escape(L(first.label))}</b> <span class="th-text">${escape(L(first.steps?.[0].caption ?? first.caption))}${fine(first)}</span></p>
             <div class="th-rail"><div class="th-items" role="group" aria-label="${escape(L(th.title))}">${items}${more}</div></div>
           </div>
           <div class="th-static">
