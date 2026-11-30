@@ -131,16 +131,16 @@
             "ru": "Изображение"
           },
           "caption": {
-            "en": "Colour, effects and framing, changed while the film plays.",
-            "zh-Hans": "调色、特效、取景，边播边改。",
-            "zh-Hant": "調色、特效、取景，邊播邊調。",
-            "ja": "色調、エフェクト、画角を、再生しながら調整。",
-            "ko": "색감, 효과, 화면 구도를 재생하면서 바로 조정.",
-            "de": "Farbe, Effekte und Bildausschnitt, geändert, während der Film läuft.",
-            "es": "Color, efectos y encuadre, ajustados mientras se reproduce.",
-            "fr": "Couleurs, effets et cadrage, réglés pendant la lecture.",
-            "pt-BR": "Cor, efeitos e enquadramento, ajustados durante a reprodução.",
-            "ru": "Цвет, эффекты и кадрирование меняются прямо во время просмотра."
+            "en": "Change colour, effects and framing while the film plays.",
+            "zh-Hans": "边播边调颜色、特效和画面。",
+            "zh-Hant": "邊播邊調顏色、特效和畫面。",
+            "ja": "再生しながら、色やエフェクト、画角を変えられる。",
+            "ko": "재생 중에 색감, 효과, 화면 구도를 바꿔 보세요.",
+            "de": "Farbe, Effekte und Bildausschnitt ändern, während der Film läuft.",
+            "es": "Cambia el color, los efectos y el encuadre mientras se reproduce.",
+            "fr": "Changez les couleurs, les effets et le cadrage pendant la lecture.",
+            "pt-BR": "Mude cor, efeitos e enquadramento com o filme rodando.",
+            "ru": "Меняйте цвет, эффекты и кадр прямо во время просмотра."
           }
         },
         {
@@ -161,16 +161,16 @@
             "ru": "Звук"
           },
           "caption": {
-            "en": "A ten-band equalizer with presets, and every track and output a click away.",
-            "zh-Hans": "十段均衡器自带预设，音轨和输出设备一点就换。",
-            "zh-Hant": "十段等化器附帶預設，音軌和輸出裝置一鍵切換。",
-            "ja": "プリセット付きの 10 バンドイコライザ。音声トラックも出力デバイスもワンクリックで。",
-            "ko": "프리셋을 갖춘 10밴드 이퀄라이저, 트랙과 출력 장치도 클릭 한 번으로.",
-            "de": "Ein 10-Band-Equalizer mit Voreinstellungen, jede Spur und jedes Ausgabegerät nur einen Klick entfernt.",
-            "es": "Un ecualizador de diez bandas con preajustes, y cada pista y salida a un clic.",
-            "fr": "Un égaliseur dix bandes avec préréglages, et chaque piste ou sortie à portée de clic.",
-            "pt-BR": "Equalizador de dez bandas com predefinições, e cada faixa e saída a um clique.",
-            "ru": "Десятиполосный эквалайзер с пресетами, а любая дорожка и выход — в один клик."
+            "en": "A ten-band equalizer, and every audio track and output a click away.",
+            "zh-Hans": "十段均衡器，音轨和输出设备一点就换。",
+            "zh-Hant": "十段等化器，音軌和輸出裝置一點就換。",
+            "ja": "10 バンドのイコライザー。音声トラックも出力先もワンクリックで切り替え。",
+            "ko": "10밴드 이퀄라이저, 오디오 트랙과 출력 장치도 클릭 한 번으로.",
+            "de": "Ein 10-Band-Equalizer, und jede Tonspur und jedes Ausgabegerät ist nur einen Klick entfernt.",
+            "es": "Un ecualizador de diez bandas, y cada pista de audio y salida a un clic.",
+            "fr": "Un égaliseur dix bandes, et chaque piste audio ou sortie à portée de clic.",
+            "pt-BR": "Equalizador de dez bandas, e cada faixa de áudio e saída a um clique.",
+            "ru": "Десятиполосный эквалайзер, а любая звуковая дорожка и выход — в один клик."
           }
         },
         {
@@ -189,16 +189,16 @@
             "ru": "Двойные субтитры"
           },
           "caption": {
-            "en": "Two subtitle tracks at once, one above the other.",
-            "zh-Hans": "两条字幕同时显示，上下排列。",
-            "zh-Hant": "兩條字幕同時顯示，上下排列。",
-            "ja": "2 つの字幕を上下に並べて同時に表示。",
-            "ko": "두 개의 자막을 위아래로 동시에 표시.",
-            "de": "Zwei Untertitelspuren gleichzeitig, übereinander.",
-            "es": "Dos pistas de subtítulos a la vez, una sobre otra.",
-            "fr": "Deux pistes de sous-titres à la fois, l’une au-dessus de l’autre.",
-            "pt-BR": "Duas faixas de legenda ao mesmo tempo, uma acima da outra.",
-            "ru": "Две дорожки субтитров одновременно, одна над другой."
+            "en": "Two subtitles at once, one above the other.",
+            "zh-Hans": "两条字幕同时显示，一上一下。",
+            "zh-Hant": "兩條字幕同時顯示，一上一下。",
+            "ja": "2 つの字幕を、上下に同時に表示。",
+            "ko": "두 자막을 위아래로 동시에.",
+            "de": "Zwei Untertitel gleichzeitig, übereinander.",
+            "es": "Dos subtítulos a la vez, uno encima del otro.",
+            "fr": "Deux sous-titres à la fois, l’un au-dessus de l’autre.",
+            "pt-BR": "Duas legendas ao mesmo tempo, uma em cima da outra.",
+            "ru": "Две дорожки субтитров сразу, одна над другой."
           },
           "start": 5.6,
           "end": 8.2
@@ -221,16 +221,16 @@
             "ru": "Превью на шкале"
           },
           "caption": {
-            "en": "Hover the seek bar to see where you are going.",
-            "zh-Hans": "鼠标移到进度条上，先看一眼再跳转。",
-            "zh-Hant": "滑鼠移到進度列上，先看一眼再跳轉。",
-            "ja": "シークバーにカーソルを合わせると、移動先が見える。",
-            "ko": "탐색 막대에 마우스를 올려 이동할 장면을 미리 확인.",
+            "en": "Hover over the seek bar to see where you're going.",
+            "zh-Hans": "鼠标放在进度条上就能预览。",
+            "zh-Hant": "滑鼠移到進度列上就能預覽。",
+            "ja": "シークバーにカーソルを合わせるだけでプレビュー。",
+            "ko": "탐색 막대에 마우스를 올리면 미리 볼 수 있어요.",
             "de": "Fahren Sie über die Zeitleiste und sehen Sie, wohin es geht.",
             "es": "Pasa el cursor por la barra de progreso y mira adónde vas.",
             "fr": "Survolez la barre de progression pour voir où vous allez.",
             "pt-BR": "Passe o mouse na barra de progresso e veja para onde vai.",
-            "ru": "Наведите курсор на шкалу и увидите, куда перейдёте."
+            "ru": "Наведите курсор на шкалу — и увидите, куда перейдёте."
           }
         },
         {
@@ -251,16 +251,16 @@
             "ru": "Плейлист"
           },
           "caption": {
-            "en": "Every film gets a thumbnail, made on your own machine.",
-            "zh-Hans": "每部影片都有在本机生成的缩略图。",
-            "zh-Hant": "每部影片都有在本機產生的縮圖。",
-            "ja": "どの動画にも、手元の PC で作るサムネイル付き。",
-            "ko": "모든 영상에 내 컴퓨터에서 만든 썸네일이 붙습니다.",
-            "de": "Jeder Film bekommt ein Vorschaubild, erstellt auf Ihrem eigenen Rechner.",
-            "es": "Cada película tiene su miniatura, generada en tu propio equipo.",
-            "fr": "Chaque film a sa miniature, générée sur votre propre machine.",
-            "pt-BR": "Cada filme ganha uma miniatura, gerada no seu próprio computador.",
-            "ru": "У каждого фильма есть миниатюра, созданная на вашем компьютере."
+            "en": "Every video in the list gets a thumbnail.",
+            "zh-Hans": "列表里每个视频都有缩略图。",
+            "zh-Hant": "清單裡每部影片都有縮圖。",
+            "ja": "リストのどの動画にもサムネイル付き。",
+            "ko": "목록의 모든 영상에 썸네일이 붙습니다.",
+            "de": "Jedes Video in der Liste bekommt ein Vorschaubild.",
+            "es": "Cada video de la lista tiene su miniatura.",
+            "fr": "Chaque vidéo de la liste a sa miniature.",
+            "pt-BR": "Cada vídeo da lista ganha uma miniatura.",
+            "ru": "У каждого видео в списке есть миниатюра."
           }
         },
         {
@@ -281,37 +281,37 @@
             "ru": "Палитра команд"
           },
           "caption": {
-            "en": "Any command is a few letters away.",
-            "zh-Hans": "敲几个字母，什么命令都找得到。",
-            "zh-Hant": "敲幾個字母，什麼命令都找得到。",
-            "ja": "どのコマンドも、数文字打てば見つかる。",
-            "ko": "몇 글자만 입력하면 어떤 명령이든 찾을 수 있습니다.",
-            "de": "Jeder Befehl ist nur ein paar Buchstaben entfernt.",
-            "es": "Cualquier comando está a unas pocas letras.",
-            "fr": "Toute commande se trouve en quelques lettres.",
-            "pt-BR": "Qualquer comando está a poucas letras de distância.",
-            "ru": "Любая команда находится по паре букв."
+            "en": "Type a few letters to find any command.",
+            "zh-Hans": "输入几个字母，就能找到任何命令。",
+            "zh-Hant": "輸入幾個字母，就能找到任何命令。",
+            "ja": "数文字打つだけで、どのコマンドも見つかる。",
+            "ko": "몇 글자만 입력하면 어떤 명령이든 찾을 수 있어요.",
+            "de": "Ein paar Buchstaben tippen, und jeder Befehl ist gefunden.",
+            "es": "Escribe unas pocas letras para encontrar cualquier comando.",
+            "fr": "Tapez quelques lettres pour trouver n’importe quelle commande.",
+            "pt-BR": "Digite algumas letras para achar qualquer comando.",
+            "ru": "Наберите пару букв — и найдёте любую команду."
           }
         }
       ]
     },
     {
       "id": "store",
-      "$comment": "Composed from media/themes/store.json: Clip Export and Auto Frame explainers of 2026-11-12, VestraTube (R9), Shader Upscale (Anime4K wipe of two real player captures), VestraNES, the icons-and-names outro. No VestraBili (user ruling 2026-11-12). 2026-11-23: NVIDIA Motion Smoothing after Auto Frame (18-22 s), the same crop of one pan, the 30 fps file vs the real fruc_vulkan output, then slowed 4x with a frame rail; VestraNES and the outro move 4 s later. 2026-11-27 (owner): one Motion Smoothing tile (18-22 s, the NVIDIA segment; the store has an NVIDIA RTX and an AMD Radeon plugin), Loudness (22-25.4 s, the meter over Sintel), no Silence Skipper; VestraNES and the outro move 3.4 s later. outro.plugins is the store's plugin count for the outro line, since tiles and plugins no longer match one to one.",
+      "$comment": "Composed from media/themes/store.json: Clip Export and Auto Frame explainers of 2026-11-12, VestraTube (R9), Shader Upscale (Anime4K wipe of two real player captures), VestraNES, the icons-and-names outro. No VestraBili (user ruling 2026-11-12). 2026-11-23: NVIDIA Motion Smoothing after Auto Frame (18-22 s), the same crop of one pan, the 30 fps file vs the real fruc_vulkan output, then slowed 4x with a frame rail; VestraNES and the outro move 4 s later. 2026-11-27 (owner): one Motion Smoothing tile (18-22 s, the NVIDIA segment; the store has an NVIDIA RTX and an AMD Radeon plugin), Loudness (22-25.4 s, the meter over Sintel), no Silence Skipper; VestraNES and the outro move 3.4 s later. outro.plugins is the store's plugin count for the outro line, since tiles and plugins no longer match one to one. 2026-11-29 (owner, promo v26): Clip Export is the concept 1e animation (the promo film's three-part join picked, the six transitions with Crossfade chosen, the parts joined, the merged export playing whole; two timed caption steps); Shader Upscale is the God Eater wipe; Auto Frame removed; Motion Smoothing (NVIDIA, AMD and Apple plugins) appears only here; the outro shows six icons. Captions are the owner's final wording.",
       "title": {
-        "en": "It grows with its community",
-        "zh-Hans": "随社区一起成长",
-        "zh-Hant": "隨社群一起成長",
-        "ja": "コミュニティとともに成長",
-        "ko": "커뮤니티와 함께 성장",
-        "de": "Wächst mit der Community",
-        "es": "Crece con su comunidad",
-        "fr": "Porté par sa communauté",
-        "pt-BR": "Cresce com a comunidade",
-        "ru": "Растёт с сообществом"
+        "en": "Add what you need",
+        "zh-Hans": "想要什么，装什么",
+        "zh-Hant": "想要什麼，裝什麼",
+        "ja": "必要なものを、足すだけ",
+        "ko": "필요한 것만 더하세요",
+        "de": "Holen Sie sich, was Sie brauchen",
+        "es": "Añade lo que necesites",
+        "fr": "Ajoutez ce qu’il vous faut",
+        "pt-BR": "Adicione o que precisar",
+        "ru": "Добавьте то, что нужно"
       },
       "rail": "icons",
-      "duration": 31,
+      "duration": 39.9,
       "poster": "media/posters/theme-store.webp",
       "sources": [
         {
@@ -333,7 +333,7 @@
           "id": "clipexport",
           "icon": "media/icons/clipexport.webp",
           "start": 0,
-          "end": 5.6,
+          "end": 17.1,
           "label": {
             "en": "Clip Export",
             "zh-Hans": "片段导出",
@@ -347,23 +347,55 @@
             "ru": "Экспорт клипов"
           },
           "caption": {
-            "en": "Cut a clip, a GIF or a WebP, or let Highlights find the loud moments and join them into one video.",
-            "zh-Hans": "导出片段、GIF 或 WebP；也可以让“高光”找出最热闹的几段，合成一个视频。",
-            "zh-Hant": "匯出片段、GIF 或 WebP；也可以讓「精華」找出最熱鬧的幾段，合成一部影片。",
-            "ja": "クリップ、GIF、WebP を書き出し。「ハイライト」なら盛り上がる場面を見つけて 1 本の動画にまとめます。",
-            "ko": "클립, GIF, WebP로 잘라 내거나, ‘하이라이트’로 소리가 큰 장면을 찾아 하나의 영상으로 이어 붙입니다.",
-            "de": "Clips, GIFs oder WebPs schneiden, oder Highlights die lauten Momente finden und zu einem Video verbinden lassen.",
-            "es": "Corta un clip, un GIF o un WebP, o deja que Destacados encuentre los momentos más intensos y los una en un solo video.",
-            "fr": "Extrayez un clip, un GIF ou un WebP, ou laissez Temps forts repérer les moments intenses et les réunir en une seule vidéo.",
-            "pt-BR": "Corte um clipe, um GIF ou um WebP, ou deixe o Destaques achar os momentos mais animados e juntá-los num só vídeo.",
-            "ru": "Вырезайте клип, GIF или WebP — или пусть «Яркие моменты» найдут самые громкие сцены и соберут их в одно видео."
-          }
+            "en": "Pick the best moments and join them into one video.",
+            "zh-Hans": "挑出精彩片段，拼成一个视频。",
+            "zh-Hant": "挑出精彩片段，拼成一部影片。",
+            "ja": "いいところだけ選んで、1 本の動画につなげる。",
+            "ko": "가장 좋은 장면만 골라 하나의 영상으로 이어 붙이세요.",
+            "de": "Wählen Sie die besten Momente und fügen Sie sie zu einem Video zusammen.",
+            "es": "Elige los mejores momentos y únelos en un solo video.",
+            "fr": "Choisissez les meilleurs moments et réunissez-les en une seule vidéo.",
+            "pt-BR": "Escolha os melhores momentos e junte tudo num só vídeo.",
+            "ru": "Выберите лучшие моменты и склейте их в одно видео."
+          },
+          "steps": [
+            {
+              "start": 0,
+              "caption": {
+                "en": "Add the shots you want, even from different videos.",
+                "zh-Hans": "把想要的镜头加进来，不同视频也行。",
+                "zh-Hant": "把想要的鏡頭加進來，不同影片也行。",
+                "ja": "欲しいシーンを追加。別々の動画からでも OK。",
+                "ko": "원하는 장면을 추가하세요. 다른 영상에서 가져와도 됩니다.",
+                "de": "Fügen Sie die gewünschten Szenen hinzu, auch aus verschiedenen Videos.",
+                "es": "Añade las escenas que quieras, aunque sean de videos distintos.",
+                "fr": "Ajoutez les plans que vous voulez, même issus de vidéos différentes.",
+                "pt-BR": "Adicione as cenas que quiser, mesmo de vídeos diferentes.",
+                "ru": "Добавьте нужные фрагменты, даже из разных видео."
+              }
+            },
+            {
+              "start": 3.85,
+              "caption": {
+                "en": "Pick how they blend, and get one video.",
+                "zh-Hans": "选好过渡效果，拼成一个视频。",
+                "zh-Hant": "選好轉場效果，拼成一部影片。",
+                "ja": "つなぎ方を選べば、1 本の動画のできあがり。",
+                "ko": "전환 효과를 고르면 하나의 영상이 완성됩니다.",
+                "de": "Wählen Sie den Übergang, und Sie bekommen ein Video.",
+                "es": "Elige cómo se enlazan y obtén un solo video.",
+                "fr": "Choisissez les transitions, et obtenez une seule vidéo.",
+                "pt-BR": "Escolha a transição e pronto: um só vídeo.",
+                "ru": "Выберите переход — и получите одно видео."
+              }
+            }
+          ]
         },
         {
           "id": "vestratube",
           "icon": "media/icons/vestratube.webp",
-          "start": 5.6,
-          "end": 11.6,
+          "start": 17.1,
+          "end": 23.1,
           "label": {
             "en": "VestraTube",
             "zh-Hans": "VestraTube",
@@ -377,23 +409,23 @@
             "ru": "VestraTube"
           },
           "caption": {
-            "en": "Search YouTube in the sidebar and play videos right away.",
-            "zh-Hans": "在侧栏搜索 YouTube，点开就播。",
-            "zh-Hant": "在側邊欄搜尋 YouTube，點開就播。",
-            "ja": "サイドバーで YouTube を検索して、すぐに再生。",
-            "ko": "사이드바에서 YouTube를 검색하고 바로 재생.",
-            "de": "YouTube in der Seitenleiste durchsuchen und Videos sofort abspielen.",
-            "es": "Busca en YouTube desde la barra lateral y reproduce videos al instante.",
-            "fr": "Cherchez sur YouTube depuis la barre latérale et lancez les vidéos aussitôt.",
-            "pt-BR": "Pesquise no YouTube pela barra lateral e assista na hora.",
-            "ru": "Ищите на YouTube прямо в боковой панели и сразу смотрите."
+            "en": "Search YouTube and watch it right in the player.",
+            "zh-Hans": "在播放器里直接搜 YouTube、直接看。",
+            "zh-Hant": "在播放器裡直接搜 YouTube、直接看。",
+            "ja": "YouTube をプレーヤーの中で検索して、そのまま見られる。",
+            "ko": "플레이어 안에서 YouTube를 검색하고 바로 보세요.",
+            "de": "YouTube durchsuchen und direkt im Player ansehen.",
+            "es": "Busca en YouTube y míralo directamente en el reproductor.",
+            "fr": "Cherchez sur YouTube et regardez directement dans le lecteur.",
+            "pt-BR": "Pesquise no YouTube e assista direto no player.",
+            "ru": "Ищите на YouTube и смотрите прямо в плеере."
           }
         },
         {
           "id": "shaderupscale",
           "icon": "media/icons/shaderupscale.webp",
-          "start": 11.6,
-          "end": 15,
+          "start": 23.1,
+          "end": 26.9,
           "label": {
             "en": "Shader Upscale",
             "zh-Hans": "着色器超分",
@@ -407,53 +439,23 @@
             "ru": "Шейдерный апскейл"
           },
           "caption": {
-            "en": "Anime4K, FSR and other shaders sharpen the picture on your GPU as it plays.",
-            "zh-Hans": "Anime4K、FSR 等着色器，边播边在显卡上锐化放大。",
-            "zh-Hant": "Anime4K、FSR 等著色器，邊播邊在顯示卡上銳化放大。",
-            "ja": "Anime4K や FSR などのシェーダーが、再生中の映像を GPU で鮮明に。",
-            "ko": "Anime4K, FSR 등 셰이더가 재생 중인 화면을 GPU로 선명하게.",
-            "de": "Anime4K, FSR und andere Shader schärfen das Bild während der Wiedergabe auf Ihrer GPU.",
-            "es": "Anime4K, FSR y otros shaders afinan la imagen en tu GPU mientras se reproduce.",
-            "fr": "Anime4K, FSR et d’autres shaders affinent l’image sur votre GPU pendant la lecture.",
-            "pt-BR": "Anime4K, FSR e outros shaders deixam a imagem mais nítida na sua GPU durante a reprodução.",
-            "ru": "Anime4K, FSR и другие шейдеры повышают чёткость картинки на видеокарте прямо во время просмотра."
-          }
-        },
-        {
-          "id": "autoframe",
-          "icon": "media/icons/autoframe.webp",
-          "start": 15,
-          "end": 18,
-          "label": {
-            "en": "Auto Frame",
-            "zh-Hans": "自动取景",
-            "zh-Hant": "自動取景",
-            "ja": "オートフレーム",
-            "ko": "자동 프레이밍",
-            "de": "Auto-Zuschnitt",
-            "es": "Encuadre automático",
-            "fr": "Cadrage auto",
-            "pt-BR": "Enquadramento automático",
-            "ru": "Автокадрирование"
-          },
-          "caption": {
-            "en": "Crops away the solid border around a picture.",
-            "zh-Hans": "自动裁掉画面四周的纯色边框。",
-            "zh-Hant": "自動裁掉畫面四周的純色邊框。",
-            "ja": "映像のまわりの単色の枠を自動でカット。",
-            "ko": "화면 주변의 단색 테두리를 자동으로 잘라 냅니다.",
-            "de": "Schneidet einfarbige Ränder rund um das Bild weg.",
-            "es": "Recorta el borde de color liso alrededor de la imagen.",
-            "fr": "Supprime la bordure unie autour de l’image.",
-            "pt-BR": "Corta a borda de cor sólida em volta da imagem.",
-            "ru": "Обрезает однотонные поля вокруг изображения."
+            "en": "Makes any video sharper as it plays.",
+            "zh-Hans": "让任何视频边播边变清晰。",
+            "zh-Hant": "讓任何影片邊播邊變清晰。",
+            "ja": "どんな動画も、再生しながらくっきりに。",
+            "ko": "어떤 영상이든 재생하면서 더 선명하게.",
+            "de": "Macht jedes Video schon beim Abspielen schärfer.",
+            "es": "Hace más nítido cualquier video mientras se reproduce.",
+            "fr": "Rend n’importe quelle vidéo plus nette pendant la lecture.",
+            "pt-BR": "Deixa qualquer vídeo mais nítido enquanto ele toca.",
+            "ru": "Делает любое видео чётче прямо во время просмотра."
           }
         },
         {
           "id": "nvidiamotion",
           "icon": "media/icons/motion.webp",
-          "start": 18,
-          "end": 22,
+          "start": 26.9,
+          "end": 30.9,
           "label": {
             "en": "Motion Smoothing",
             "zh-Hans": "超帧",
@@ -467,23 +469,23 @@
             "ru": "Плавность движения"
           },
           "caption": {
-            "en": "Doubles the frame rate with real in-between frames, on an NVIDIA RTX or AMD Radeon GPU.",
-            "zh-Hans": "在 NVIDIA RTX 或 AMD Radeon 显卡上把帧率翻倍，补的是真正的中间帧。",
-            "zh-Hant": "在 NVIDIA RTX 或 AMD Radeon 顯示卡上把幀率翻倍，補的是真正的中間幀。",
-            "ja": "NVIDIA RTX や AMD Radeon の GPU で本物の中間フレームを作り、フレームレートを 2 倍に。",
-            "ko": "NVIDIA RTX 또는 AMD Radeon GPU에서 실제 중간 프레임을 만들어 프레임 속도를 두 배로.",
-            "de": "Verdoppelt die Bildrate mit echten Zwischenbildern, auf einer GPU von NVIDIA RTX oder AMD Radeon.",
-            "es": "Duplica los fotogramas por segundo con fotogramas intermedios reales, en una GPU NVIDIA RTX o AMD Radeon.",
-            "fr": "Double la fréquence d’images avec de vraies images intermédiaires, sur un GPU NVIDIA RTX ou AMD Radeon.",
-            "pt-BR": "Dobra a taxa de quadros com quadros intermediários reais, em uma GPU NVIDIA RTX ou AMD Radeon.",
-            "ru": "Удваивает частоту кадров настоящими промежуточными кадрами на видеокарте NVIDIA RTX или AMD Radeon."
+            "en": "Smoother motion on NVIDIA, AMD and Apple graphics.",
+            "zh-Hans": "画面更流畅，支持 NVIDIA、AMD 和苹果芯片。",
+            "zh-Hant": "畫面更流暢，支援 NVIDIA、AMD 和蘋果晶片。",
+            "ja": "動きがなめらかに。NVIDIA、AMD、Apple のグラフィックスに対応。",
+            "ko": "더 부드러운 움직임. NVIDIA, AMD, Apple 그래픽을 지원합니다.",
+            "de": "Flüssigere Bewegungen auf Grafik von NVIDIA, AMD und Apple.",
+            "es": "Movimiento más fluido con gráficos NVIDIA, AMD y Apple.",
+            "fr": "Des mouvements plus fluides avec les puces graphiques NVIDIA, AMD et Apple.",
+            "pt-BR": "Movimento mais suave com gráficos NVIDIA, AMD e Apple.",
+            "ru": "Более плавное движение на графике NVIDIA, AMD и Apple."
           }
         },
         {
           "id": "loudness",
           "icon": "media/icons/loudness.webp",
-          "start": 22,
-          "end": 25.4,
+          "start": 30.9,
+          "end": 34.3,
           "label": {
             "en": "Loudness",
             "zh-Hans": "响度计",
@@ -497,23 +499,23 @@
             "ru": "Измеритель громкости"
           },
           "caption": {
-            "en": "Measures how loud the film plays, the way broadcasters do (EBU R128).",
-            "zh-Hans": "按广播标准（EBU R128）测量正在播放的影片有多响。",
-            "zh-Hant": "依廣播標準（EBU R128）測量正在播放的影片有多大聲。",
-            "ja": "放送局と同じ方法 (EBU R128) で、再生中の音の大きさを測定。",
-            "ko": "방송사와 같은 방식(EBU R128)으로 재생 중인 영상의 음량을 측정합니다.",
-            "de": "Misst die Lautheit des Films so, wie es der Rundfunk tut (EBU R128).",
-            "es": "Mide la sonoridad de la película como lo hacen las emisoras (EBU R128).",
-            "fr": "Mesure la sonie du film comme le font les diffuseurs (EBU R128).",
-            "pt-BR": "Mede o volume do filme como fazem as emissoras (EBU R128).",
-            "ru": "Измеряет громкость фильма так, как это делают вещатели (EBU R128)."
+            "en": "Shows how loud the film is, moment by moment.",
+            "zh-Hans": "显示影片每一刻有多响。",
+            "zh-Hant": "顯示影片每一刻有多大聲。",
+            "ja": "映画の音の大きさを、刻一刻と表示。",
+            "ko": "영상의 음량을 순간순간 보여 줍니다.",
+            "de": "Zeigt Moment für Moment, wie laut der Film ist.",
+            "es": "Muestra lo fuerte que suena la película, momento a momento.",
+            "fr": "Montre le volume du film, instant après instant.",
+            "pt-BR": "Mostra o volume do filme, momento a momento.",
+            "ru": "Показывает громкость фильма в каждый момент."
           }
         },
         {
           "id": "vestranes",
           "icon": "media/icons/vestranes.webp",
-          "start": 25.4,
-          "end": 28.4,
+          "start": 34.3,
+          "end": 37.3,
           "label": {
             "en": "VestraNES",
             "zh-Hans": "VestraNES",
@@ -527,22 +529,22 @@
             "ru": "VestraNES"
           },
           "caption": {
-            "en": "Even games: a plugin can be a whole emulator.",
-            "zh-Hans": "还能玩游戏：插件甚至可以是一个完整的模拟器。",
-            "zh-Hant": "還能玩遊戲：外掛甚至可以是一個完整的模擬器。",
-            "ja": "ゲームだって遊べる。プラグインはエミュレーターにもなります。",
-            "ko": "게임까지: 플러그인 하나가 완전한 에뮬레이터가 될 수도 있습니다.",
-            "de": "Sogar Spiele: Ein Plugin kann ein ganzer Emulator sein.",
-            "es": "Incluso juegos: un complemento puede ser un emulador completo.",
-            "fr": "Même des jeux : un plugin peut être un émulateur complet.",
-            "pt-BR": "Até jogos: um plugin pode ser um emulador inteiro.",
-            "ru": "Даже игры: плагин может быть целым эмулятором."
+            "en": "Play NES games right in the player.",
+            "zh-Hans": "在播放器里直接玩 NES 游戏。",
+            "zh-Hant": "在播放器裡直接玩 NES 遊戲。",
+            "ja": "NES のゲームを、プレーヤーでそのまま遊べる。",
+            "ko": "플레이어에서 바로 NES 게임을 즐기세요.",
+            "de": "NES-Spiele direkt im Player spielen.",
+            "es": "Juega a juegos de NES directamente en el reproductor.",
+            "fr": "Jouez à des jeux NES directement dans le lecteur.",
+            "pt-BR": "Jogue games de NES direto no player.",
+            "ru": "Играйте в игры NES прямо в плеере."
           }
         }
       ],
       "outro": {
-        "start": 28.4,
-        "end": 31,
+        "start": 37.3,
+        "end": 39.9,
         "name": {
           "en": "All from the Plugin Store",
           "zh-Hans": "全部来自插件商城",
@@ -567,26 +569,26 @@
           "pt-BR": "{n} plugins hoje, todos de código aberto. O próximo pode ser o seu.",
           "ru": "Плагинов сейчас: {n}, и у всех открытый код. Следующий может быть вашим."
         },
-        "plugins": 7
+        "plugins": 10
       }
     },
     {
       "id": "ai",
-      "$comment": "Composed from media/themes/ai.json: explainers of 2026-11-12 (R15 through a camera and the sentence-to-command flow; real player captures of AI Upscaling off and on; Vestra Player AI in five captioned steps). Highlights waits for the sound model (R18): hidden, and absent from the video. 2026-11-23: Ask Vestra turns on NVIDIA Motion Smoothing and the comparison follows (replaces AI Upscaling).",
+      "$comment": "Composed from media/themes/ai.json: explainers of 2026-11-12 (R15 through a camera and the sentence-to-command flow; real player captures of AI Upscaling off and on; Vestra Player AI in five captioned steps). Highlights waits for the sound model (R18): hidden, and absent from the video. 2026-11-23: Ask Vestra turns on NVIDIA Motion Smoothing and the comparison follows (replaces AI Upscaling). 2026-11-29 (owner): the Motion Smoothing beat and its footage are cut (Motion Smoothing is only in the store theme); Ask Vestra, then Vestra Player AI.",
       "title": {
-        "en": "And with AI",
-        "zh-Hans": "也随 AI 一起成长",
-        "zh-Hant": "也隨 AI 一起成長",
-        "ja": "そして AI とともに",
-        "ko": "그리고 AI와 함께",
-        "de": "Und mit KI",
-        "es": "Y con IA",
-        "fr": "Et avec l’IA",
-        "pt-BR": "E com IA",
-        "ru": "И вместе с ИИ"
+        "en": "Ask the player",
+        "zh-Hans": "直接问播放器",
+        "zh-Hant": "直接問播放器",
+        "ja": "プレーヤーに聞くだけ",
+        "ko": "플레이어에게 물어보세요",
+        "de": "Fragen Sie einfach den Player",
+        "es": "Pregúntale al reproductor",
+        "fr": "Demandez au lecteur",
+        "pt-BR": "Pergunte ao player",
+        "ru": "Просто спросите плеер"
       },
       "rail": "chips",
-      "duration": 16.8,
+      "duration": 12,
       "poster": "media/posters/theme-ai.webp",
       "sources": [
         {
@@ -622,16 +624,16 @@
             "ru": "Ask Vestra"
           },
           "caption": {
-            "en": "Say it in your own words in the Command Palette, and it runs the player's commands.",
-            "zh-Hans": "在命令面板里用自己的话说，它来执行播放器的命令。",
-            "zh-Hant": "在命令面板裡用自己的話說，它來執行播放器的命令。",
-            "ja": "コマンドパレットに自分の言葉で入力すれば、プレーヤーのコマンドを実行してくれます。",
-            "ko": "명령 팔레트에 평소 말투로 입력하면 플레이어 명령을 대신 실행합니다.",
-            "de": "Sagen Sie es in der Befehlspalette mit eigenen Worten, und Vestra führt die Befehle des Players aus.",
-            "es": "Dilo con tus propias palabras en la Paleta de comandos y ejecutará los comandos del reproductor.",
-            "fr": "Dites-le avec vos mots dans la Palette de commandes, et il exécute les commandes du lecteur.",
-            "pt-BR": "Diga com suas palavras na Paleta de comandos, e ele executa os comandos do player.",
-            "ru": "Скажите своими словами в палитре команд, и он выполнит команды плеера."
+            "en": "Don't know where a setting is? Just ask the player.",
+            "zh-Hans": "不知道设置在哪？直接问播放器。",
+            "zh-Hant": "不知道設定在哪？直接問播放器。",
+            "ja": "設定の場所がわからない？ プレーヤーに聞くだけ。",
+            "ko": "설정이 어디 있는지 모르겠다면? 플레이어에게 물어보세요.",
+            "de": "Sie wissen nicht, wo eine Einstellung ist? Fragen Sie einfach den Player.",
+            "es": "¿No sabes dónde está un ajuste? Pregúntale al reproductor.",
+            "fr": "Vous ne trouvez pas un réglage ? Demandez simplement au lecteur.",
+            "pt-BR": "Não sabe onde fica uma configuração? É só perguntar ao player.",
+            "ru": "Не знаете, где настройка? Просто спросите плеер."
           },
           "fine": {
             "en": "Uses your own AI key.",
@@ -647,52 +649,10 @@
           }
         },
         {
-          "id": "motion",
-          "glyph": "motion",
-          "start": 4.8,
-          "end": 9.6,
-          "label": {
-            "en": "Motion Smoothing",
-            "zh-Hans": "超帧",
-            "zh-Hant": "補幀",
-            "ja": "フレーム補間",
-            "ko": "모션 스무딩",
-            "de": "Bewegungsglättung",
-            "es": "Suavizado de movimiento",
-            "fr": "Lissage des mouvements",
-            "pt-BR": "Suavização de movimento",
-            "ru": "Плавность движения"
-          },
-          "caption": {
-            "en": "Asked once, it doubles the frame rate with real in-between frames, made by your GPU.",
-            "zh-Hans": "说一句，它就用显卡补出真正的中间帧，把帧率翻倍。",
-            "zh-Hant": "說一句，它就用顯示卡補出真正的中間幀，幀率翻倍。",
-            "ja": "ひと言頼めば、GPU が本物の中間フレームを作り、フレームレートを 2 倍に。",
-            "ko": "한 번만 요청하면 GPU가 실제 중간 프레임을 만들어 프레임 속도를 두 배로 높입니다.",
-            "de": "Ein Satz genügt, und Ihre GPU verdoppelt die Bildrate mit echten Zwischenbildern.",
-            "es": "Pídelo una vez y tu GPU duplica los FPS con fotogramas intermedios reales.",
-            "fr": "Une demande, et votre GPU double la cadence avec de vraies images intermédiaires.",
-            "pt-BR": "Basta pedir uma vez: sua GPU dobra a taxa de quadros com quadros intermediários reais.",
-            "ru": "Одна просьба, и видеокарта удваивает частоту кадров настоящими промежуточными кадрами."
-          },
-          "fine": {
-            "en": "Windows, NVIDIA RTX 30+ or AMD Radeon.",
-            "zh-Hans": "Windows，NVIDIA RTX 30 系列以上或 AMD Radeon 显卡。",
-            "zh-Hant": "Windows，NVIDIA RTX 30 系列以上或 AMD Radeon。",
-            "ja": "Windows、NVIDIA RTX 30 シリーズ以降または AMD Radeon。",
-            "ko": "Windows, NVIDIA RTX 30 시리즈 이상 또는 AMD Radeon.",
-            "de": "Windows, NVIDIA RTX 30 oder neuer oder AMD Radeon.",
-            "es": "Windows, NVIDIA RTX 30 o posterior, o AMD Radeon.",
-            "fr": "Windows, NVIDIA RTX 30 ou plus récent, ou AMD Radeon.",
-            "pt-BR": "Windows, NVIDIA RTX 30 ou superior, ou AMD Radeon.",
-            "ru": "Windows, NVIDIA RTX 30 и новее или AMD Radeon."
-          }
-        },
-        {
           "id": "build",
           "glyph": "build",
-          "start": 9.6,
-          "end": 16.8,
+          "start": 4.8,
+          "end": 12,
           "label": {
             "en": "Vestra Player AI",
             "zh-Hans": "Vestra Player AI",
@@ -706,16 +666,16 @@
             "ru": "Vestra Player AI"
           },
           "caption": {
-            "en": "Describe a plugin; it writes it, tests it, and one click installs it.",
-            "zh-Hans": "说出想要的插件，它写好、测试，一键装上。",
-            "zh-Hant": "說出想要的外掛，它寫好、測試，一鍵裝上。",
-            "ja": "欲しいプラグインを説明すれば、書いてテストし、ワンクリックでインストール。",
-            "ko": "원하는 플러그인을 설명하면 코드를 작성하고 테스트한 뒤, 클릭 한 번으로 설치합니다.",
-            "de": "Beschreiben Sie ein Plugin: Es wird geschrieben, getestet und mit einem Klick installiert.",
-            "es": "Describe un complemento: lo escribe, lo prueba y se instala con un clic.",
-            "fr": "Décrivez un plugin : il l’écrit, le teste, et un clic suffit pour l’installer.",
-            "pt-BR": "Descreva um plugin: ele escreve, testa e instala com um clique.",
-            "ru": "Опишите плагин, и он его напишет, протестирует и установит в один клик."
+            "en": "Describe the plugin you want. The AI builds it, checks it works, and installs it in one click.",
+            "zh-Hans": "说出你想要的插件，AI 帮你做好、测好，一键装上。",
+            "zh-Hant": "說出你想要的外掛，AI 幫你做好、測好，一鍵裝上。",
+            "ja": "欲しいプラグインを伝えるだけ。AI が作って動作を確かめ、ワンクリックでインストール。",
+            "ko": "원하는 플러그인을 말해 보세요. AI가 만들고, 잘 작동하는지 확인하고, 클릭 한 번으로 설치합니다.",
+            "de": "Beschreiben Sie das Plugin, das Sie möchten. Die KI baut es, prüft, ob es funktioniert, und installiert es mit einem Klick.",
+            "es": "Describe el complemento que quieres. La IA lo crea, comprueba que funciona y lo instala con un clic.",
+            "fr": "Décrivez le plugin que vous voulez. L’IA le crée, vérifie qu’il fonctionne et l’installe en un clic.",
+            "pt-BR": "Descreva o plugin que você quer. A IA cria, confere se funciona e instala com um clique.",
+            "ru": "Опишите нужный плагин. ИИ создаст его, проверит, что он работает, и установит в один клик."
           },
           "fine": {
             "en": "Uses your own AI key.",
@@ -747,16 +707,16 @@
             "ru": "Яркие моменты"
           },
           "caption": {
-            "en": "Clip Export listens for laughter and applause on your own computer and suggests the moments to keep. You choose what to export.",
-            "zh-Hans": "片段导出在本机听出笑声和掌声，把值得留下的片段列给你。导出什么，由你决定。",
-            "zh-Hant": "片段匯出在本機聽出笑聲和掌聲，把值得留下的片段列給你。匯出什麼，由你決定。",
-            "ja": "クリップ書き出しが笑い声や拍手を手元の PC で聞き取り、残したい場面を提案します。何を書き出すかはあなたが決められます。",
-            "ko": "클립 내보내기가 내 컴퓨터에서 웃음소리와 박수 소리를 찾아 남길 만한 장면을 추천합니다. 무엇을 내보낼지는 직접 고르세요.",
-            "de": "Clip-Export erkennt Lachen und Applaus direkt auf Ihrem Computer und schlägt die Momente vor, die sich lohnen. Was exportiert wird, entscheiden Sie.",
-            "es": "Exportar clips detecta risas y aplausos en tu propio equipo y te sugiere los momentos que vale la pena guardar. Tú eliges qué exportar.",
-            "fr": "Export d’extraits repère les rires et les applaudissements sur votre ordinateur et suggère les moments à garder. Vous choisissez ce qui est exporté.",
-            "pt-BR": "O Exportar clipes identifica risadas e aplausos no seu próprio computador e sugere os momentos para guardar. Você escolhe o que exportar.",
-            "ru": "Экспорт клипов прямо на вашем компьютере распознаёт смех и аплодисменты и предлагает моменты, которые стоит сохранить. Что экспортировать, решаете вы."
+            "en": "Finds the laughs and applause for you. You choose what to keep.",
+            "zh-Hans": "自动找出笑声和掌声的片段，留哪段由你定。",
+            "zh-Hant": "自動找出笑聲和掌聲的片段，留哪段由你決定。",
+            "ja": "笑い声や拍手の場面を自動で見つけます。残すかどうかはあなた次第。",
+            "ko": "웃음과 박수가 터진 장면을 찾아 줍니다. 무엇을 남길지는 직접 고르세요.",
+            "de": "Findet die Lacher und den Applaus für Sie. Was bleibt, entscheiden Sie.",
+            "es": "Encuentra las risas y los aplausos por ti. Tú eliges qué conservar.",
+            "fr": "Repère pour vous les rires et les applaudissements. Vous choisissez ce que vous gardez.",
+            "pt-BR": "Encontra as risadas e os aplausos para você. Você escolhe o que fica.",
+            "ru": "Сам находит смех и аплодисменты. Что оставить — решаете вы."
           }
         }
       ]

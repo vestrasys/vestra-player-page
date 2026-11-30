@@ -237,7 +237,7 @@ into `media/slides.json`. Replacing one item is one command plus that edit.
   `glyph` from `GLYPHS` in `scripts/build.mjs`), `duration`, `poster`
   and `sources` (a `"media": "(max-width: 640px)"` source first, for
   phones), and `beats`: `id`, `start`, `end`, `label`, `caption`, optional
-  `fine` (fine print) and `clip` (a slide id). An optional `outro`
+  `fine` (fine print), `steps` (captions that follow one another within the beat: `start` and `caption` each, the first at the beat's start; the beat's own caption is the one in the list) and `clip` (a slide id). An optional `outro`
   (`start`, `end`, `name`, `caption`; `{n}` is the number of visible
   beats in words) lights every icon. `"hidden": true` leaves a beat out;
   its span must then be cut out of the video too. The build fails unless the
@@ -266,8 +266,8 @@ the before/after wipe) and encoded with a key frame at every beat start:
 
 ```sh
 node scripts/compose-theme.mjs media/themes/store.json     # prints the beat times and the encode line
-npm run encode -- C:/vestra/rec/page-v2/store.mp4 --id theme-store --keyframes 0,5.6,8.8,12.2,15.2,18.2 \
-  --sm 960x600 --poster-at 11.0 --crf-av1 46 --crf-sm 50 --crf-h264 28 --poster-quality 50
+npm run encode -- C:/vestra/rec/page-v3/store.mp4 --id theme-store --keyframes 0,3.85,17.1,23.1,26.9,30.9,34.3,37.3 \
+  --sm 960x600 --poster-at 26.3 --crf-av1 40 --crf-sm 46 --crf-h264 28 --poster-quality 50
 ```
 
 Copy the printed times into the theme's beats in `media/slides.json`.
@@ -287,8 +287,8 @@ which track.mjs does not know, is covered by a pointer parked on it).
 | Theme | Beats | Waiting for |
 | --- | --- | --- |
 | player | Picture (R1), Sound (R2, cropped to the equalizer), Seek preview (R4), Playlist (R5), Command Palette (explainer `palette`: R6 through a camera, "Reset: Picture" outlined, Enter on the whole picture). Subtitles left out (user ruling 2026-11-12: a basic feature) | |
-| store | Clip Export (explainers `gif` and `reel`), VestraTube (R9: the sidebar with the search and about six result rows, centred on black, `"fit"`; the double-click; then 3.4 s of Spring from the middle of the film, R9b), Shader Upscale (explainer `shader`: Anime4K A+A off and on, two player captures of one frame of Morevna Episode 3 at 426x240), Auto Frame (explainer `autoframe`), VestraNES (`nes-td-cut`), outro (explainer `outro`: the five icons and names, "All from the Plugin Store.") | |
-| ai | Ask Vestra (explainer `ask`: R15b through a camera, the sentence turned into the command), AI Upscaling (explainer `vsr`: AI Upscaling off and on, two player captures of the Caminandes 2 360p frame the Ask take R15b ends on), Vestra Player AI (explainer `build`, four captioned steps; Colour Wheels as a before/after) | Highlights hidden until the sound model (R18) |
+| store | Clip Export (an animation, C:/vestra/marketing/video/page-clip-concepts/build1f/join.html rendered with v9/tools/render2.mjs: the promo film's three-part join (R52, Sintel) picked on the film's bar, the six transitions, Crossfade highlighted, the parts joined, then R52's playback of the merged export, whole; on-screen copy by the owner; two caption steps at 0 and 3.85 s), VestraTube (R9: the sidebar with the search and about six result rows, centred on black, `"fit"`; the double-click; then Spring from the middle of the film, R9b), Shader Upscale (a `wipe` of two videos: God Eater at 480p, original and Anime4K A+A Ultra, the promo film's `v27/work/off.mp4` and `on.mp4`), Motion Smoothing (explainer `motion`), Loudness (the meter over Sintel), VestraNES (the composed 2026-11-15 segment, `"punch": false`), outro (`x-outro3` with the Auto Frame tile cut out: six icons and names, "All from the Plugin Store.") | |
+| ai | Ask Vestra (`x-ask3`, the caption-free render of the promo video v10d's palette ask and its Run), Vestra Player AI (explainer `build`, four captioned steps; Colour Wheels as a before/after) | Highlights hidden until the sound model (R18) |
 
 Explainers (2026-11-12): motion graphics that explain what a feature does, with real frames, real data and real
 player captures inside and no drawn player UI. They are the promo video's `main/explain.html` scenes
@@ -465,7 +465,9 @@ Recordings:
 Not deployed yet. `.github/workflows/pages.yml` is prepared but disabled: it
 runs only by hand and only when the repository variable
 `PAGES_DEPLOY_ENABLED` is `true`. The comments in the file list the secrets
-and variables it needs. Cloudflare Pages can also build the site itself:
+and variables it needs. The deployment takes the name of the branch the run
+was started on: a run on `main` deploys production, a run on any other branch
+a preview at `https://<branch>.<project>.pages.dev`. Cloudflare Pages can also build the site itself:
 build command `npm run build`, output directory `dist`, and `GITHUB_TOKEN`
 as an environment variable if needed. `public/_headers` sets the Content
 Security Policy and caching; the page loads nothing from other hosts and sets
