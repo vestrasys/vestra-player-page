@@ -36,6 +36,7 @@ The build prints the size of the HTML, CSS and JS and fails above 150 KiB
 | Path | Contents |
 | --- | --- |
 | `src/index.html` | Page template: `{{t:key}}` text, `{{h:key}}` HTML text, `{{var:…}}` values, `{{slot:…}}` sections rendered by the build |
+| `src/404.html` | The not-found page template (`nf.*` strings), written as `404.html` in every language's folder |
 | `src/i18n.json` | Every string, in each of the ten languages (the build fails if a string is missing in one); the build renders one page per language |
 | `src/styles.css`, `src/main.js` | Styles and the page script (language, download buttons, platforms dialog, playing windows, stage parallax, plugin filter) |
 | `media/slides.json` | The hero stage, the feature themes (copy, beat times, posters, video sources); the full clips were removed on 2026-11-12 |
@@ -84,7 +85,18 @@ their alternates (`lastmod`: the later of the release date and the last
 commit), absolute `og:image` and structured data (`@graph`: the Organization,
 the WebSite and the SoftwareApplication, linked by `@id`), and `dist/llms.txt`
 (https://llmstxt.org): the page's facts, features and links as Markdown for
-language models, built from the same configuration and strings.
+language models, built from the same configuration and strings, and
+`dist/llms-full.txt`: the whole English page (every section, the feature
+tour's beats, the downloads, the questions and answers, links, licences and
+credits) as Markdown, linked from `llms.txt` and from each page's head
+(`<link rel="alternate" type="text/markdown">`); `_headers` serves it as
+`text/markdown`.
+
+Every language folder also gets a `404.html` (`noindex`, not in the
+sitemap). Cloudflare Pages answers a missing path with the nearest
+`404.html` and status 404; without a top-level one it would treat the site
+as a single-page app and answer every unknown path with the home page and
+200. `npm run preview` does the same.
 
 ## Release metadata
 

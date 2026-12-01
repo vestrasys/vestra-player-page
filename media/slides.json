@@ -439,16 +439,16 @@
             "ru": "Шейдерный апскейл"
           },
           "caption": {
-            "en": "Makes any video sharper as it plays.",
-            "zh-Hans": "让任何视频边播边变清晰。",
-            "zh-Hant": "讓任何影片邊播邊變清晰。",
-            "ja": "どんな動画も、再生しながらくっきりに。",
-            "ko": "어떤 영상이든 재생하면서 더 선명하게.",
-            "de": "Macht jedes Video schon beim Abspielen schärfer.",
-            "es": "Hace más nítido cualquier video mientras se reproduce.",
-            "fr": "Rend n’importe quelle vidéo plus nette pendant la lecture.",
-            "pt-BR": "Deixa qualquer vídeo mais nítido enquanto ele toca.",
-            "ru": "Делает любое видео чётче прямо во время просмотра."
+            "en": "Makes video sharper as it plays.",
+            "zh-Hans": "让视频边播边变清晰。",
+            "zh-Hant": "讓影片邊播邊變清晰。",
+            "ja": "動画を、再生しながらくっきりに。",
+            "ko": "영상을 재생하면서 더 선명하게.",
+            "de": "Macht Videos schon beim Abspielen schärfer.",
+            "es": "Hace los videos más nítidos mientras se reproducen.",
+            "fr": "Rend les vidéos plus nettes pendant la lecture.",
+            "pt-BR": "Deixa os vídeos mais nítidos enquanto tocam.",
+            "ru": "Делает видео чётче прямо во время просмотра."
           }
         },
         {
