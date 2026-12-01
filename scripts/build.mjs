@@ -167,6 +167,7 @@ for (const lang of LANGS) {
   mkdirSync(dirname(join(dist, file)), { recursive: true });
   writeFileSync(join(dist, file), html);
   sizes[file] = Buffer.byteLength(html);
+  writeFileSync(join(dist, PAGES[lang], "404.html"), renderNotFound(lang));
 }
 writeSeoFiles();
 allowRedirectScript();
@@ -223,14 +224,29 @@ function renderPage(lang) {
     // "All downloads" in the nav: the platforms dialog with script, else the release page.
     allDownloadsHref: releasesPage(),
   };
-  const html = template.replace(/\{\{(t|h|var|slot):([\w.-]+)\}\}/g, (_, kind, key) => {
+  const out = hashMedia(fill(template, slots, vars));
+  return prefix ? rebase(out, prefix) : out;
+}
+
+/** Fills a template's {{t:key}}, {{h:key}}, {{var:name}} and {{slot:name}} from the current language's strings. */
+function fill(source, slots, vars) {
+  return source.replace(/\{\{(t|h|var|slot):([\w.-]+)\}\}/g, (_, kind, key) => {
     if (kind === "slot") return key in slots ? slots[key] : fail(`unknown slot ${key}`);
     if (kind === "var") return key in vars ? escape(String(vars[key])) : fail(`unknown var ${key}`);
     if (!(key in en)) fail(`unknown string ${key}`);
     return kind === "h" ? en[key] : escape(en[key]);
   });
-  const out = hashMedia(html);
-  return prefix ? rebase(out, prefix) : out;
+}
+
+/**
+ * dist/404.html and dist/<folder>/404.html: the not-found page in each language. Cloudflare Pages
+ * serves the 404.html nearest to a missing path with status 404; a top-level one also turns off its
+ * single-page fallback (every unknown path answered with the home page and 200). Served at any
+ * depth, so every URL in it is root-relative; noindex, and not in the sitemap.
+ */
+function renderNotFound(lang) {
+  en = dict[lang];
+  return fill(readFileSync(fromRoot("src/404.html"), "utf8"), {}, { lang, css, home: `/${PAGES[lang]}` });
 }
 
 /** Prefixes the page's own relative URLs (assets, media, icons) for a page in a subfolder. */
@@ -297,6 +313,8 @@ function renderSeo(lang) {
     lines.push(`<link rel="canonical" href="${escape(pageUrl(lang))}">`);
     for (const l of LANGS) lines.push(`<link rel="alternate" hreflang="${l}" href="${escape(pageUrl(l))}">`);
     lines.push(`<link rel="alternate" hreflang="x-default" href="${escape(pageUrl("en"))}">`);
+    // The whole page as Markdown for language models (dist/llms-full.txt, written with llms.txt).
+    lines.push(`<link rel="alternate" type="text/markdown" href="/llms-full.txt">`);
   }
   const image = siteUrl ? `${siteUrl}og-image.png` : "og-image.png";
   lines.push(
@@ -391,6 +409,7 @@ function writeSeoFiles() {
   writeFileSync(join(dist, "robots.txt"), robots.join("\n") + "\n");
   if (!siteUrl) return;
   writeFileSync(join(dist, "llms.txt"), renderLlms());
+  writeFileSync(join(dist, "llms-full.txt"), renderLlmsFull());
   const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escape(siteUrl + PAGES[l])}"/>`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(siteUrl)}"/>`).join("\n");
   const modified = lastModified();
@@ -433,34 +452,18 @@ function renderLlms() {
   const summary = text["meta.description"];
   if (summary.length >= 200) fail(`llms.txt: the summary (meta.description) is ${summary.length} characters (under 200)`);
 
-  const req = (os) => releaseConfig.requirements[os]?.en;
-  const platforms = systems.map((os) => req(os) ?? OS_NAMES[os]).join("; ");
-  const noLinux = stableUrl("linux") ? "" : " There is no Linux build yet; one is in progress.";
-  const player = site.playerLicense.name;
-  const sdk = site.pluginsLicense.name;
-  const repos = [
-    ["the player", site.links.playerRepo], ["the plugins", site.links.pluginsRepo],
-    ["the plugin SDK", site.links.sdkRepo], ["the download page", site.links.pageRepo],
-  ].filter(([, url]) => url);
-  const ai = manifest.themes.find((th) => th.id === "ai");
+  const { req, platforms, noLinux, player, sdk, repos, ai, qa } = llmsFacts();
   const features = new Map();
   for (const th of manifest.themes) for (const b of [...th.beats, ...(th.more ?? [])]) if (!features.has(b.label.en)) features.set(b.label.en, b.caption.en);
   const latest = `${releaseConfig.releasesPage.replace(/\/$/, "")}/latest`;
   const architecture = site.links.playerRepo && `${site.links.playerRepo}/blob/main/doc/architecture.md`;
   const download = { windows: "installer", macos: "disk image" };
 
-  const qa = [
-    ["Is Vestra Player free?", `Yes. It is free and open source: the player is licensed under ${player}, the plugin SDK and the plugin repository under ${sdk}.`],
-    ["Which systems does it run on?", `${platforms}.${noLinux}`],
-    ["How is it related to mpv?", "Vestra Player plays video with libmpv, the playback library of mpv. Every feature beyond playback is a plugin."],
-    ["What are plugins?", `Plugins are TypeScript on the public API of the plugin SDK (${sdk}). They are installed and updated from the Plugin Store inside the player; third-party plugins are reviewed as pull requests in the plugin repository, and anyone can run their own plugin store.`],
-    ...(ai ? [["How does Vestra Player use AI?", ai.beats.map((b) => `${b.label.en}: ${b.caption.en}`).join(" ")]] : []),
-    ...(repos.length ? [["Where is the source code?", `On GitHub: ${repos.map(([what, url]) => `${what} at ${url}`).join(", ")}.`]] : []),
-  ];
-
   return `# Vestra Player
 
 > ${summary}
+
+The whole download page as Markdown (every section, the feature tour, downloads, questions and answers, licences): [llms-full.txt](${siteUrl}llms-full.txt)
 
 ## Key facts
 
@@ -508,6 +511,118 @@ ${list([
   item("Website source", site.links.pageRepo, "The source of this download page: a static site built with plain Node from the release metadata and the feature tour's media."),
 ])}
 `;
+}
+
+/** The facts llms.txt and llms-full.txt share, including the questions and answers (English). */
+function llmsFacts() {
+  const req = (os) => releaseConfig.requirements[os]?.en;
+  const platforms = systems.map((os) => req(os) ?? OS_NAMES[os]).join("; ");
+  const noLinux = stableUrl("linux") ? "" : " There is no Linux build yet; one is in progress.";
+  const player = site.playerLicense.name;
+  const sdk = site.pluginsLicense.name;
+  const repos = [
+    ["the player", site.links.playerRepo], ["the plugins", site.links.pluginsRepo],
+    ["the plugin SDK", site.links.sdkRepo], ["the download page", site.links.pageRepo],
+  ].filter(([, url]) => url);
+  const ai = manifest.themes.find((th) => th.id === "ai");
+  const qa = [
+    ["Is Vestra Player free?", `Yes. It is free and open source: the player is licensed under ${player}, the plugin SDK and the plugin repository under ${sdk}.`],
+    ["Which systems does it run on?", `${platforms}.${noLinux}`],
+    ["How is it related to mpv?", "Vestra Player plays video with libmpv, the playback library of mpv. Every feature beyond playback is a plugin."],
+    ["What are plugins?", `Plugins are TypeScript on the public API of the plugin SDK (${sdk}). They are installed and updated from the Plugin Store inside the player; third-party plugins are reviewed as pull requests in the plugin repository, and anyone can run their own plugin store.`],
+    ...(ai ? [["How does Vestra Player use AI?", ai.beats.map((b) => `${b.label.en}: ${b.caption.en}`).join(" ")]] : []),
+    ...(repos.length ? [["Where is the source code?", `On GitHub: ${repos.map(([what, url]) => `${what} at ${url}`).join(", ")}.`]] : []),
+  ];
+
+  return { req, platforms, noLinux, player, sdk, repos, ai, qa };
+}
+
+/**
+ * dist/llms-full.txt: the whole English page as Markdown (every section in the page's order, the feature
+ * tour's beats, steps and fine print, every download, the questions and answers of llms.txt, links,
+ * licences and credits). Built from the same strings, manifest and release metadata as the page, so
+ * the two never drift; strings that hold HTML are converted (markdown()).
+ */
+function renderLlmsFull() {
+  const text = dict.en;
+  const { qa } = llmsFacts();
+  const out = [];
+  const para = (...lines) => out.push(lines.filter(Boolean).join("\n"));
+  const heading = (level, title) => out.push(`${"#".repeat(level)} ${title}`);
+
+  heading(1, "Vestra Player");
+  para(`> ${text["meta.description"]}`);
+  para(`**${text["hero.title"]} ${text["hero.title2"]}**`);
+  if (siteUrl) para(`This is the English download page at ${siteUrl} as Markdown. It is also available in ${LANGS.filter((l) => l !== "en").map((l) => `[${LANG_NAMES[l]}](${siteUrl}${PAGES[l]})`).join(", ")}.`);
+
+  heading(2, text["nav.download"]);
+  para(buttonSystems.map((os) => `- [${text[ctaTitleKey(os)]}](${stableUrl(os)}) (${text[`hero.sub.${os}`]})`)
+    .concat(stableUrl("linux") ? [] : [`- ${text["hero.linux"]} (${text["hero.linuxSoon"]})`])
+    .concat([`- [${text[site.links.playerRepo ? "hero.source" : "hero.github"]}](${github})`]).join("\n"));
+  heading(3, text["pf.title"]);
+  if (release.ok) para(`Latest version: ${release.version}${release.date ? `, released ${release.date}` : ""}. [Release notes](${release.notesUrl})`);
+  else para(text["dl.fallback"], `[${text["hero.allReleases"]}](${releaseConfig.releasesPage})`);
+  para(enabled.map((asset) => {
+    const info = assetInfo(asset);
+    const facts = [text[`dl.kind.${asset.kind}`], text[`dl.arch.${asset.arch}`], info?.size ? megabytes(info.size) : null].filter(Boolean).join(", ");
+    return `- **${OS_NAMES[asset.os] ?? asset.os}**, ${facts}: [${info ? text["dl.get"] : text["hero.allReleases"]}](${downloadHref(asset)}). ${markdown(text[`dl.note.${asset.kind}`])}`;
+  }).concat(stableUrl("linux") ? [] : [`- **Linux**: ${text["hero.linuxSoon"]}`]).join("\n"));
+  const reqs = systems.filter((os) => text[`req.${os}`]).map((os) => text[`req.${os}`]);
+  if (reqs.length) para(`System requirements: ${reqs.join("; ")}.`);
+
+  heading(2, text["tour.kicker"]);
+  heading(3, text["tour.title"]);
+  para(text["tour.lede"]);
+  manifest.themes.forEach((th, i) => {
+    heading(4, `${i + 1}. ${th.title.en}`);
+    const beat = (b) => {
+      const steps = (b.steps ?? []).map((s) => s.caption.en).filter((c) => c !== b.caption.en);
+      return [`- **${b.label.en}**: ${b.caption.en}${b.fine ? ` (${b.fine.en})` : ""}`, ...steps.map((c) => `  - ${c}`)].join("\n");
+    };
+    para([...th.beats, ...(th.more ?? [])].map(beat).join("\n"));
+    if (th.outro) {
+      const plugins = th.outro.plugins ?? th.beats.length + (th.more?.length ?? 0);
+      const name = /[.!?]$/.test(th.outro.name.en) ? th.outro.name.en : `${th.outro.name.en}.`;
+      para(`**${name}** ${format(th.outro.caption.en, { n: NUMBERS.en[plugins] ?? String(plugins) })}`);
+    }
+  });
+
+  heading(2, text["os.kicker"]);
+  heading(3, text["os.title"]);
+  for (const [id, href, label] of openSourceBlocks()) {
+    heading(4, text[`os.${id}.title`]);
+    para(markdown(text[`os.${id}.text`]), href && `[${text[label]}](${href})`);
+  }
+
+  heading(2, text["end.title"]);
+  para(buttonSystems.map((os) => `- [${text[ctaTitleKey(os)]}](${stableUrl(os)})`).join("\n"));
+
+  heading(2, "Questions and answers");
+  for (const [q, a] of qa) {
+    heading(3, q);
+    para(a);
+  }
+
+  heading(2, text["ft.links"]);
+  para(footerLinks().map(([href, label]) => `- [${text[label]}](${href})`).join("\n"));
+  heading(2, "Licences");
+  para(markdown(text["ft.licence"]));
+  heading(2, text["ft.credits"]);
+  para(creditLines("en").map((line) => `- ${line}`).join("\n"));
+  para(text["ft.creditsNote"]);
+  para(text["ft.trademark"]);
+  return out.join("\n\n") + "\n";
+}
+
+/** The page's HTML strings (links, <b>, <code>, entities) as Markdown. */
+function markdown(html) {
+  return html
+    .replace(/<a href="([^"]*)">(.*?)<\/a>/g, "[$2]($1)")
+    .replace(/<\/?b>/g, "**")
+    .replace(/<\/?code>/g, "`")
+    .replace(/<br\s*\/?>/g, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e]);
 }
 
 // ---------------------------------------------------------------------------
@@ -740,9 +855,8 @@ function downloadHref(asset) {
  * Linux without an asset name is a disabled entry (no link, not focusable, aria-disabled).
  */
 function renderCta(where) {
-  const titles = { windows: "hero.forWindows", macos: /x64|intel/i.test(site.downloads?.macos ?? "") ? "hero.forMacIntel" : "hero.forMac", linux: "hero.forLinux" };
   const buttons = buttonSystems.map((os) => {
-    const title = titles[os];
+    const title = ctaTitleKey(os);
     return `      <a class="cta-btn os-${os}" data-cta="${where}" href="${escape(stableUrl(os))}">
         <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
         <span class="cta-text">${t(title, "span", ' class="cta-title"')}${t(`hero.sub.${os}`, "small", ' class="cta-sub"')}</span>
@@ -752,6 +866,12 @@ function renderCta(where) {
         <span class="cta-text">${t("hero.linux", "span", ' class="cta-title"')}${t("hero.linuxSoon", "small", ' class="cta-sub"')}</span>
       </span>`);
   return buttons.join("\n");
+}
+
+/** The string key of a system's download button title. */
+function ctaTitleKey(os) {
+  const titles = { windows: "hero.forWindows", macos: /x64|intel/i.test(site.downloads?.macos ?? "") ? "hero.forMacIntel" : "hero.forMac", linux: "hero.forLinux" };
+  return titles[os];
 }
 
 function renderHeroSource() {
@@ -968,15 +1088,19 @@ ${entries}
 
 // ---- Open source ----
 
-function renderOpenSource() {
-  const blocks = [
+/** The open-source cards: [id, link (or null), link label key]. */
+function openSourceBlocks() {
+  return [
     ["player", site.links.playerRepo, "os.player.link"],
     ["sdk", site.links.sdkDocs, "os.sdk.link"],
     ["community", site.links.pluginsRepo, "os.community.link"],
     // Anyone's own store (a third-party repository in the Plugin Store).
     ["stores", site.links.sdkOwnStore, "os.stores.link"],
   ];
-  return blocks.map(([id, href, label]) => `      <li class="os-card">
+}
+
+function renderOpenSource() {
+  return openSourceBlocks().map(([id, href, label]) => `      <li class="os-card">
         <h3>${t(`os.${id}.title`)}</h3>
         ${h(`os.${id}.text`, "p")}
         ${href ? `<a class="text-link" href="${escape(href)}">${t(label)} →</a>` : ""}
@@ -985,7 +1109,8 @@ function renderOpenSource() {
 
 // ---- Footer ----
 
-function renderLinks() {
+/** The footer's links that are configured: [href, label key]. */
+function footerLinks() {
   const entries = [
     ["playerRepo", "ft.player"],
     ["pluginsRepo", "ft.plugins"],
@@ -993,9 +1118,12 @@ function renderLinks() {
     ["sdkDocs", "ft.sdkDocs"],
     ["pageRepo", "ft.page"],
   ];
-  return entries
-    .filter(([key]) => site.links[key])
-    .map(([key, label]) => `        <li><a href="${escape(site.links[key])}">${escape(en[label])}</a></li>`)
+  return entries.filter(([key]) => site.links[key]).map(([key, label]) => [site.links[key], label]);
+}
+
+function renderLinks() {
+  return footerLinks()
+    .map(([href, label]) => `        <li><a href="${escape(href)}">${escape(en[label])}</a></li>`)
     .join("\n");
 }
 
@@ -1026,12 +1154,17 @@ function inlineMarkdown(text = "") {
   return parts.join("").replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
-function renderCredits(lang) {
+/** The footer's credit lines (Markdown) in a language. */
+function creditLines(lang) {
   // The footer lists only footage the page shows: a backdrop line goes when the template has no backdrop.
   const backdropShown = readFileSync(fromRoot("src/index.html"), "utf8").includes("{{slot:backdrop}}");
-  const lines = (credits[lang] ?? credits.en ?? [])
+  return (credits[lang] ?? credits.en ?? [])
     .filter((line) => backdropShown || !/\(hero backdrop\)/i.test(line))
     .map((line) => line.replace(/\s*\(hero backdrop\)\s*/i, " ").trim());
+}
+
+function renderCredits(lang) {
+  const lines = creditLines(lang);
   if (!lines.length) return `      <p>—</p>`;
   const items = lines.map((line) => `        <li>${inlineMarkdown(line)}</li>`);
   return `      <ul class="credits">\n${items.join("\n")}\n      </ul>`;

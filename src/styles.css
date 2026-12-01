@@ -462,6 +462,12 @@ main { overflow-x: clip; }
 .end .cta { position: relative; z-index: 1; margin-top: 36px; }
 .floor-end { bottom: 0; height: 100%; z-index: -1; transform: perspective(600px) rotateX(50deg); }
 
+/* ---- Not found (dist/404.html): the closing section's look, filling the screen ---- */
+
+.end.nf { margin-top: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--header) + 48px); }
+.nf h1 { font-size: var(--t-h2); max-width: 15em; margin: 0 auto; }
+.nf p { color: var(--muted); font-size: var(--t-lede); max-width: 32em; margin: 18px auto 0; }
+
 /* ---- Footer ---- */
 
 .foot { max-width: var(--wide); margin: 0 auto; padding: 36px var(--gutter) 52px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.88rem; }
