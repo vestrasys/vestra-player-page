@@ -199,6 +199,7 @@ function renderPage(lang) {
     platforms: renderPlatforms(),
     links: renderLinks(),
     credits: renderCredits(lang),
+    copyright: site.copyright ? `  <p class="copyright">${escape(copyrightText())} ${link(site.copyright.url, site.copyright.holder)}</p>` : "",
     licence: en["ft.licence"],
     // Only what the script needs at run time; every other string is in the HTML already.
     // Each theme's beat times (the captions are in the HTML).
@@ -606,6 +607,7 @@ function renderLlmsFull() {
   heading(2, text["ft.links"]);
   para(footerLinks().map(([href, label]) => `- [${text[label]}](${href})`).join("\n"));
   heading(2, "Licences");
+  if (site.copyright) para(`${copyrightText()} [${site.copyright.holder}](${site.copyright.url})`);
   para(markdown(text["ft.licence"]));
   heading(2, text["ft.credits"]);
   para(creditLines("en").map((line) => `- ${line}`).join("\n"));
@@ -1119,6 +1121,11 @@ function footerLinks() {
     ["pageRepo", "ft.page"],
   ];
   return entries.filter(([key]) => site.links[key]).map(([key, label]) => [site.links[key], label]);
+}
+
+/** The copyright line's text before the holder's name (site.config.json copyright). */
+function copyrightText() {
+  return `© ${site.copyright.year}`;
 }
 
 function renderLinks() {
