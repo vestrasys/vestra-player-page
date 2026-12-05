@@ -278,7 +278,7 @@ the before/after wipe) and encoded with a key frame at every beat start:
 
 ```sh
 node scripts/compose-theme.mjs media/themes/store.json     # prints the beat times and the encode line
-npm run encode -- C:/vestra/rec/page-v3/store.mp4 --id theme-store --keyframes 0,6,9.8,13.8,17.65,30.9,34.3,37.3 \
+npm run encode -- C:/vestra/rec/page-v3/store.mp4 --id theme-store --keyframes 0,6,9.8,14.6,18.45,31.7,35.1,38.1 \
   --sm 960x600 --poster-at 9.2 --crf-av1 40 --crf-sm 46 --crf-h264 28 --poster-quality 50
 ```
 
@@ -299,7 +299,7 @@ which track.mjs does not know, is covered by a pointer parked on it).
 | Theme | Beats | Waiting for |
 | --- | --- | --- |
 | player | Picture (R1), Sound (R2, cropped to the equalizer), Seek preview (R4), Playlist (R5), Command Palette (explainer `palette`: R6 through a camera, "Reset: Picture" outlined, Enter on the whole picture). Subtitles left out (user ruling 2026-11-12: a basic feature) | |
-| store | VestraTube (R9: the sidebar with the search and about six result rows, centred on black, `"fit"`; the double-click; then Spring from the middle of the film, R9b), Shader Upscale (a `wipe` of two videos: God Eater at 480p, original and Anime4K A+A Ultra, the promo film's `v27/work/off.mp4` and `on.mp4`), Motion Smoothing (explainer `motion`), Clip Export (an animation, C:/vestra/marketing/video/page-clip-concepts/build1f/join.html rendered with v9/tools/render2.mjs: the promo film's three-part join (R52, Sintel) picked on the film's bar, the six transitions, Crossfade highlighted, the parts joined, then R52's playback of the merged export, whole; on-screen copy by the owner; two caption steps at 13.8 and 17.65 s), Loudness (the meter over Sintel), VestraNES (the composed 2026-11-15 segment, `"punch": false`), outro (`x-outro3` with the Auto Frame tile cut out: six icons and names, "All from the Plugin Store.") Order since 2026-12-05 (owner): VestraTube, Shader Upscale, Motion Smoothing, Clip Export, Loudness, VestraNES. | |
+| store | VestraTube (R9: the sidebar with the search and about six result rows, centred on black, `"fit"`; the double-click; then Spring from the middle of the film, R9b), Shader Upscale (a `wipe` of two videos: God Eater at 480p, original and Anime4K A+A Ultra, the promo film's `v27/work/off.mp4` and `on.mp4`), Motion Smoothing (explainer `motion`, the promo's newer render, whole 4.8 s: Before / Smoother, then both slowed down; caption without vendor names, beat id still `nvidiamotion`), Clip Export (an animation, C:/vestra/marketing/video/page-clip-concepts/build1f/join.html rendered with v9/tools/render2.mjs: the promo film's three-part join (R52, Sintel) picked on the film's bar, the six transitions, Crossfade highlighted, the parts joined, then R52's playback of the merged export, whole; on-screen copy by the owner; two caption steps at 14.6 and 18.45 s), Loudness (the meter over Sintel), VestraNES (the composed 2026-11-15 segment, `"punch": false`), outro (`x-outro3` with the Auto Frame tile cut out: six icons and names, "All from the Plugin Store.") Order since 2026-12-05 (owner): VestraTube, Shader Upscale, Motion Smoothing, Clip Export, Loudness, VestraNES. | |
 | ai | Ask Vestra (`x-ask3`, the caption-free render of the promo video v10d's palette ask and its Run), Vestra Player AI (explainer `build`, four captioned steps; Colour Wheels as a before/after) | Highlights hidden until the sound model (R18) |
 
 Explainers (2026-11-12): motion graphics that explain what a feature does, with real frames, real data and real
