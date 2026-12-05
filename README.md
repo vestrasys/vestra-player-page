@@ -43,7 +43,7 @@ The build prints the size of the HTML, CSS and JS and fails above 150 KiB
 | `media/themes/*.json` | How each theme's loop is composed from recordings and stills (`scripts/compose-theme.mjs`) |
 | `media/CREDITS.md` | Third-party footage and games shown in the demos; the footer shows its "Footer" lines |
 | `release.config.json` | Where release metadata comes from, asset name patterns, system requirements |
-| `site.config.json` | The site's public `url` (see below), footer links and licence names |
+| `site.config.json` | The site's public `url` (see below), footer links, licence names and copyright line |
 | `public/` | Copied as is: favicons, Open Graph image, `_headers` for Cloudflare Pages |
 | `scripts/build.mjs` | `npm run build` |
 | `scripts/encode-clip.mjs` | Encodes a recording or window screenshot into the page's formats |
