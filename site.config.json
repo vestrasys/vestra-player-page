@@ -26,7 +26,7 @@
   "copyright": {
     "$comment": "The footer's copyright line: © <year> <holder>, the holder linking to url. null: no line.",
     "year": 2026,
-    "holder": "zysilm",
+    "holder": "Vestra Entertainment Systems",
     "url": "https://github.com/zysilm"
   }
 }
