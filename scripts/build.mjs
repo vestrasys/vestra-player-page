@@ -679,8 +679,7 @@ function checkManifest({ backdrop, frame, slides, stage }) {
     }
     const where = `media/slides.json stage card ${JSON.stringify(entry.poster)}`;
     if (!entry.poster) fail(`${where}: a card needs a "poster"`);
-    // The center plays a clip, or is a frameless still (a "fullscreen" card without sources: the README banner, 2026-12-07).
-    if (entry === stage.center && !entry.sources?.length && !entry.fullscreen) fail(`${where}: the center card needs "sources" (or "fullscreen" for a still)`);
+    // A center card without "sources" is a still (2026-12-07: a playlist capture); main.js plays only windows with a <video>.
     if (entry === stage.center && entry.frame) fail(`${where}: the center card uses the main frame ("frame" is for near cards)`);
     if (entry.area && !frame.areas[entry.area]) fail(`${where}: area "${entry.area}" is not in frame.areas`);
     if (entry.frame && entry.area) fail(`${where}: "frame" and "area" exclude each other (a card frame's clip covers it under the title bar)`);

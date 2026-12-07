@@ -45,21 +45,17 @@
     }
   },
   "stage": {
-    "$comment": "The hero's depth stage: player windows fanned in 3D. \"center\" is the front window, whose clip plays; \"near\" are the windows beside it (left, right); \"far\" are pre-blurred stills for the back row (left, right), made with `npm run encode -- --far <slide-id | poster path> [--id <name>]`. A center or near entry is a slide id (that slide's clip, poster and area), a card of its own ({\"poster\", \"sources\"} from `npm run encode`, over the frame's client area or the \"area\" it names; or with \"frame\": a narrowed window from `npm run encode -- --window <width> --id <name>`, its picture under the title bar, for a cut without the playlist pane), or (near only) a still: a .webp path, or a card without \"sources\". The center may also be a still: a \"fullscreen\" card without \"sources\" (committed since 2026-12-07: the player README banner, 01-banner-large.png cropped to 3694x1860+96+280 without its wordmark row, scaled to 1920 px; the near right card is the playlist pane of 03-playlist.png, crop 1000x488+1426+0: the pane (rows 1-4) with the edge of the picture on its left, so the thumbnails clear the wide center). The center window uses the main frame, or none for a fullscreen take (a slide or card with \"fullscreen\": {width, height}). Near clips start once the front window's clip plays, on wide screens only; reduced motion or Save-Data shows the posters only.",
+    "$comment": "The hero's depth stage: player windows fanned in 3D. \"center\" is the front window, whose clip plays; \"near\" are the windows beside it (left, right); \"far\" are pre-blurred stills for the back row (left, right), made with `npm run encode -- --far <slide-id | poster path> [--id <name>]`. A center or near entry is a slide id (that slide's clip, poster and area), a card of its own ({\"poster\", \"sources\"} from `npm run encode`, over the frame's client area or the \"area\" it names; or with \"frame\": a narrowed window from `npm run encode -- --window <width> --id <name>`, its picture under the title bar, for a cut without the playlist pane), or (near only) a still: a .webp path, or a card without \"sources\". The center may be a still, a card without \"sources\" (committed since 2026-12-07: 03-playlist.png of 2026-12-05, a 2426 x 1400 player capture with Big Buck Bunny, the playlist with thumbnails and the seek preview at 05:30, scaled to 1728 px, over the frame's client area). The center window uses the main frame, or none for a fullscreen take (a slide or card with \"fullscreen\": {width, height}). Near clips start once the front window's clip plays, on wide screens only; reduced motion or Save-Data shows the posters only.",
     "center": {
-      "poster": "media/posters/hero-banner.webp",
-      "fullscreen": {
-        "width": 1920,
-        "height": 966
-      }
+      "poster": "media/posters/hero-player.webp"
     },
     "near": [
       "media/posters/hero-ai.webp",
       {
-        "poster": "media/posters/hero-playlist.webp",
+        "poster": "media/posters/hero-store.webp",
         "fullscreen": {
-          "width": 1000,
-          "height": 488
+          "width": 1728,
+          "height": 1080
         }
       }
     ],
