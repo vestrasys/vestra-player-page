@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="{{var:css}}">
-<link rel="preload" as="image" href="{{var:lcpImage}}" imagesrcset="{{var:lcpSrcset}}" imagesizes="{{var:lcpSizes}}" fetchpriority="high">
+{{slot:lcpPreload}}
 <script src="{{var:js}}" defer></script>
 </head>
 <body>
@@ -40,9 +40,7 @@
 </header>
 
 <main id="main">
-  <!-- The depth stage: a tall track whose sticky viewport holds the copy and the fanned windows.
-       With scroll-driven animations the fan gathers into one front window; otherwise (and on
-       phones) the copy sits above one flat window. -->
+  <!-- The hero: the copy above one still of player windows in depth (media/slides.json "hero"). -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="pin">
       <div class="floor" aria-hidden="true"></div>
@@ -54,11 +52,7 @@
         </div>
       </div>
       <div class="stage">
-        <div class="tilt">
-          <div class="fan">
-{{slot:stage}}
-          </div>
-        </div>
+{{slot:heroImage}}
       </div>
     </div>
   </section>

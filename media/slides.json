@@ -1,5 +1,5 @@
 {
-  "$comment": "Hero stage and feature themes. Paths are relative to the site root (this repository's root at build time). Encode a recording with scripts/encode-clip.mjs and edit only this file; see README.md 'Replacing media' and 'Feature themes'. The full clips (\"slides\", \"Watch the full clip\") were removed on 2026-11-12 (user ruling); a stage entry may still be a card or a .webp still.",
+  "$comment": "Hero image and feature themes. Paths are relative to the site root (this repository's root at build time). Encode a recording with scripts/encode-clip.mjs and edit only this file; see README.md 'Replacing media' and 'Feature themes'. The full clips (\"slides\", \"Watch the full clip\") were removed on 2026-11-12 (user ruling); the fanned hero stage that could still show cards was replaced by one still on 2026-12-07 (\"hero\").",
   "backdrop": {
     "poster": "media/posters/aurora.webp",
     "sources": [
@@ -44,39 +44,10 @@
       }
     }
   },
-  "stage": {
-    "$comment": "The hero's depth stage: player windows fanned in 3D. \"center\" is the front window, whose clip plays; \"near\" are the windows beside it (left, right); \"far\" are pre-blurred stills for the back row (left, right), made with `npm run encode -- --far <slide-id | poster path> [--id <name>]`. A center or near entry is a slide id (that slide's clip, poster and area), a card of its own ({\"poster\", \"sources\"} from `npm run encode`, over the frame's client area or the \"area\" it names; or with \"frame\": a narrowed window from `npm run encode -- --window <width> --id <name>`, its picture under the title bar, for a cut without the playlist pane), or (near only) a still: a .webp path, or a card without \"sources\". The center window uses the main frame, or none for a fullscreen take (a slide or card with \"fullscreen\": {width, height}). Near clips start once the front window's clip plays, on wide screens only; reduced motion or Save-Data shows the posters only.",
-    "center": {
-      "poster": "media/posters/adjust.webp",
-      "sources": [
-        {
-          "src": "media/clips/adjust.webm",
-          "type": "video/webm; codecs=av01.0.09M.08"
-        },
-        {
-          "src": "media/clips/adjust.mp4",
-          "type": "video/mp4; codecs=avc1.64002A"
-        }
-      ],
-      "fullscreen": {
-        "width": 2560,
-        "height": 1600
-      }
-    },
-    "near": [
-      "media/posters/hero-ai.webp",
-      {
-        "poster": "media/posters/hero-store.webp",
-        "fullscreen": {
-          "width": 1728,
-          "height": 1080
-        }
-      }
-    ],
-    "far": [
-      "media/posters/seek-far.webp",
-      "media/posters/nes-far.webp"
-    ]
+  "hero": {
+    "$comment": "The hero image (owner, 2026-12-07; it replaced the fanned stage of playing windows): one still in the README banner's arrangement, composed from two crops of one real player capture (03-playlist.png of 2026-12-05, 2426 x 1400): the picture and controls with the seek preview at 05:30 (crop 1866x1400+0+0) at the back, the playlist pane enlarged in front (crop 557x488+1869+0, rows 1-4; row 5, Tears of Steel, left out: not in media/CREDITS.md). \"wide\" is shown from 601 px on, \"phone\" (the same two crops stacked) below; each is the 2x WebP and needs its 1x copy next to it (<name>.sm.webp). Text in the image: alt in src/i18n.json (hero.alt). How it was composed: README.md 'Hero image'.",
+    "wide": "media/hero/hero-wide.webp",
+    "phone": "media/hero/hero-phone.webp"
   },
   "themes": [
     {
