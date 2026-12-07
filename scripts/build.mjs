@@ -389,7 +389,7 @@ function repoLinks() {
 /** The front window's picture (the LCP image): the frame screenshot, or a fullscreen take's poster. */
 function heroImage() {
   const front = stageCard(manifest.stage.center);
-  return front.fullscreen ? front.poster : frame.image;
+  return front.fullscreen ? front.poster : front.chrome ?? frame.image;
 }
 
 /** A copied media file's absolute URL under its content-hashed name (siteUrl must be set). */
@@ -683,6 +683,12 @@ function checkManifest({ backdrop, frame, slides, stage }) {
     if (entry === stage.center && entry.frame) fail(`${where}: the center card uses the main frame ("frame" is for near cards)`);
     if (entry.area && !frame.areas[entry.area]) fail(`${where}: area "${entry.area}" is not in frame.areas`);
     if (entry.frame && entry.area) fail(`${where}: "frame" and "area" exclude each other (a card frame's clip covers it under the title bar)`);
+    // "chrome": the main frame re-rendered for this card only (its own title), the same size as frame.image.
+    if (entry.chrome) {
+      const c = webpSize(fromRoot(entry.chrome));
+      if (entry.frame || entry.fullscreen) fail(`${where}: "chrome" replaces the main frame's image; not with "frame" or "fullscreen"`);
+      if (c.width !== frame.width || c.height !== frame.height) fail(`${where}: "chrome" must be ${frame.width} x ${frame.height} like frame.image`);
+    }
     if (entry.fullscreen && (entry.frame || entry.area)) fail(`${where}: a "fullscreen" card has no "frame" or "area" (the take is the whole screen)`);
     if (entry.fullscreen && !(entry.fullscreen.width > 0 && entry.fullscreen.height > 0)) fail(`${where}: "fullscreen" needs { "width", "height" } of the recording`);
   }
@@ -936,6 +942,7 @@ function stageCard(entry) {
   if (typeof entry === "string") return isStill(entry) ? { area: "client", poster: entry } : stageSlide(entry);
   const card = { area: entry.area ?? "client", poster: entry.poster, sources: entry.sources };
   if (entry.fullscreen) card.fullscreen = entry.fullscreen;
+  if (entry.chrome) card.chrome = entry.chrome;
   if (entry.frame) {
     const { width, height } = webpSize(fromRoot(entry.frame));
     card.frame = { image: entry.frame, width, height, bar: manifest.frame.areas.client.y };
@@ -946,7 +953,7 @@ function stageCard(entry) {
 /** The files a stage card names beyond its slide's (slides copy their own). */
 function stageFiles(stage) {
   return [stage.center, ...stage.near].flatMap((entry) =>
-    typeof entry === "string" ? (isStill(entry) ? [entry] : []) : [entry.poster, ...(entry.sources ?? []).map((s) => s.src), ...(entry.frame ? [entry.frame] : [])]);
+    typeof entry === "string" ? (isStill(entry) ? [entry] : []) : [entry.poster, ...(entry.sources ?? []).map((s) => s.src), ...(entry.frame ? [entry.frame] : []), ...(entry.chrome ? [entry.chrome] : [])]);
 }
 
 /** "small.webp 896w, full.webp 1792w" when the half-width copy exists (encode-clip --small), else null. */
@@ -990,7 +997,7 @@ function cardShape(slide) {
 
 /** The window frame over a stage card; a fullscreen take has none. */
 function cardChrome(slide, lazy, alt, sizes) {
-  return slide.fullscreen ? "" : renderChrome(lazy, alt, sizes, slide.frame);
+  return slide.fullscreen ? "" : renderChrome(lazy, alt, sizes, slide.frame ?? (slide.chrome ? { ...frame, image: slide.chrome } : frame));
 }
 
 /** The card's classes: "is-full" for a fullscreen take (styles.css). */
