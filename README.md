@@ -1,8 +1,8 @@
 # Vestra Player download page
 
 The single-page website for downloading Vestra Player:
-a hero with download buttons (the visitor's system first) above one still of
-the player's windows; the features as
+a hero whose player windows stand fanned in depth and gather into one as the
+page scrolls, with download buttons (the visitor's system first); the features as
 three themes (each a window playing the theme's loop, the active feature's caption
 and a rail of its features), open source, and the closing download buttons. Static output for
 Cloudflare Pages; plain HTML, CSS and JavaScript built by a Node script with no
@@ -38,8 +38,8 @@ The build prints the size of the HTML, CSS and JS and fails above 150 KiB
 | `src/index.html` | Page template: `{{t:key}}` text, `{{h:key}}` HTML text, `{{var:…}}` values, `{{slot:…}}` sections rendered by the build |
 | `src/404.html` | The not-found page template (`nf.*` strings), written as `404.html` in every language's folder |
 | `src/i18n.json` | Every string, in each of the ten languages (the build fails if a string is missing in one); the build renders one page per language |
-| `src/styles.css`, `src/main.js` | Styles and the page script (language, download buttons, platforms dialog, playing windows, plugin filter) |
-| `media/slides.json` | The hero image, the feature themes (copy, beat times, posters, video sources); the full clips were removed on 2026-11-12 |
+| `src/styles.css`, `src/main.js` | Styles and the page script (language, download buttons, platforms dialog, playing windows, stage parallax, plugin filter) |
+| `media/slides.json` | The hero stage, the feature themes (copy, beat times, posters, video sources); the full clips were removed on 2026-11-12 |
 | `media/themes/*.json` | How each theme's loop is composed from recordings and stills (`scripts/compose-theme.mjs`) |
 | `media/CREDITS.md` | Third-party footage and games shown in the demos; the footer shows its "Footer" lines |
 | `release.config.json` | Where release metadata comes from, asset name patterns, system requirements |
@@ -191,16 +191,46 @@ into `media/slides.json`. Replacing one item is one command plus that edit.
   the hero. This template does not: its files are not copied into `dist/` and
   its credits line (marked "(hero backdrop)") is left out of the footer
   while `src/index.html` has no `{{slot:backdrop}}`.
-- `hero` is the hero image (owner, 2026-12-07; it replaced the fanned
-  stage of playing windows, whose Plugin Store card repeated the store's own
-  chapter): `wide` and `phone`, each a 2x WebP with its 1x copy next to it
-  (`<name>.sm.webp`, half the width; the build fails without it). The page
-  shows them in a `<picture>` (`phone` up to 600 px wide), with `srcset` by
-  width, `width`/`height` (no layout shift), `fetchpriority="high"` and a
-  preload per media query, since the image is the first screen's largest
-  paint. Its alt text is `hero.alt` in `src/i18n.json`. Nothing plays
-  and nothing follows the pointer; with motion allowed the image rises 40 px
-  once on load (transform only). See "Hero image" below for how it is made.
+- `stage` is the hero: `center` is the front window, whose clip plays,
+  `near` the two windows beside it (left, right), and `far` two
+  pre-blurred stills for the back row, made with
+  `npm run encode -- --far <slide-id | media/posters/x.webp> [--id <name>]`
+  (the page uses no live blur filter). A `center` or `near` entry is one of:
+  - a slide id: that slide's clip plays there (its poster, sources and area,
+    in a `<video>` of its own). A fullscreen
+    slide (or a card with `"fullscreen": { "width", "height" }`) shows the
+    picture alone in its own shape, with no window frame, and its poster
+    becomes the preloaded LCP image;
+  - a card of its own, `{ "poster", "sources" }` as `npm run encode` prints
+    them, so the hero can show a cut of its own. The
+    committed center is such a card: the whole fullscreen `adjust` take. (The
+    former center, `hero-adjust`, still in `media/`, is a player 0.7.6 take of its own: the
+    maximized window without the sidebar, the Adjustments and Effects column
+    opened from the bottom bar's right side, saturation down to grey, Colour
+    Original, column closed). It covers the frame's
+    client area, or the `"area"` it names. The center uses the main
+    frame (or none, when fullscreen). A `near` card for a cut without the playlist pane adds `"frame"`: a
+    narrowed window made with `npm run encode -- --window <width> --id <name>`,
+    where `<width>` is the frame's client height (1476) times the clip's
+    width / height; the card takes that window's shape and its picture covers
+    everything under the title bar;
+  - (`near` only) a still: a `.webp` path (over the frame's client area), or
+    a card without `"sources"` (its `"poster"`, and `"frame"` if any). The
+    committed side windows are the poster of the hero cut `hero-ai` (the
+    colour wheels) and, on the right, the Plugin Store (D10 of the launch v2
+    spec): `hero-store`, since 2026-11-12 a frameless card (`"fullscreen": { 1728, 1080 }`) with the store
+    loop's outro (the five plugin icons and names, "All from the Plugin Store."; the user found the store
+    window's text too much to take in): ffmpeg `-ss 2.5 -i x-outro-p.mp4 -frames:v 1 -vf scale=1280:-2`, WebP quality 80, 23 KB.
+    VestraNES moved to the far right (`nes-far`).
+
+  Side clips (a near slide id or card with sources; none as committed)
+  load only once the front window's clip is playing, only on wide screens (the
+  side windows are hidden on phones, so nothing is downloaded there), and
+  pause with the front window (scrolled away, background tab, pause button).
+  On wide screens the hero shows the fan at rest (a short entrance on load)
+  and a fine mouse pointer tilts it by up to 6°; the page scrolls straight on.
+  Phones get one flat window; reduced motion gets the fan without the entrance
+  or tilt, posters only.
 - `frame.image` is the player window around every clip, at `frame.width` ×
   `frame.height` pixels. `frame.areas` are rectangles in that image's pixels:
   `client` is the window's client area, `video` only the video area. Each
@@ -210,8 +240,7 @@ into `media/slides.json`. Replacing one item is one command plus that edit.
   H.264 MP4 last). `"hidden": true` leaves a slide out of the page; its files
   need not exist.
 - The slides were the full clips ("Watch the full clip"), removed on 2026-11-12;
-  `slides` is now optional and nothing on the page shows them (the stage that
-  could name one was replaced by the hero image on 2026-12-07). Media files get
+  `slides` is now optional and only a stage entry may name one. Media files get
   content-hashed names in `dist/` (as the CSS and JS), so a re-encoded clip is
   never served from a browser cache under its old name.
 - `themes` are the feature section: per theme `id` and `title`
@@ -232,37 +261,14 @@ into `media/slides.json`. Replacing one item is one command plus that edit.
   (a key frame). Without script, with reduced motion or Save-Data no video
   loads: the poster shows beside a list of every beat (also in the HTML for
   search engines).
-- Only the themes' window plays (from 60 % visible); a theme's video is
-  fetched once its band is within one screen. A pause
+- Of all the windows on screen (the stage's front window and the themes')
+  only the most visible one plays (a theme's from 60 % visible; with the
+  stage's side clips when it is the front window); a theme's video is
+  fetched once its band is within one screen, the hero's when its window is
+  first chosen. A pause
   button under each playing window stops every clip on the page, and nothing
   plays behind the full-clip dialog. With reduced motion, Save-Data or without script nothing loads or
   plays and the posters show.
-
-### Hero image
-
-The hero is one still in the README banner's arrangement (the player window
-at the back, a card in front on the right), cut only from real captures.
-Committed (2026-12-07): two crops of `03-playlist.png` (player 0.8 with Big
-Buck Bunny at 02:44, the seek bar hovered at 05:30, the playlist with
-thumbnails; 2426 x 1400, outside the repository in
-`C:/vestra/marketing/alternativeto-shots/`):
-
-- the back window: crop 1866x1400+0+0, the picture and controls with the
-  seek preview, without the playlist pane (so the playlist is not shown twice);
-- the front card: crop 557x488+1869+0, the playlist pane's header and rows
-  1-4, enlarged (row 5, Tears of Steel, is left out: not in `media/CREDITS.md`).
-
-They are placed with HTML and CSS (rounded corners, a hairline edge, a soft
-shadow, the card turned 7° in perspective) and captured with headless Chrome
-on a transparent background at the 2x size, so the page's own glow shows
-through: `wide` 2000 x 1300 (back window 1480 px wide at 40,40; card 760 px
-wide at 1200,554), `phone` 1000 x 1270 (back window 960 px at 20,20; card
-600 px at 380,705, below the seek preview). Then, for each:
-
-```sh
-ffmpeg -i hero-wide.png -c:v libwebp -quality 80 -compression_level 6 -pix_fmt yuva420p media/hero/hero-wide.webp
-ffmpeg -i hero-wide.png -vf scale=iw/2:ih/2:flags=lanczos -c:v libwebp -quality 82 -compression_level 6 -pix_fmt yuva420p media/hero/hero-wide.sm.webp
-```
 
 ### Feature themes
 
@@ -409,9 +415,7 @@ npm run encode -- store-4-cut.mp4 --id store-4 --size 1874x1080 --duration 7.383
 #   the wheels grading the film; hard cuts, each beat framed on the promo's crop.
 npm run encode -- ai-5-cut.mp4 --id ai-5 --size 1874x1080 --crf-av1 41 --crf-h264 30 --poster-at 11.0
 
-# Hero stage cards (the stage was replaced by the hero image on 2026-12-07; its
-# adjust, hero-ai, hero-store, seek-far and nes-far files were removed then; the
-# lines are kept for the record). hero-adjust is a plain
+# Hero stage cards (the tour keeps its own clips). hero-adjust is a plain
 # (pointer: every take below goes through C:estraec	oolspointer.mjs; takes with the system
 # arrow baked in are tracked by track.mjs first and use <take>-ptr.mkv)
 # encode of its own take (player 0.7.6, maximized, no sidebar, 2560x1516 like the

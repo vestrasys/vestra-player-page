@@ -96,9 +96,9 @@ are kept outside the repository (`SOURCES.md` next to them).
 | Big Buck Bunny (in the hero, the Picture, Sound, Seek preview, Playlist, Command Palette, Motion Smoothing, AI recordings and the window stills) | Blender Foundation | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [peach.blender.org](https://peach.blender.org/about/) | (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org |
 | Spring (the first of the VestraTube search results and its first seconds played through VestraTube) | Blender Animation Studio | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [studio.blender.org/films/spring](https://studio.blender.org/films/spring/pages/about/) | © Blender Foundation \| cloud.blender.org/spring |
 | God Eater – Prologue (English Original Video Animation) (the Shader Upscale wipe: about 4 s near 5:02 at 480p, original and with the plugin's Anime4K A+A Ultra chain) | Animation by ufotable · © BANDAI NAMCO Entertainment Inc., published by BANDAI NAMCO Europe | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [youtube.com/watch?v=kgCTLxBn1mw](https://www.youtube.com/watch?v=kgCTLxBn1mw) | God Eater — Animation by ufotable · © BANDAI NAMCO Entertainment Inc., published by BANDAI NAMCO Europe. Excerpt modified (upscaled). No endorsement implied. |
-| Elephants Dream (a playlist row and its thumbnail in the playlist recording and the hero image) | Blender Foundation | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | [orange.blender.org](https://orange.blender.org/) | (c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org |
-| Sintel (the Clip Export animation: three parts, 5:29.125-5:32.333, 5:40.167-5:43.333 and 5:51.167-5:54.333, shown in cards and joined with 1 s cross-fades, and the merged export playing as recorded in the player; a playlist row and its opening seconds after the double-click, and a playlist row in the hero image; 4:50-5:30 under the meter in the Loudness recording) | Blender Foundation | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [durian.blender.org](https://durian.blender.org/sharing/) | (c) copyright Blender Foundation \| durian.blender.org |
-| Caminandes 2: Gran Dillama (a playlist row and its thumbnail, also in the hero image) | Blender Institute | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [studio.blender.org/films/caminandes-2](https://studio.blender.org/films/caminandes-2/) | (CC) Blender Foundation \| www.caminandes.com |
+| Elephants Dream (a playlist row and its thumbnail in the playlist recording) | Blender Foundation | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | [orange.blender.org](https://orange.blender.org/) | (c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org |
+| Sintel (the Clip Export animation: three parts, 5:29.125-5:32.333, 5:40.167-5:43.333 and 5:51.167-5:54.333, shown in cards and joined with 1 s cross-fades, and the merged export playing as recorded in the player; a playlist row and its opening seconds after the double-click; 4:50-5:30 under the meter in the Loudness recording) | Blender Foundation | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [durian.blender.org](https://durian.blender.org/sharing/) | (c) copyright Blender Foundation \| durian.blender.org |
+| Caminandes 2: Gran Dillama (a playlist row and its thumbnail) | Blender Institute | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [studio.blender.org/films/caminandes-2](https://studio.blender.org/films/caminandes-2/) | (CC) Blender Foundation \| www.caminandes.com |
 | Stunning Aurora Borealis in Night Sky Timelapse (hero backdrop) | [Frank Cone](https://www.pexels.com/@frank-cone-140140/) | [Pexels License](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/video/stunning-aurora-borealis-in-night-sky-timelapse-28889010/) | Video by Frank Cone from Pexels |
 | Twin Dragons (open-source NES homebrew, in the VestraNES recording) | Garydos (music and design), surt (art), Shiru (SFX) | [zlib](https://zlib.net/zlib_license.html) (code), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (graphics) | [github.com/Garydos/twin-dragons-nes](https://github.com/Garydos/twin-dragons-nes), graphics: [opengameart.org/content/twin-dragons](https://opengameart.org/content/twin-dragons) | |
 
@@ -110,18 +110,17 @@ are kept outside the repository (`SOURCES.md` next to them).
   frames and a short loop beside diagrams; never as the film on its own:
   - Big Buck Bunny (the 60 fps 2160p "sunflower" render,
     `bbb_sunflower_2160p_60fps_normal.mp4`, in the playlist recording under
-    the display name `Big Buck Bunny (2008).mp4`): the hero image (one
-    still of a player capture of 2026-12-05: the picture at 02:44, the seek
-    preview at 05:30 and the first playlist row's thumbnail), the player 0.8.0 recordings of 2026-11-12 (Picture, Sound,
+    the display name `Big Buck Bunny (2008).mp4`): the hero centre still
+    (the player README banner) and the hero's playlist card (rows 1-4, with
+    Caminandes 2, Elephants Dream and Sintel), the player 0.8.0 recordings of 2026-11-12 (Picture, Sound,
     Seek preview, Playlist, Command Palette in the theme loop `theme-player`),
     the Colour Wheels result in `theme-ai` (the user take of 2026-11-09), their
-    posters.
+    posters, the window frame stills and the blurred back-row stills.
     Recoloured on screen (the Picture panel turns it grey and back; Colour
     Wheels grade it in `theme-ai`), cropped to the player window or shown
     fullscreen, scaled and cut; sped up in places (the theme loops).
   - Elephants Dream, Sintel, Big Buck Bunny and Caminandes 2: in the playlist
-    recording (the Playlist beat of `theme-player`) and in the hero image's
-    playlist card (rows 1-4 of a still from the same setup) as playlist rows, each with a small thumbnail
+    recording (the Playlist beat of `theme-player`) as playlist rows, each with a small thumbnail
     (one frame near the start of the film, made by the player) and its
     duration. Sintel is double-clicked and the first seconds of the film play
     for about 2 s (scaled with the recording, not recoloured); the others do
@@ -166,7 +165,8 @@ are kept outside the repository (`SOURCES.md` next to them).
   zlib licence (https://github.com/Garydos/twin-dragons-nes), graphics under
   CC BY 3.0 (https://opengameart.org/content/twin-dragons). It is not the
   commercial game of the same name by Broke Studio, and Vestra Player is not
-  affiliated with its authors. The VestraNES recording (in `theme-store`) shows about 12 s of play, cropped to the
+  affiliated with its authors. The VestraNES recording (in `theme-store`; a still of
+  it is the hero card `hero-nes-2`) shows about 12 s of play, cropped to the
   player window and scaled; the ROM itself is not distributed with the page.
 - Remove a row (and its footer line) when its footage does not appear in any
   published recording; add them when it does.

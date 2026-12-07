@@ -1,5 +1,5 @@
 /* Vestra Player download page, template B "Depth stage": a dark, cinematic page whose hero is a
-   still of player windows in depth. Motion is transform and opacity only. */
+   3D stage of player windows. Motion is transform and opacity only. */
 
 :root {
   /* Violet-tinted near-blacks of the player's Aurora palette (bg-video, bg-bar, bg-panel). */
@@ -52,6 +52,11 @@
   --display: "SF Pro Display", "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* The stage tilt (main.js): registered and not inherited, so writing them on the tilt layer
+   does not restyle the windows inside it on every pointer move. */
+@property --rx { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --ry { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); background: var(--ink); }
@@ -90,7 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :root[data-visitor="macos"] .cta-btn.os-windows, :root[data-visitor="linux"] .cta-btn.os-windows { order: 1; }
 :root[data-visitor="macos"] .cta-btn.os-macos, :root[data-visitor="linux"] .cta-btn.os-linux { order: 0; }
 
-/* ---- Header: fixed over the page, no blur (it sits over moving pictures) ---- */
+/* ---- Header: fixed over the stage, no blur (it sits over moving pictures) ---- */
 
 .top {
   position: fixed; inset: 0 0 auto; z-index: 30;
@@ -159,7 +164,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 80%);
 }
 
-/* ---- Hero: copy and the image ---- */
+/* ---- Hero: copy and the stage (base = the flat layout: phones, no scroll-driven animations) ---- */
 
 .hero { position: relative; }
 .pin {
@@ -176,7 +181,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero-copy { position: relative; z-index: 2; text-align: center; max-width: 1200px; margin: 0 auto; }
 /* An empty line keeps the room of the grey line that sat under the hero buttons (18px gap, one
-   0.83rem line), so the image starts exactly where the stage did. */
+   0.83rem line), so the stage starts exactly where it did. */
 .hero-copy::after { content: "\00a0"; display: block; margin-top: 18px; font-size: 0.83rem; }
 .hero h1 { font-size: var(--t-hero); font-weight: 700; letter-spacing: -0.045em; max-width: 19em; margin: 0 auto; }
 :root:is([lang="zh-Hans"], [lang="zh-Hant"], [lang="ja"], [lang="ko"]) .hero h1 { letter-spacing: 0.01em; }
@@ -207,19 +212,66 @@ a.cta-btn:hover { transform: translateY(-1px); }
 }
 .ghost-btn:hover { border-color: var(--muted); background: rgba(255, 255, 255, 0.05); }
 
-/* The hero image: one still composed from real captures (media/slides.json "hero"); a stacked
-   composition on phones (build.mjs: <picture>). */
-/* Wide screens: as wide as lets the whole picture show on the first screen below the copy (the
-   image is 2000 x 1300; about 430px of header and copy above it), 560 to 1040px. */
-.stage { position: relative; z-index: 1; margin: clamp(16px, 3vh, 40px) auto 0; max-width: clamp(560px, (100vh - 430px) * 1.54, 1040px); }
-.stage img { display: block; width: 100%; height: auto; }
-@media (max-width: 600px) { .stage { max-width: none; } }
-
-/* A short rise on load (transform only, so the image counts as painted at once; runs once). */
-@media (prefers-reduced-motion: no-preference) {
-  .stage img { animation: stage-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.stage { position: relative; z-index: 1; margin: clamp(40px, 7vh, 72px) auto 0; max-width: 1120px; }
+.card-far, .card-near { display: none; }
+.card {
+  /* --ar: a card in a narrowed window (a clip without the playlist pane) takes its shape. */
+  position: relative; aspect-ratio: var(--ar, 2220 / 1390); border-radius: var(--win-radius); overflow: hidden; background: var(--ink-2);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(250, 10, 168, 0.2);
 }
-@keyframes stage-in { from { transform: translateY(40px); } }
+/* A fullscreen take (no window frame): the picture alone, its own --ar (build.mjs). */
+.card.is-full { background: #000; }
+.card > img, .card-far img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot { position: absolute; overflow: hidden; background: #000; }
+.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot video { opacity: 0; transition: opacity 0.4s ease; }
+.shot.is-live video { opacity: 1; }
+
+
+/* ---- The depth stage (wide screens): five windows fanned in depth, standing still ---- */
+
+@media (min-width: 861px) {
+  .hero {
+    /* The front window's width, as shown: every card is laid out (and rastered) at the size it
+       appears, no scaling. */
+    --w: min(605px, 45vw, (100vh - var(--header) - 72px) * 0.862);
+    --h: calc(var(--w) * 0.62613);
+  }
+  .stage { max-width: none; height: calc(var(--h) + 70px); perspective: 1800px; perspective-origin: 50% 35%; }
+  .tilt, .fan { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .tilt {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+  }
+  .card {
+    /* Every card is as tall as the front window; a narrower one (--ar) keeps its inner edge
+       where a full-width card's would be (--pull: half the missing width, foreshortened). */
+    --fx: 0; --fz: 0px; --fr: 0deg; --pull: 0;
+    --cw: calc(var(--h) * var(--ar, 2220 / 1390));
+    position: absolute; left: 50%; top: 50%; width: var(--cw);
+    margin: calc(var(--h) / -2) 0 0 calc(var(--cw) / -2);
+    transform: translate3d(calc(var(--w) * var(--fx) + (var(--w) - var(--cw)) * var(--pull)), 0, var(--fz)) rotateY(var(--fr));
+    backface-visibility: hidden;
+  }
+  .card-near, .card-far { display: block; }
+  .card-near { --fz: -440px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 20px 45px -15px rgba(0, 0, 0, 0.95); }
+  .card-near.card-l { --fx: -0.93; --fr: 36deg; --pull: 0.4; }
+  .card-near.card-r { --fx: 0.93; --fr: -36deg; --pull: -0.4; }
+  .card-far { --fz: -760px; opacity: 0.55; box-shadow: none; }
+  .card-far.card-l { --fx: -1.67; --fr: 46deg; }
+  .card-far.card-r { --fx: 1.67; --fr: -46deg; }
+  /* Side windows sit dimmer: a dark veil (opacity only, no filter). */
+  .card-near::after { content: ""; position: absolute; inset: 0; background: rgba(9, 8, 13, 0.5); }
+}
+
+/* A short entrance on load (time-based, transform and opacity only; runs once). */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .card { animation: fan-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .card-near { animation-delay: 0.08s; }
+  .card-far { animation-delay: 0.16s; }
+}
+@keyframes fan-in { from { opacity: 0; transform: translate3d(0, 48px, -240px); } }
 
 /* ---- Quiet backgrounds for the middle sections (the hero's and the end's language, fainter):
    a thin spectrum divider on top and a dot grid at the page's edges that fades in and out.
@@ -456,7 +508,7 @@ main { overflow-x: clip; }
   .reveals :is(.reveal, .os-grid):not(.in) { opacity: 0; transform: translateY(32px); }
 }
 
-/* ---- Narrow screens ---- */
+/* ---- Narrow screens: the fan collapses to its front window ---- */
 
 @media (max-width: 1020px) {
   .nav-links { gap: 18px; }
