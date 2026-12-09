@@ -66,7 +66,7 @@
     "ft.page": "This website's source",
     "ft.licence": "Vestra Player is licensed under {player}. The plugin SDK and the plugin repository are licensed under {plugins}.",
     "ft.credits": "Footage and games on this page",
-    "ft.trademark": "YouTube is a trademark of Google LLC. Vestra Player is not affiliated with YouTube or Google.",
+    "ft.trademark": "YouTube is a trademark of Google LLC.",
 
     "nf.title": "Page not found · Vestra Player",
     "nf.heading": "This page doesn't exist.",
@@ -140,7 +140,7 @@
     "ft.page": "本网站源代码",
     "ft.licence": "Vestra Player 采用 {player} 许可。插件 SDK 和插件仓库采用 {plugins} 许可。",
     "ft.credits": "本页中的视频与游戏",
-    "ft.trademark": "YouTube 是 Google LLC 的商标。Vestra Player 与 YouTube 和 Google 均无关联。",
+    "ft.trademark": "YouTube 是 Google LLC 的商标。",
 
     "nf.title": "找不到页面 · Vestra Player",
     "nf.heading": "页面不存在",
@@ -214,7 +214,7 @@
     "ft.page": "本網站原始碼",
     "ft.licence": "Vestra Player 採用 {player} 授權。外掛 SDK 和外掛儲存庫採用 {plugins} 授權。",
     "ft.credits": "本頁中的影片與遊戲",
-    "ft.trademark": "YouTube 是 Google LLC 的商標。Vestra Player 與 YouTube 和 Google 均無關聯。",
+    "ft.trademark": "YouTube 是 Google LLC 的商標。",
 
     "nf.title": "找不到頁面 · Vestra Player",
     "nf.heading": "頁面不存在",
@@ -288,7 +288,7 @@
     "ft.page": "このサイトのソースコード",
     "ft.licence": "Vestra Player のライセンスは {player} です。プラグイン SDK とプラグインリポジトリのライセンスは {plugins} です。",
     "ft.credits": "このページの映像とゲーム",
-    "ft.trademark": "YouTube は Google LLC の商標です。Vestra Player は YouTube および Google と提携していません。",
+    "ft.trademark": "YouTube は Google LLC の商標です。",
 
     "nf.title": "ページが見つかりません · Vestra Player",
     "nf.heading": "ページが見つかりません",
@@ -362,7 +362,7 @@
     "ft.page": "이 웹사이트의 소스 코드",
     "ft.licence": "Vestra Player는 {player} 라이선스입니다. 플러그인 SDK와 플러그인 저장소는 {plugins} 라이선스입니다.",
     "ft.credits": "이 페이지의 영상과 게임",
-    "ft.trademark": "YouTube는 Google LLC의 상표입니다. Vestra Player는 YouTube 및 Google과 제휴 관계가 없습니다.",
+    "ft.trademark": "YouTube는 Google LLC의 상표입니다.",
 
     "nf.title": "페이지를 찾을 수 없음 · Vestra Player",
     "nf.heading": "페이지를 찾을 수 없습니다",
@@ -436,7 +436,7 @@
     "ft.page": "Quellcode dieser Website",
     "ft.licence": "Vestra Player steht unter der Lizenz {player}. Das Plugin-SDK und das Plugin-Repository stehen unter {plugins}.",
     "ft.credits": "Filme und Spiele auf dieser Seite",
-    "ft.trademark": "YouTube ist eine Marke der Google LLC. Vestra Player steht in keiner Verbindung zu YouTube oder Google.",
+    "ft.trademark": "YouTube ist eine Marke der Google LLC.",
 
     "nf.title": "Seite nicht gefunden · Vestra Player",
     "nf.heading": "Diese Seite gibt es nicht.",
@@ -510,7 +510,7 @@
     "ft.page": "Código fuente de este sitio",
     "ft.licence": "Vestra Player tiene licencia {player}. El SDK de complementos y el repositorio de complementos tienen licencia {plugins}.",
     "ft.credits": "Películas y juegos de esta página",
-    "ft.trademark": "YouTube es una marca comercial de Google LLC. Vestra Player no está afiliado a YouTube ni a Google.",
+    "ft.trademark": "YouTube es una marca comercial de Google LLC.",
 
     "nf.title": "Página no encontrada · Vestra Player",
     "nf.heading": "Esta página no existe.",
@@ -584,7 +584,7 @@
     "ft.page": "Code source de ce site",
     "ft.licence": "Vestra Player est sous licence {player}. Le SDK de plugins et le dépôt de plugins sont sous licence {plugins}.",
     "ft.credits": "Films et jeux sur cette page",
-    "ft.trademark": "YouTube est une marque de Google LLC. Vestra Player n’est affilié ni à YouTube ni à Google.",
+    "ft.trademark": "YouTube est une marque de Google LLC.",
 
     "nf.title": "Page introuvable · Vestra Player",
     "nf.heading": "Cette page n’existe pas.",
@@ -658,7 +658,7 @@
     "ft.page": "Código-fonte deste site",
     "ft.licence": "O Vestra Player é licenciado sob {player}. O SDK de plugins e o repositório de plugins são licenciados sob {plugins}.",
     "ft.credits": "Filmes e jogos nesta página",
-    "ft.trademark": "YouTube é uma marca registrada da Google LLC. O Vestra Player não é afiliado ao YouTube nem ao Google.",
+    "ft.trademark": "YouTube é uma marca registrada da Google LLC.",
 
     "nf.title": "Página não encontrada · Vestra Player",
     "nf.heading": "Esta página não existe.",
@@ -732,7 +732,7 @@
     "ft.page": "Исходный код этого сайта",
     "ft.licence": "Vestra Player распространяется по лицензии {player}. SDK плагинов и репозиторий плагинов — по лицензии {plugins}.",
     "ft.credits": "Фильмы и игры на этой странице",
-    "ft.trademark": "YouTube — товарный знак Google LLC. Vestra Player не связан с YouTube и Google.",
+    "ft.trademark": "YouTube — товарный знак Google LLC.",
 
     "nf.title": "Страница не найдена · Vestra Player",
     "nf.heading": "Такой страницы нет.",
