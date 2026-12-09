@@ -25,8 +25,6 @@ for (const table of [PAGES, OG_LOCALE, LANG_NAMES])
   for (const lang of LANGS) if (!(lang in table)) fail(`build.mjs: ${lang} is missing from a language table`);
 // Displayed widths (CSS px) for the srcset choice; they follow styles.css.
 const SIZES = {
-  hero: "(max-width: 860px) calc(100vw - 32px), min(605px, 45vw)",
-  near: "(max-width: 860px) 1px, min(605px, 45vw)",
   // The themes' sticky window (styles.css .th-grid): 7/12 of the content width less the gap, 639px at most.
   theme: "(max-width: 860px) calc(100vw - 32px), min(640px, calc(55.42vw - 19px))",
 };
@@ -103,7 +101,6 @@ for (const lang of LANGS) {
     dict[lang][`slide.${slide.id}.caption`] = slide.caption[lang];
   }
   for (const [os, text] of Object.entries(releaseConfig.requirements)) dict[lang][`req.${os}`] = text[lang];
-  dict[lang]["frame.alt"] = manifest.frame.alt[lang];
   // A string is missing when its key is absent or its text empty (an untranslated manifest field).
   const missing = Object.keys(dict.en).filter((key) => typeof dict[lang][key] !== "string" || !dict[lang][key]);
   if (missing.length) fail(`${lang} lacks strings: ${missing.join(", ")}`);
@@ -153,7 +150,6 @@ const js = hashed("src/main.js", "site", "js");
 const mediaNames = new Map();
 const media = copyMedia();
 
-const frame = manifest.frame;
 const github = site.links.playerRepo ?? `https://github.com/${releaseConfig.github.owner}`;
 // The site's public address ("https://…/"), if known: canonical, hreflang, og:url and the sitemap need it.
 // SITE_URL overrides site.config.json's url (for example to check the output against a local preview).
@@ -192,7 +188,6 @@ function renderPage(lang) {
     cta: renderCta("hero"),
     heroSource: renderHeroSource(),
     githubIcon: GITHUB_ICON,
-    stage: renderStage(),
     themes: renderThemes(lang),
     openSource: renderOpenSource(),
     platforms: renderPlatforms(),
@@ -210,14 +205,8 @@ function renderPage(lang) {
       })),
     }).replace(/</g, "\\u003c"),
   };
-  // The front window's frame image (its poster for a fullscreen take, which has no frame) is the
-  // largest paint (LCP) of the first screen: preloaded at high priority.
-  const lcp = heroImage();
   const vars = {
     css, js, lang,
-    lcpImage: lcp,
-    lcpSrcset: srcset(lcp) ?? lcp,
-    lcpSizes: SIZES.hero,
     github,
     navHref: stableUrl(buttonSystems[0]),
     releasesPage: releaseConfig.releasesPage,
@@ -353,7 +342,7 @@ function renderSeo(lang) {
     inLanguage: lang,
     publisher: orgRef,
   };
-  const screenshot = siteUrl && absoluteMedia(heroImage());
+  const screenshot = siteUrl && manifest.screenshot && absoluteMedia(manifest.screenshot);
   const app = {
     "@type": "SoftwareApplication",
     ...id(pageUrl(lang), "software"),
@@ -370,7 +359,7 @@ function renderSeo(lang) {
     releaseNotes: `${releaseConfig.releasesPage.replace(/\/$/, "")}/latest`,
     downloadUrl: buttonSystems.map(stableUrl),
     featureList: featureNames(lang),
-    ...(siteUrl ? { url: pageUrl(lang), image, screenshot } : {}),
+    ...(siteUrl ? { url: pageUrl(lang), image, ...(screenshot ? { screenshot } : {}) } : {}),
     author: orgRef,
     publisher: orgRef,
     ...(site.links.playerRepo ? { sameAs: [site.links.playerRepo] } : {}),
@@ -383,12 +372,6 @@ function renderSeo(lang) {
 /** The repositories the developer is known by (site.config.json links). */
 function repoLinks() {
   return [site.links.playerRepo, site.links.pluginsRepo].filter(Boolean);
-}
-
-/** The front window's picture (the LCP image): the frame screenshot, or a fullscreen take's poster. */
-function heroImage() {
-  const front = stageCard(manifest.stage.center);
-  return front.fullscreen ? front.poster : front.chrome ?? frame.image;
 }
 
 /** A copied media file's absolute URL under its content-hashed name (siteUrl must be set). */
@@ -661,32 +644,13 @@ function checkFiles(files, where) {
   }
 }
 
-function checkManifest({ backdrop, frame, slides, stage }) {
+function checkManifest({ backdrop, frame, slides, screenshot }) {
   const files = [frame.image];
-  if (!stage?.center || stage.near?.length !== 2 || stage.far?.length !== 2)
-    fail('media/slides.json stage: needs "center", two "near" entries (slide ids, .webp stills or cards) and two "far" images');
-  for (const entry of [stage.center, ...stage.near]) {
-    if (typeof entry === "string") {
-      if (!isStill(entry) && !slides.some((s) => s.id === entry)) fail(`media/slides.json stage names slide "${entry}", which is missing or hidden`);
-      continue;
-    }
-    const where = `media/slides.json stage card ${JSON.stringify(entry.poster)}`;
-    if (!entry.poster) fail(`${where}: a card needs a "poster"`);
-    // A center card without "sources" is a still (2026-12-07: a playlist capture); main.js plays only windows with a <video>.
-    if (entry === stage.center && entry.frame) fail(`${where}: the center card uses the main frame ("frame" is for near cards)`);
-    if (entry.area && !frame.areas[entry.area]) fail(`${where}: area "${entry.area}" is not in frame.areas`);
-    if (entry.frame && entry.area) fail(`${where}: "frame" and "area" exclude each other (a card frame's clip covers it under the title bar)`);
-    // "chrome": the main frame re-rendered for this card only (its own title), the same size as frame.image.
-    if (entry.chrome) {
-      const c = webpSize(fromRoot(entry.chrome));
-      if (entry.frame || entry.fullscreen) fail(`${where}: "chrome" replaces the main frame's image; not with "frame" or "fullscreen"`);
-      if (c.width !== frame.width || c.height !== frame.height) fail(`${where}: "chrome" must be ${frame.width} x ${frame.height} like frame.image`);
-    }
-    if (entry.fullscreen && (entry.frame || entry.area)) fail(`${where}: a "fullscreen" card has no "frame" or "area" (the take is the whole screen)`);
-    if (entry.fullscreen && !(entry.fullscreen.width > 0 && entry.fullscreen.height > 0)) fail(`${where}: "fullscreen" needs { "width", "height" } of the recording`);
+  // "screenshot": a still of the player for structured data (SoftwareApplication.screenshot); optional.
+  if (screenshot !== undefined) {
+    if (typeof screenshot !== "string" || !/.(webp|png|jpe?g)$/.test(screenshot)) fail('media/slides.json "screenshot": an image path (.webp, .png or .jpg)');
+    files.push(screenshot);
   }
-  if (typeof stage.center === "string" && isStill(stage.center)) fail("media/slides.json stage.center must play a clip (a slide id or a card)");
-  files.push(...stage.far, ...stageFiles(stage));
   if (backdrop) {
     if (!backdrop.poster || !backdrop.sources?.length) fail("media/slides.json backdrop: needs a poster and sources");
     files.push(backdrop.poster, ...backdrop.sources.map((s) => s.src));
@@ -774,7 +738,8 @@ function hashMedia(html) {
 }
 
 function copyMedia() {
-  const files = new Set([manifest.frame.image, ...manifest.stage.far, ...stageFiles(manifest.stage)]);
+  // The structured data's screenshot is the only still outside the themes.
+  const files = new Set(manifest.screenshot ? [manifest.screenshot] : []);
   // The backdrop clip ships only while the template shows it.
   if (manifest.backdrop && readFileSync(fromRoot("src/index.html"), "utf8").includes("{{slot:backdrop}}")) {
     files.add(manifest.backdrop.poster);
@@ -809,15 +774,6 @@ function copyMedia() {
     count++;
   }
   return { bytes, count };
-}
-
-function area(slide) {
-  if (slide.fullscreen) return "left:0;top:0;width:100%;height:100%";
-  const f = slide.frame;
-  const a = f ? { x: 0, y: f.bar, width: f.width, height: f.height - f.bar } : manifest.frame.areas[slide.area];
-  const frame = f ?? manifest.frame;
-  const pct = (v, of) => `${((v / of) * 100).toFixed(4)}%`;
-  return `left:${pct(a.x, frame.width)};top:${pct(a.y, frame.height)};width:${pct(a.width, frame.width)};height:${pct(a.height, frame.height)}`;
 }
 
 /** The looping video behind the hero; main.js starts it (never with reduced motion or Save-Data). */
@@ -905,41 +861,7 @@ function renderPlatforms() {
   return lines.join("\n");
 }
 
-// ---- Hero stage and feature chapters: player windows ----
-
-function stageSlide(id) {
-  return manifest.slides.find((s) => s.id === id) ?? fail(`media/slides.json: no slide "${id}"`);
-}
-
-/** A "near" entry that is an image path (a screenshot over the client area) rather than a slide id. */
-function isStill(entry) {
-  return /\.webp$/.test(entry);
-}
-
-/**
- * A stage window: a slide id (that slide's clip, poster and area), a .webp still (an image over
- * the client area) or a card of its own: { poster, sources, area? } in the main frame, or
- * { poster, sources, frame } in a narrowed window (encode-clip --window), its clip under the title bar,
- * or { poster, sources, fullscreen: { width, height } }: a fullscreen take, the picture alone with no
- * window frame (like a fullscreen slide). Without "sources" a card is a still (near only).
- */
-function stageCard(entry) {
-  if (typeof entry === "string") return isStill(entry) ? { area: "client", poster: entry } : stageSlide(entry);
-  const card = { area: entry.area ?? "client", poster: entry.poster, sources: entry.sources };
-  if (entry.fullscreen) card.fullscreen = entry.fullscreen;
-  if (entry.chrome) card.chrome = entry.chrome;
-  if (entry.frame) {
-    const { width, height } = webpSize(fromRoot(entry.frame));
-    card.frame = { image: entry.frame, width, height, bar: manifest.frame.areas.client.y };
-  }
-  return card;
-}
-
-/** The files a stage card names beyond its slide's (slides copy their own). */
-function stageFiles(stage) {
-  return [stage.center, ...stage.near].flatMap((entry) =>
-    typeof entry === "string" ? (isStill(entry) ? [entry] : []) : [entry.poster, ...(entry.sources ?? []).map((s) => s.src), ...(entry.frame ? [entry.frame] : []), ...(entry.chrome ? [entry.chrome] : [])]);
-}
+// ---- Feature chapters: the themes' window ----
 
 /** "small.webp 896w, full.webp 1792w" when the half-width copy exists (encode-clip --small), else null. */
 function srcset(path) {
@@ -951,66 +873,6 @@ function srcset(path) {
 function imgSrc(path, sizesKey) {
   const set = srcset(path);
   return set ? `src="${escape(path)}" srcset="${escape(set)}" sizes="${SIZES[sizesKey]}"` : `src="${escape(path)}"`;
-}
-
-function size(slide) {
-  if (slide.fullscreen) return `width="${slide.fullscreen.width}" height="${slide.fullscreen.height}"`;
-  if (slide.frame) return `width="${slide.frame.width}" height="${slide.frame.height - slide.frame.bar}"`;
-  return `width="${frame.areas[slide.area].width}" height="${frame.areas[slide.area].height}"`;
-}
-
-/** The clip over the window's client area: the poster underneath, the video on top once it plays (main.js). */
-function renderShot(slide, { lazy, sizes, alt = "", loop = true }) {
-  const load = lazy ? ' loading="lazy"' : ' fetchpriority="high"';
-  const sources = (slide.sources ?? []).map((s) => `<source data-src="${escape(s.src)}" type="${escape(s.type)}">`).join("");
-  // A still (no sources) is its poster alone; main.js plays only windows that have a <video>.
-  const video = sources ? `<video muted${loop ? " loop" : ""} playsinline preload="none" aria-hidden="true" tabindex="-1">${sources}</video>` : "";
-  return `<div class="shot" style="${area(slide)}"><img ${imgSrc(slide.poster, sizes)} ${size(slide)}${load} decoding="async" alt="${escape(alt)}">${video}</div>`;
-}
-
-function renderChrome(lazy, alt, sizes, f = frame) {
-  const altAttr = alt ? ` alt="${escape(en["frame.alt"])}"` : ' alt=""';
-  const load = lazy ? ' loading="lazy"' : alt ? ' fetchpriority="high"' : "";
-  return `<img class="chrome" ${imgSrc(f.image, sizes)} width="${f.width}" height="${f.height}"${load} decoding="async"${altAttr}>`;
-}
-
-/** A card in a narrowed window, or a fullscreen take, takes that shape (styles.css: --ar). */
-function cardShape(slide) {
-  const s = slide.fullscreen ?? slide.frame;
-  return s ? ` style="--ar:${(s.width / s.height).toFixed(4)}"` : "";
-}
-
-/** The window frame over a stage card; a fullscreen take has none. */
-function cardChrome(slide, lazy, alt, sizes) {
-  return slide.fullscreen ? "" : renderChrome(lazy, alt, sizes, slide.frame ?? (slide.chrome ? { ...frame, image: slide.chrome } : frame));
-}
-
-/** The card's classes: "is-full" for a fullscreen take (styles.css). */
-function cardClass(base, slide) {
-  return `card ${base}${slide.fullscreen ? " is-full" : ""}`;
-}
-
-/** Five windows fanned in depth, standing still (a short entrance on load, a mouse tilt). */
-function renderStage() {
-  const st = manifest.stage;
-  const near = st.near.map(stageCard);
-  const center = stageCard(st.center);
-  const farH = Math.round((640 * frame.height) / frame.width);
-  const far = (src, side) =>
-    `          <div class="card card-far card-${side}" aria-hidden="true"><img src="${escape(src)}" width="640" height="${farH}" loading="lazy" decoding="async" alt=""></div>`;
-  // A still is its image only. A slide plays its clip (its poster and sources, the same files as
-  // its tour feature but its own <video>): main.js starts it after the front window's clip, on wide
-  // screens only, and pauses it with the front window.
-  const side = (slide, s) => slide.sources
-    ? `          <div class="${cardClass(`card-near card-${s}`, slide)}" aria-hidden="true" data-companion="hero"${cardShape(slide)}>${cardChrome(slide, true, false, "near")}${renderShot(slide, { lazy: true, sizes: "near" })}</div>`
-    : `          <div class="${cardClass(`card-near card-${s}`, slide)}" aria-hidden="true"${cardShape(slide)}>${cardChrome(slide, true, false, "near")}<div class="shot" style="${area(slide)}"><img ${imgSrc(slide.poster, "near")} ${size(slide)} loading="lazy" decoding="async" alt=""></div></div>`;
-  return [
-    far(st.far[0], "l"),
-    far(st.far[1], "r"),
-    side(near[0], "l"),
-    side(near[1], "r"),
-    `          <div class="${cardClass("card-main", center)}" data-media="hero"${cardShape(center)}>${cardChrome(center, false, true, "hero")}${renderShot(center, { lazy: false, sizes: "hero", alt: center.fullscreen ? en["frame.alt"] : "" })}</div>`,
-  ].join("\n");
 }
 
 /**

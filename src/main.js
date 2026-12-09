@@ -1,6 +1,5 @@
 // Vestra Player download page: the download button for the visitor's system,
-// the playing windows (stage and feature themes), the stage parallax and
-// the one-shot reveals. Each language
+// the playing feature window and the one-shot reveals. Each language
 // is its own prerendered page, so nothing here translates.
 // Plain script, no dependencies.
 (() => {
@@ -114,14 +113,10 @@
     });
   })();
 
-  // ---- Media: one window plays at a time ----
-  // Every [data-media] window (the stage's front window) and the features' sticky window (a layer
-  // per theme) holds a poster and a muted video. The most visible window plays (the features' from 60 % visible)
-  // and every other one is paused, so only one window decodes at a time. Its companions
-  // ([data-companion] cards, the stage's side windows) play with it: they load only once its own
-  // clip is playing, and only while they are shown (wide screens; the cards are display: none
-  // below). Nothing loads or plays with reduced motion, Save-Data or a hidden tab (no pause button:
-  // removed on 2026-11-13, user request).
+  // ---- Media: the features' window plays while it is on screen ----
+  // The features' sticky window holds a poster and a muted video per theme. It plays from 60 %
+  // visible and pauses otherwise. Nothing loads or plays with reduced motion, Save-Data or a hidden
+  // tab (no pause button: removed on 2026-11-13, user request).
 
   const mayMove = () => !reduce.matches && !saveData && !document.hidden;
   function safePlay(video) {
@@ -330,21 +325,8 @@
   })();
 
   (() => {
-    const units = $$("[data-media]")
-      .map((el) => ({
-        el, shot: $(".shot", el), video: $("video", el), ratio: 0, started: false,
-        companions: $$(`[data-companion="${el.dataset.media}"]`)
-          .map((card) => ({ shot: $(".shot", card), video: $("video", card) }))
-          .filter((c) => c.video),
-      }))
-      .filter((u) => u.video);
-    // The features' sticky window is one more window, played by the tour (from 60 % visible).
-    if (tour) units.push({ el: tour.el, tour, ratio: 0, min: 0.6, companions: [] });
-    // The stage's side windows are shown from this width on (styles.css).
-    const wide = window.matchMedia("(min-width: 861px)");
-    if (!units.length || !hasIO) return;
-
-    const load = (u) => loadVideo(u.video);
+    if (!tour || !hasIO) return;
+    let ratio = 0;
 
     let ready = document.readyState === "complete";
     if (!ready) {
@@ -356,27 +338,7 @@
     }
 
     function sync() {
-      if (!ready) return;
-      let best = null;
-      for (const u of units) if (u.ratio >= (u.min ?? 0.35) && (!best || u.ratio > best.ratio)) best = u;
-      const allowed = mayMove();
-      for (const u of units) {
-        const on = u === best && allowed;
-        if (u.tour) {
-          u.tour.activate(on);
-          continue;
-        }
-        if (on) {
-          load(u);
-          safePlay(u.video);
-        } else if (!u.video.paused) u.video.pause();
-        for (const c of u.companions) {
-          if (on && u.started && wide.matches) {
-            load(c);
-            safePlay(c.video);
-          } else if (!c.video.paused) c.video.pause();
-        }
-      }
+      if (ready) tour.activate(ratio >= 0.6 && mayMove());
     }
 
     // .motion: something may play (styles.css shows the live captions and rails then).
@@ -384,29 +346,11 @@
       root.classList.toggle("motion", !reduce.matches && !saveData);
     }
 
-    for (const u of units) {
-      if (u.tour) continue;
-      // The video fades in over its poster once frames arrive.
-      u.video.addEventListener("playing", () => u.shot.classList.add("is-live"));
-      for (const c of u.companions) c.video.addEventListener("playing", () => c.shot.classList.add("is-live"));
-      // The companions start once the window's own clip plays (it loads first).
-      if (u.companions.length) {
-        u.video.addEventListener("playing", () => {
-          if (u.started) return;
-          u.started = true;
-          sync();
-        });
-      }
-    }
-
     const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const u = units.find((x) => x.el === entry.target);
-        if (u) u.ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
-      }
+      for (const entry of entries) ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
       sync();
     }, { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] });
-    for (const u of units) io.observe(u.el);
+    io.observe(tour.el);
     // A theme's video is fetched once its entry is within one screen of the viewport.
     const near = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -420,40 +364,7 @@
 
     document.addEventListener("visibilitychange", sync);
     reduce.addEventListener?.("change", () => { controls(); sync(); });
-    wide.addEventListener?.("change", sync);
     controls();
-  })();
-
-  // ---- Stage parallax: a gentle tilt that follows a mouse (±6°) ----
-  // Only for a fine pointer that hovers, never with reduced motion. The tilt is a separate,
-  // outer element from the one the scroll animation moves, so the two transforms never fight.
-  // Pointer events only record the position; one frame applies it (two custom properties).
-
-  (() => {
-    const pin = $(".hero .pin");
-    const tilt = pin && $(".tilt", pin);
-    if (!tilt) return;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const MAX = 6;
-    let x = 0;
-    let y = 0;
-    let frame = 0;
-    const apply = () => {
-      frame = 0;
-      tilt.style.setProperty("--ry", `${(x * MAX).toFixed(2)}deg`);
-      tilt.style.setProperty("--rx", `${(-y * MAX).toFixed(2)}deg`);
-    };
-    const queue = () => { if (!frame) frame = requestAnimationFrame(apply); };
-    const reset = () => { x = 0; y = 0; queue(); };
-    pin.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || !fine.matches || reduce.matches) return;
-      x = Math.max(-1, Math.min(1, (event.clientX / window.innerWidth) * 2 - 1));
-      y = Math.max(-1, Math.min(1, (event.clientY / window.innerHeight) * 2 - 1));
-      queue();
-    }, { passive: true });
-    pin.addEventListener("pointerleave", reset);
-    reduce.addEventListener?.("change", reset);
-    fine.addEventListener?.("change", reset);
   })();
 
   // ---- Reveals: each block rises into place once, the first time it comes on screen ----
