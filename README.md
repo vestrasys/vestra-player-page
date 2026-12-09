@@ -4,7 +4,7 @@ The single-page website for downloading Vestra Player:
 a hero whose player windows stand fanned in depth and gather into one as the
 page scrolls, with download buttons (the visitor's system first); the features as
 three themes (each a window playing the theme's loop, the active feature's caption
-and a rail of its features), open source, and the closing download buttons. Static output for
+and a rail of its features), and open source. Static output for
 Cloudflare Pages; plain HTML, CSS and JavaScript built by a Node script with no
 dependencies. English (`/`) and Simplified Chinese (`/zh-hans/`), each a
 prerendered page.
@@ -115,6 +115,10 @@ page, which the footer links.
   differs or is missing, since that button would lead nowhere. When latest.json
   cannot be fetched (no release yet, a private repository, no network) it only
   warns and builds the fallback; the buttons still use their fixed links.
+  An enabled asset without a `latestKey` (the portable zip, which latest.json
+  does not list and which the release publishes under its versioned name only)
+  is found by its `pattern` in the release's `SHA256SUMS` and linked by tag,
+  its size read from the download's `Content-Length`.
   `RELEASE_LATEST_JSON=path/to/latest.json npm run build` reads a local file
   instead (also with `build:offline`), to try the checks.
 - **`provider: "github"`** reads `github.owner/repo` through the GitHub REST API.
@@ -125,15 +129,14 @@ page, which the footer links.
   hosted elsewhere (see below).
 - **`assets`**: one entry per download. `pattern` is a regular expression for
   the file name; `enabled: false` hides the entry (for example `macos-x64` or
-  `macos-universal` until such builds exist). The hero and the closing
-  section show a button per system, each with its short requirements: the
+  `macos-universal` until such builds exist). The hero shows a button per system, each with its short requirements: the
   visitor's system first as the primary button (macOS visitors get the
   universal, else Apple silicon, else Intel build; everyone else the Windows
   installer), the other one secondary, and a greyed, disabled Linux entry
-  ("coming soon", not a link). While neither group is on screen a small
+  ("coming soon", not a link). While they are off screen a small
   button in the header leads to the visitor's download. "All downloads" in the
   header nav (kept on narrow screens, where the section links are hidden) opens
-  a dialog with every enabled file and the full requirements.
+  a dialog listing every enabled file: its label, size and download link only.
 - **The buttons** link straight to the latest installer, independent of the
   metadata: `https://github.com/<github.owner>/<github.repo>/releases/latest/download/<name>`,
   with the fixed names in `site.config.json` `downloads` (`windows`, `macos`,
@@ -416,7 +419,8 @@ npm run encode -- store-4-cut.mp4 --id store-4 --size 1874x1080 --duration 7.383
 npm run encode -- ai-5-cut.mp4 --id ai-5 --size 1874x1080 --crf-av1 41 --crf-h264 30 --poster-at 11.0
 
 # Hero stage cards (the tour keeps its own clips). hero-adjust is a plain
-# (pointer: every take below goes through C:estraec	oolspointer.mjs; takes with the system
+# (pointer: every take below goes through C:estra
+ec	oolspointer.mjs; takes with the system
 # arrow baked in are tracked by track.mjs first and use <take>-ptr.mkv)
 # encode of its own take (player 0.7.6, maximized, no sidebar, 2560x1516 like the
 # frame, captured as the client area 2560x1476): column opened, Saturation

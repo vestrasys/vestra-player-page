@@ -79,7 +79,7 @@
       root.classList.add("nav-dl-on");
       return;
     }
-    // Every download button on the page (the hero's and the closing section's) counts.
+    // Every download button on the page (the hero's) counts; below them the header's shows.
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -318,7 +318,8 @@
     let queued = 0;
     addEventListener("scroll", () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; pick(); }); }, { passive: true });
     addEventListener("resize", pick);
-    pick();
+    // The first pick waits for a frame: read during start-up, the boxes forced a layout.
+    requestAnimationFrame(pick);
     return {
       el: win,
       activate(on) {

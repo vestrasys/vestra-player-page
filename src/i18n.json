@@ -45,7 +45,6 @@
     "os.stores.text": "Sharing plugins doesn't need our approval: anyone can run their own plugin store, even on GitHub, and the player installs and updates from it.",
     "os.stores.link": "Store guide",
 
-    "end.title": "Free and open source. Add what you need, or make your own.",
 
     "pf.title": "All downloads",
     "pf.close": "Close",
@@ -58,9 +57,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple silicon",
     "dl.arch.universal": "Universal",
-    "dl.note.installer": "Installs for your user only, without administrator rights. Not code-signed yet: if SmartScreen warns, choose <b>More info</b> → <b>Run anyway</b>.",
-    "dl.note.portable": "Unzip anywhere and run <code>vestra-host.exe</code>. Nothing is installed.",
-    "dl.note.dmg": "Drag Vestra Player into Applications. Not notarized yet: on first launch open <b>System Settings</b> → <b>Privacy &amp; Security</b> and click <b>Open Anyway</b>.",
 
     "ft.links": "Links",
     "ft.player": "Player source code",
@@ -70,8 +66,7 @@
     "ft.page": "This website's source",
     "ft.licence": "Vestra Player is licensed under {player}. The plugin SDK and the plugin repository are licensed under {plugins}.",
     "ft.credits": "Footage and games on this page",
-    "ft.creditsNote": "The films are short excerpts shown playing inside Vestra Player, some recoloured, cropped or sped up. Vestra Player is not affiliated with or endorsed by the Blender Foundation.",
-    "ft.trademark": "YouTube is a trademark of Google LLC. Vestra Player is not affiliated with YouTube or Google.",
+    "ft.trademark": "YouTube is a trademark of Google LLC.",
 
     "nf.title": "Page not found · Vestra Player",
     "nf.heading": "This page doesn't exist.",
@@ -124,7 +119,6 @@
     "os.stores.text": "分享插件不必经过我们审核：任何人都可以开自己的插件商店，放在 GitHub 上也行，播放器可以从中安装和更新插件。",
     "os.stores.link": "自建指南",
 
-    "end.title": "免费开源。需要什么装什么，也能自己做。",
 
     "pf.title": "全部下载",
     "pf.close": "关闭",
@@ -137,9 +131,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple 芯片",
     "dl.arch.universal": "通用",
-    "dl.note.installer": "仅为当前用户安装，无需管理员权限。暂未代码签名：如果 SmartScreen 发出警告，请点击<b>更多信息</b> → <b>仍要运行</b>。",
-    "dl.note.portable": "解压到任意位置，运行 <code>vestra-host.exe</code> 即可，不会安装任何东西。",
-    "dl.note.dmg": "把 Vestra Player 拖到“应用程序”文件夹。暂未经过公证：首次打开时请进入<b>系统设置</b> → <b>隐私与安全性</b>，点击<b>仍要打开</b>。",
 
     "ft.links": "链接",
     "ft.player": "播放器源代码",
@@ -149,8 +140,7 @@
     "ft.page": "本网站源代码",
     "ft.licence": "Vestra Player 采用 {player} 许可。插件 SDK 和插件仓库采用 {plugins} 许可。",
     "ft.credits": "本页中的视频与游戏",
-    "ft.creditsNote": "影片均为在 Vestra Player 中播放的简短片段，部分经过调色、裁切或加速。Vestra Player 与 Blender 基金会无关联，也未获其认可。",
-    "ft.trademark": "YouTube 是 Google LLC 的商标。Vestra Player 与 YouTube 和 Google 均无关联。",
+    "ft.trademark": "YouTube 是 Google LLC 的商标。",
 
     "nf.title": "找不到页面 · Vestra Player",
     "nf.heading": "页面不存在",
@@ -203,7 +193,6 @@
     "os.stores.text": "分享外掛不必經過我們審核：任何人都能架設自己的外掛商店，放在 GitHub 上也行，播放器可以從中安裝和更新外掛。",
     "os.stores.link": "自架指南",
 
-    "end.title": "免費開源。需要什麼裝什麼，也能自己做。",
 
     "pf.title": "全部下載",
     "pf.close": "關閉",
@@ -216,9 +205,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple 晶片",
     "dl.arch.universal": "通用",
-    "dl.note.installer": "僅為目前的使用者安裝，不需要系統管理員權限。尚未進行程式碼簽署：如果 SmartScreen 發出警告，請點選<b>其他資訊</b> → <b>仍要執行</b>。",
-    "dl.note.portable": "解壓縮到任意位置，執行 <code>vestra-host.exe</code> 即可，不會安裝任何東西。",
-    "dl.note.dmg": "把 Vestra Player 拖到「應用程式」資料夾。尚未經過公證：首次開啟時請前往<b>系統設定</b> → <b>隱私權與安全性</b>，點選<b>強制打開</b>。",
 
     "ft.links": "連結",
     "ft.player": "播放器原始碼",
@@ -228,8 +214,7 @@
     "ft.page": "本網站原始碼",
     "ft.licence": "Vestra Player 採用 {player} 授權。外掛 SDK 和外掛儲存庫採用 {plugins} 授權。",
     "ft.credits": "本頁中的影片與遊戲",
-    "ft.creditsNote": "影片均為在 Vestra Player 中播放的簡短片段，部分經過調色、裁切或加速。Vestra Player 與 Blender 基金會無關，也未獲其認可。",
-    "ft.trademark": "YouTube 是 Google LLC 的商標。Vestra Player 與 YouTube 和 Google 均無關聯。",
+    "ft.trademark": "YouTube 是 Google LLC 的商標。",
 
     "nf.title": "找不到頁面 · Vestra Player",
     "nf.heading": "頁面不存在",
@@ -282,7 +267,6 @@
     "os.stores.text": "プラグインの公開に私たちの承認は要りません。誰でも自分のプラグインストアを運営でき（GitHub 上でも可）、プレーヤーはそこからインストールや更新ができます。",
     "os.stores.link": "ストアガイド",
 
-    "end.title": "無料でオープンソース。必要なものを足すのも、自分で作るのも自由。",
 
     "pf.title": "すべてのダウンロード",
     "pf.close": "閉じる",
@@ -295,9 +279,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple シリコン",
     "dl.arch.universal": "ユニバーサル",
-    "dl.note.installer": "現在のユーザーにのみインストールされ、管理者権限は不要です。まだコード署名されていないため、SmartScreen の警告が表示されたら<b>詳細情報</b> → <b>実行</b>を選んでください。",
-    "dl.note.portable": "好きな場所に展開して <code>vestra-host.exe</code> を実行するだけ。何もインストールされません。",
-    "dl.note.dmg": "Vestra Player を「アプリケーション」フォルダにドラッグします。まだ公証されていないため、初回起動時に<b>システム設定</b> → <b>プライバシーとセキュリティ</b>を開き、<b>このまま開く</b>をクリックしてください。",
 
     "ft.links": "リンク",
     "ft.player": "プレーヤーのソースコード",
@@ -307,8 +288,7 @@
     "ft.page": "このサイトのソースコード",
     "ft.licence": "Vestra Player のライセンスは {player} です。プラグイン SDK とプラグインリポジトリのライセンスは {plugins} です。",
     "ft.credits": "このページの映像とゲーム",
-    "ft.creditsNote": "映像はいずれも Vestra Player で再生した短い抜粋で、一部は色調補正、トリミング、早送りをしています。Vestra Player は Blender Foundation と提携しておらず、その承認も受けていません。",
-    "ft.trademark": "YouTube は Google LLC の商標です。Vestra Player は YouTube および Google と提携していません。",
+    "ft.trademark": "YouTube は Google LLC の商標です。",
 
     "nf.title": "ページが見つかりません · Vestra Player",
     "nf.heading": "ページが見つかりません",
@@ -361,7 +341,6 @@
     "os.stores.text": "플러그인 공유에 저희 승인은 필요 없습니다. 누구나 GitHub에서도 자신만의 스토어를 운영할 수 있고, 플레이어는 거기서 설치하고 업데이트합니다.",
     "os.stores.link": "스토어 가이드",
 
-    "end.title": "무료 오픈 소스. 필요한 걸 더하거나, 직접 만들어 보세요.",
 
     "pf.title": "전체 다운로드",
     "pf.close": "닫기",
@@ -374,9 +353,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple 실리콘",
     "dl.arch.universal": "유니버설",
-    "dl.note.installer": "현재 사용자에게만 설치되며 관리자 권한이 필요 없습니다. 아직 코드 서명이 되어 있지 않으니, SmartScreen 경고가 나타나면 <b>추가 정보</b> → <b>실행</b>을 선택하세요.",
-    "dl.note.portable": "원하는 곳에 압축을 풀고 <code>vestra-host.exe</code>를 실행하면 됩니다. 아무것도 설치되지 않습니다.",
-    "dl.note.dmg": "Vestra Player를 응용 프로그램 폴더로 드래그하세요. 아직 공증을 받지 않았으니, 처음 실행할 때 <b>시스템 설정</b> → <b>개인정보 보호 및 보안</b>에서 <b>그래도 열기</b>를 클릭하세요.",
 
     "ft.links": "링크",
     "ft.player": "플레이어 소스 코드",
@@ -386,8 +362,7 @@
     "ft.page": "이 웹사이트의 소스 코드",
     "ft.licence": "Vestra Player는 {player} 라이선스입니다. 플러그인 SDK와 플러그인 저장소는 {plugins} 라이선스입니다.",
     "ft.credits": "이 페이지의 영상과 게임",
-    "ft.creditsNote": "영상은 모두 Vestra Player에서 재생한 짧은 발췌본이며, 일부는 색 보정, 자르기, 배속 처리를 거쳤습니다. Vestra Player는 Blender Foundation과 제휴 관계가 아니며 보증을 받지 않았습니다.",
-    "ft.trademark": "YouTube는 Google LLC의 상표입니다. Vestra Player는 YouTube 및 Google과 제휴 관계가 없습니다.",
+    "ft.trademark": "YouTube는 Google LLC의 상표입니다.",
 
     "nf.title": "페이지를 찾을 수 없음 · Vestra Player",
     "nf.heading": "페이지를 찾을 수 없습니다",
@@ -440,7 +415,6 @@
     "os.stores.text": "Ohne unsere Freigabe: Jeder kann einen eigenen Plugin-Store betreiben, auch auf GitHub, und der Player installiert und aktualisiert daraus.",
     "os.stores.link": "Store-Anleitung",
 
-    "end.title": "Kostenlos und Open Source. Holen Sie sich, was Sie brauchen, oder bauen Sie es selbst.",
 
     "pf.title": "Alle Downloads",
     "pf.close": "Schließen",
@@ -453,9 +427,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple Chip",
     "dl.arch.universal": "Universal",
-    "dl.note.installer": "Installiert nur für Ihr Benutzerkonto, ohne Administratorrechte. Noch nicht codesigniert: Wenn SmartScreen warnt, wählen Sie <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>.",
-    "dl.note.portable": "An einem beliebigen Ort entpacken und <code>vestra-host.exe</code> starten. Es wird nichts installiert.",
-    "dl.note.dmg": "Ziehen Sie Vestra Player in den Ordner „Programme“. Noch nicht notarisiert: Öffnen Sie beim ersten Start <b>Systemeinstellungen</b> → <b>Datenschutz &amp; Sicherheit</b> und klicken Sie auf <b>Dennoch öffnen</b>.",
 
     "ft.links": "Links",
     "ft.player": "Quellcode des Players",
@@ -465,8 +436,7 @@
     "ft.page": "Quellcode dieser Website",
     "ft.licence": "Vestra Player steht unter der Lizenz {player}. Das Plugin-SDK und das Plugin-Repository stehen unter {plugins}.",
     "ft.credits": "Filme und Spiele auf dieser Seite",
-    "ft.creditsNote": "Die Filme sind kurze Ausschnitte, abgespielt in Vestra Player, teils umgefärbt, beschnitten oder beschleunigt. Vestra Player steht in keiner Verbindung zur Blender Foundation und wird nicht von ihr unterstützt.",
-    "ft.trademark": "YouTube ist eine Marke der Google LLC. Vestra Player steht in keiner Verbindung zu YouTube oder Google.",
+    "ft.trademark": "YouTube ist eine Marke der Google LLC.",
 
     "nf.title": "Seite nicht gefunden · Vestra Player",
     "nf.heading": "Diese Seite gibt es nicht.",
@@ -519,7 +489,6 @@
     "os.stores.text": "Sin pedirnos permiso: cualquiera puede crear su tienda de complementos, incluso en GitHub, y el reproductor instala y actualiza desde ahí.",
     "os.stores.link": "Guía de tiendas",
 
-    "end.title": "Gratis y de código abierto. Añade lo que necesites o crea lo tuyo.",
 
     "pf.title": "Todas las descargas",
     "pf.close": "Cerrar",
@@ -532,9 +501,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Chip de Apple",
     "dl.arch.universal": "Universal",
-    "dl.note.installer": "Se instala solo para tu usuario, sin permisos de administrador. Aún no tiene firma de código: si SmartScreen muestra una advertencia, elige <b>Más información</b> → <b>Ejecutar de todas formas</b>.",
-    "dl.note.portable": "Descomprímelo donde quieras y ejecuta <code>vestra-host.exe</code>. No se instala nada.",
-    "dl.note.dmg": "Arrastra Vestra Player a Aplicaciones. Aún no está notarizado: la primera vez, abre <b>Ajustes del Sistema</b> → <b>Privacidad y seguridad</b> y haz clic en <b>Abrir igualmente</b>.",
 
     "ft.links": "Enlaces",
     "ft.player": "Código fuente del reproductor",
@@ -544,8 +510,7 @@
     "ft.page": "Código fuente de este sitio",
     "ft.licence": "Vestra Player tiene licencia {player}. El SDK de complementos y el repositorio de complementos tienen licencia {plugins}.",
     "ft.credits": "Películas y juegos de esta página",
-    "ft.creditsNote": "Las películas son fragmentos breves reproducidos en Vestra Player, algunos con el color retocado, recortados o acelerados. Vestra Player no está afiliado a la Blender Foundation ni cuenta con su respaldo.",
-    "ft.trademark": "YouTube es una marca comercial de Google LLC. Vestra Player no está afiliado a YouTube ni a Google.",
+    "ft.trademark": "YouTube es una marca comercial de Google LLC.",
 
     "nf.title": "Página no encontrada · Vestra Player",
     "nf.heading": "Esta página no existe.",
@@ -598,7 +563,6 @@
     "os.stores.text": "Pas besoin de notre accord : chacun peut héberger son catalogue de plugins, même sur GitHub, d’où le lecteur installe et met à jour.",
     "os.stores.link": "Guide du catalogue",
 
-    "end.title": "Gratuit et open source. Ajoutez ce qu’il vous faut, ou créez le vôtre.",
 
     "pf.title": "Tous les téléchargements",
     "pf.close": "Fermer",
@@ -611,9 +575,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Puce Apple",
     "dl.arch.universal": "Universel",
-    "dl.note.installer": "S’installe pour votre seul compte, sans droits d’administrateur. Pas encore signé : si SmartScreen affiche un avertissement, choisissez <b>Informations complémentaires</b> → <b>Exécuter quand même</b>.",
-    "dl.note.portable": "Décompressez où vous voulez et lancez <code>vestra-host.exe</code>. Rien n’est installé.",
-    "dl.note.dmg": "Glissez Vestra Player dans Applications. Pas encore notarié : au premier lancement, ouvrez <b>Réglages Système</b> → <b>Confidentialité et sécurité</b> et cliquez sur <b>Ouvrir quand même</b>.",
 
     "ft.links": "Liens",
     "ft.player": "Code source du lecteur",
@@ -623,8 +584,7 @@
     "ft.page": "Code source de ce site",
     "ft.licence": "Vestra Player est sous licence {player}. Le SDK de plugins et le dépôt de plugins sont sous licence {plugins}.",
     "ft.credits": "Films et jeux sur cette page",
-    "ft.creditsNote": "Les films sont de courts extraits lus dans Vestra Player, parfois recolorés, recadrés ou accélérés. Vestra Player n’est ni affilié à la Blender Foundation ni approuvé par elle.",
-    "ft.trademark": "YouTube est une marque de Google LLC. Vestra Player n’est affilié ni à YouTube ni à Google.",
+    "ft.trademark": "YouTube est une marque de Google LLC.",
 
     "nf.title": "Page introuvable · Vestra Player",
     "nf.heading": "Cette page n’existe pas.",
@@ -677,7 +637,6 @@
     "os.stores.text": "Sem precisar da nossa aprovação: qualquer pessoa pode ter a própria loja de plugins, até no GitHub, e o player instala e atualiza por ela.",
     "os.stores.link": "Guia da loja",
 
-    "end.title": "Gratuito e de código aberto. Adicione o que precisar ou crie o seu.",
 
     "pf.title": "Todos os downloads",
     "pf.close": "Fechar",
@@ -690,9 +649,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple Silicon",
     "dl.arch.universal": "Universal",
-    "dl.note.installer": "Instala só para o seu usuário, sem permissão de administrador. Ainda sem assinatura de código: se o SmartScreen avisar, escolha <b>Mais informações</b> → <b>Executar assim mesmo</b>.",
-    "dl.note.portable": "Descompacte onde quiser e execute o <code>vestra-host.exe</code>. Nada é instalado.",
-    "dl.note.dmg": "Arraste o Vestra Player para Aplicativos. Ainda não notarizado: na primeira vez, abra <b>Ajustes do Sistema</b> → <b>Privacidade e Segurança</b> e clique em <b>Abrir Mesmo Assim</b>.",
 
     "ft.links": "Links",
     "ft.player": "Código-fonte do player",
@@ -702,8 +658,7 @@
     "ft.page": "Código-fonte deste site",
     "ft.licence": "O Vestra Player é licenciado sob {player}. O SDK de plugins e o repositório de plugins são licenciados sob {plugins}.",
     "ft.credits": "Filmes e jogos nesta página",
-    "ft.creditsNote": "Os filmes são trechos curtos exibidos no Vestra Player, alguns com cor ajustada, recortados ou acelerados. O Vestra Player não é afiliado à Blender Foundation nem endossado por ela.",
-    "ft.trademark": "YouTube é uma marca registrada da Google LLC. O Vestra Player não é afiliado ao YouTube nem ao Google.",
+    "ft.trademark": "YouTube é uma marca registrada da Google LLC.",
 
     "nf.title": "Página não encontrada · Vestra Player",
     "nf.heading": "Esta página não existe.",
@@ -756,7 +711,6 @@
     "os.stores.text": "Наше одобрение не нужно: любой может завести свой магазин плагинов, хоть на GitHub, а плеер будет ставить и обновлять плагины оттуда.",
     "os.stores.link": "Как создать магазин",
 
-    "end.title": "Бесплатный и открытый. Добавьте то, что нужно, или сделайте своё.",
 
     "pf.title": "Все загрузки",
     "pf.close": "Закрыть",
@@ -769,9 +723,6 @@
     "dl.arch.x64": "x64",
     "dl.arch.arm64": "Apple Silicon",
     "dl.arch.universal": "Универсальная",
-    "dl.note.installer": "Устанавливается только для вашей учётной записи, без прав администратора. Пока без цифровой подписи: если SmartScreen выдаст предупреждение, нажмите <b>Подробнее</b> → <b>Выполнить в любом случае</b>.",
-    "dl.note.portable": "Распакуйте в любое место и запустите <code>vestra-host.exe</code>. Ничего не устанавливается.",
-    "dl.note.dmg": "Перетащите Vestra Player в папку «Программы». Приложение пока не нотаризовано: при первом запуске откройте <b>Системные настройки</b> → <b>Конфиденциальность и безопасность</b> и нажмите <b>Всё равно открыть</b>.",
 
     "ft.links": "Ссылки",
     "ft.player": "Исходный код плеера",
@@ -781,8 +732,7 @@
     "ft.page": "Исходный код этого сайта",
     "ft.licence": "Vestra Player распространяется по лицензии {player}. SDK плагинов и репозиторий плагинов — по лицензии {plugins}.",
     "ft.credits": "Фильмы и игры на этой странице",
-    "ft.creditsNote": "Фильмы — короткие фрагменты, воспроизведённые в Vestra Player; некоторые перекрашены, обрезаны или ускорены. Vestra Player не связан с Blender Foundation и не одобрен ею.",
-    "ft.trademark": "YouTube — товарный знак Google LLC. Vestra Player не связан с YouTube и Google.",
+    "ft.trademark": "YouTube — товарный знак Google LLC.",
 
     "nf.title": "Страница не найдена · Vestra Player",
     "nf.heading": "Такой страницы нет.",

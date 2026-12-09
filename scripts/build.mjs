@@ -190,7 +190,6 @@ function renderPage(lang) {
     seo: renderSeo(lang),
     langMenu: renderLangMenu(lang, prefix),
     cta: renderCta("hero"),
-    ctaEnd: renderCta("end"),
     heroSource: renderHeroSource(),
     githubIcon: GITHUB_ICON,
     stage: renderStage(),
@@ -566,10 +565,8 @@ function renderLlmsFull() {
   para(enabled.map((asset) => {
     const info = assetInfo(asset);
     const facts = [text[`dl.kind.${asset.kind}`], text[`dl.arch.${asset.arch}`], info?.size ? megabytes(info.size) : null].filter(Boolean).join(", ");
-    return `- **${OS_NAMES[asset.os] ?? asset.os}**, ${facts}: [${info ? text["dl.get"] : text["hero.allReleases"]}](${downloadHref(asset)}). ${markdown(text[`dl.note.${asset.kind}`])}`;
-  }).concat(stableUrl("linux") ? [] : [`- **Linux**: ${text["hero.linuxSoon"]}`]).join("\n"));
-  const reqs = systems.filter((os) => text[`req.${os}`]).map((os) => text[`req.${os}`]);
-  if (reqs.length) para(`System requirements: ${reqs.join("; ")}.`);
+    return `- **${OS_NAMES[asset.os] ?? asset.os}**, ${facts}: [${info ? text["dl.get"] : text["hero.allReleases"]}](${downloadHref(asset)})`;
+  }).join("\n"));
 
   heading(2, text["tour.kicker"]);
   heading(3, text["tour.title"]);
@@ -595,9 +592,6 @@ function renderLlmsFull() {
     para(markdown(text[`os.${id}.text`]), href && `[${text[label]}](${href})`);
   }
 
-  heading(2, text["end.title"]);
-  para(buttonSystems.map((os) => `- [${text[ctaTitleKey(os)]}](${stableUrl(os)})`).join("\n"));
-
   heading(2, "Questions and answers");
   for (const [q, a] of qa) {
     heading(3, q);
@@ -611,7 +605,6 @@ function renderLlmsFull() {
   para(markdown(text["ft.licence"]));
   heading(2, text["ft.credits"]);
   para(creditLines("en").map((line) => `- ${line}`).join("\n"));
-  para(text["ft.creditsNote"]);
   para(text["ft.trademark"]);
   return out.join("\n\n") + "\n";
 }
@@ -887,7 +880,7 @@ function renderHeroSource() {
   return `      <a class="ghost-btn" href="${escape(github)}">${GITHUB_ICON}${t(key)}</a>`;
 }
 
-/** Every enabled file, opened from "All downloads"; checksums stay on the release page. Linux: not yet. */
+/** Every enabled file, opened from "All downloads": its label (size from the release data) and download link only (user ruling 2026-12-09); checksums stay on the release page. */
 function renderPlatforms() {
   const lines = [];
   if (!release.ok) lines.push(`    <p class="pf-fallback">${t("dl.fallback")}</p>`);
@@ -896,27 +889,19 @@ function renderPlatforms() {
     const info = assetInfo(asset);
     const facts = [t(`dl.kind.${asset.kind}`), t(`dl.arch.${asset.arch}`)];
     if (info?.size) facts.push(`<span>${escape(megabytes(info.size))}</span>`);
+    // One unbreakable group per fact (the system's name with the first, each "·" with the fact after
+    // it); a line may break only before a "·", so no line ends with one and no fact is split.
+    const sep = '<span class="sep" aria-hidden="true">·</span>';
+    facts[0] = `<b>${OS_NAMES[asset.os] ?? asset.os}</b> ${facts[0]}`;
+    const groups = facts.map((fact, i) => `<span class="pf-fact">${i ? sep : ""}${fact}</span>`);
     lines.push(`      <li class="pf-item">
         <div class="pf-text">
-          <p class="pf-name"><b>${OS_NAMES[asset.os] ?? asset.os}</b> ${facts.join('<span class="sep" aria-hidden="true">·</span>')}</p>
-          ${h(`dl.note.${asset.kind}`, "p", ' class="pf-note"')}
+          <p class="pf-name">${groups.join("<wbr>")}</p>
         </div>
         <a class="pf-get" href="${escape(downloadHref(asset))}">${info ? t("dl.get") : t("hero.allReleases")}</a>
       </li>`);
   }
-  if (!stableUrl("linux")) lines.push(`      <li class="pf-item pf-soon">
-        <div class="pf-text">
-          <p class="pf-name"><b>Linux</b> ${t("hero.linuxSoon")}</p>
-        </div>
-      </li>`);
   lines.push(`    </ul>`);
-  if (systems.some((os) => releaseConfig.requirements[os])) {
-    const req = systems
-      .filter((os) => releaseConfig.requirements[os])
-      .map((os) => t(`req.${os}`))
-      .join('<span class="sep" aria-hidden="true">·</span>');
-    lines.push(`    <p class="pf-req">${req}</p>`);
-  }
   return lines.join("\n");
 }
 
