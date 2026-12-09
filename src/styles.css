@@ -134,11 +134,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 /* Hidden (and inert) while another download button is on screen. It keeps its room, so showing
-   it moves nothing (no layout, no shift); only opacity and transform change. */
-:root:not(.nav-dl-on) .nav-dl {
-  opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-}
+   it moves nothing (no layout, no shift); only opacity and transform change. inert (in the markup,
+   toggled by main.js) keeps it out of focus, clicks and the accessibility tree; no visibility
+   transition: a delayed one runs on the main thread and dropped frames while scrolling. */
+:root:not(.nav-dl-on) .nav-dl { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 
 /* ---- Shared type ---- */
 
@@ -386,7 +385,8 @@ main { overflow-x: clip; }
 /* Progress: the active beat's bar is scaled by script (--p, from the video's clock); earlier beats are full. */
 .th-item .pg { display: block; width: 52px; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
 .th-item .pg b { display: block; height: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); }
-.th-item[aria-current] .pg b { transform: scaleX(var(--p, 0)); }
+/* Its own layer: --p changes on every video frame, and a transform on a layer is not repainted. */
+.th-item[aria-current] .pg b { transform: scaleX(var(--p, 0)); will-change: transform; }
 .th-item.done .pg b { transform: scaleX(1); }
 .th-item[aria-current], .th-item.done { opacity: 1; color: var(--text); }
 .th-item[aria-current] .ic { transform: scale(1.1); box-shadow: 0 0 0 2px #fa0aa8, 0 0 26px -4px rgba(250, 10, 168, 0.75); }

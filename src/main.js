@@ -318,7 +318,8 @@
     let queued = 0;
     addEventListener("scroll", () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; pick(); }); }, { passive: true });
     addEventListener("resize", pick);
-    pick();
+    // The first pick waits for a frame: read during start-up, the boxes forced a layout.
+    requestAnimationFrame(pick);
     return {
       el: win,
       activate(on) {
