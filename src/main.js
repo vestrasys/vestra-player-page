@@ -1,5 +1,5 @@
 // Vestra Player download page: the download button for the visitor's system,
-// the playing feature window and the one-shot reveals. Each language
+// the playing windows (the hero's and the features') and the one-shot reveals. Each language
 // is its own prerendered page, so nothing here translates.
 // Plain script, no dependencies.
 (() => {
@@ -92,16 +92,6 @@
     for (const b of buttons) io.observe(b);
   })();
 
-  // ---- Scroll cue: the hero's chevron fades out once the page is scrolled (styles.css .scrolled) ----
-
-  (() => {
-    if (!$(".scroll-cue")) return;
-    let queued = 0;
-    const update = () => { queued = 0; root.classList.toggle("scrolled", window.scrollY > 24); };
-    addEventListener("scroll", () => { if (!queued) queued = requestAnimationFrame(update); }, { passive: true });
-    update();
-  })();
-
   // ---- Other platforms: a dialog (the release page without script) ----
 
   (() => {
@@ -123,10 +113,12 @@
     });
   })();
 
-  // ---- Media: the features' window plays while it is on screen ----
-  // The features' sticky window holds a poster and a muted video per theme. It plays from 60 %
-  // visible and pauses otherwise. Nothing loads or plays with reduced motion, Save-Data or a hidden
-  // tab (no pause button: removed on 2026-11-13, user request).
+  // ---- Media: one window plays at a time ----
+  // The hero window (when it has a clip; a still has no <video>) and the features' sticky window (a
+  // layer per theme) hold a poster and a muted video. The most visible window plays (the features'
+  // from 60 % visible) and the other is paused, so only one window decodes at a time. Nothing loads
+  // or plays with reduced motion, Save-Data or a hidden tab (no pause button: removed on 2026-11-13,
+  // user request).
 
   const mayMove = () => !reduce.matches && !saveData && !document.hidden;
   function safePlay(video) {
@@ -335,8 +327,11 @@
   })();
 
   (() => {
-    if (!tour || !hasIO) return;
-    let ratio = 0;
+    const units = $$("[data-media]")
+      .map((el) => ({ el, shot: $(".shot", el), video: $("video", el), ratio: 0 }))
+      .filter((u) => u.video);
+    if (tour) units.push({ el: tour.el, tour, ratio: 0, min: 0.6 });
+    if (!units.length || !hasIO) return;
 
     let ready = document.readyState === "complete";
     if (!ready) {
@@ -348,7 +343,15 @@
     }
 
     function sync() {
-      if (ready) tour.activate(ratio >= 0.6 && mayMove());
+      if (!ready) return;
+      let best = null;
+      for (const u of units) if (u.ratio >= (u.min ?? 0.35) && (!best || u.ratio > best.ratio)) best = u;
+      for (const u of units) {
+        const on = u === best && mayMove();
+        if (u.tour) u.tour.activate(on);
+        else if (on) { loadVideo(u.video); safePlay(u.video); }
+        else if (!u.video.paused) u.video.pause();
+      }
     }
 
     // .motion: something may play (styles.css shows the live captions and rails then).
@@ -356,11 +359,16 @@
       root.classList.toggle("motion", !reduce.matches && !saveData);
     }
 
+    // The video fades in over its poster once frames arrive.
+    for (const u of units) if (!u.tour) u.video.addEventListener("playing", () => u.shot.classList.add("is-live"));
     const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+      for (const entry of entries) {
+        const u = units.find((x) => x.el === entry.target);
+        if (u) u.ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+      }
       sync();
     }, { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] });
-    io.observe(tour.el);
+    for (const u of units) io.observe(u.el);
     // A theme's video is fetched once its entry is within one screen of the viewport.
     const near = new IntersectionObserver((entries) => {
       for (const entry of entries) {

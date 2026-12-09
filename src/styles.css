@@ -1,5 +1,5 @@
-/* Vestra Player download page: a dark, cinematic page that opens on the headline and the
-   download buttons, then the features. Motion is transform and opacity only. */
+/* Vestra Player download page: a dark, cinematic page that opens on the headline, the download
+   buttons and one player window, then the features. Motion is transform and opacity only. */
 
 :root {
   /* Violet-tinted near-blacks of the player's Aurora palette (bg-video, bg-bar, bg-panel). */
@@ -148,45 +148,52 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .text-link { color: var(--accent-hi); text-decoration: none; font-weight: 600; }
 .text-link:hover { text-decoration: underline; }
 
-/* ---- Hero: the headline and the download buttons centred in the first screen, a scroll cue at
-   its foot; the features follow with ordinary scrolling (no snapping) ---- */
+/* ---- Hero: the headline and the download buttons near the top, one player window below them
+   whose lower half runs past the fold; the features follow with ordinary scrolling ---- */
 
 .hero { position: relative; }
 .pin {
   position: relative; isolation: isolate;
-  display: flex; flex-direction: column; justify-content: center;
-  min-height: 100vh; min-height: 100svh;
-  /* The header covers the top: the copy is centred in the room below it, with a band at the foot
-     for the cue. Both scale with the viewport's height. */
-  padding: calc(var(--header) + clamp(32px, 6vh, 72px)) var(--gutter) clamp(88px, 13vh, 150px);
+  padding: calc(var(--header) + clamp(36px, 7.5vh, 88px)) var(--gutter) 0;
 }
-/* The projector: warm light behind the buttons, a cool rim above. The layer reaches well below the
+/* The projector: warm light around the window, a cool rim above. The layer reaches well below the
    hero, nothing clips it, and every glow fades to nothing inside it: no edge where the features start. */
 .pin::before {
   content: ""; position: absolute; inset: 0 0 -200px; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(44% 40% at 50% 45%, rgba(250, 10, 168, 0.12), rgba(250, 10, 168, 0.05) 45%, transparent 100%),
-    radial-gradient(28% 32% at 36% 50%, rgba(122, 10, 250, 0.09), rgba(122, 10, 250, 0.035) 45%, transparent 100%),
-    radial-gradient(46% 38% at 50% 0%, rgba(16, 168, 252, 0.08), rgba(16, 168, 252, 0.03) 45%, transparent 100%);
+    radial-gradient(46% 36% at 50% 52%, rgba(250, 10, 168, 0.13), rgba(250, 10, 168, 0.05) 45%, transparent 100%),
+    radial-gradient(30% 28% at 30% 58%, rgba(122, 10, 250, 0.10), rgba(122, 10, 250, 0.035) 45%, transparent 100%),
+    radial-gradient(46% 30% at 50% 0%, rgba(16, 168, 252, 0.08), rgba(16, 168, 252, 0.03) 45%, transparent 100%);
 }
 .hero-copy { position: relative; z-index: 2; text-align: center; width: 100%; max-width: 1200px; margin: 0 auto; }
-/* The scroll cue: a quiet chevron at the first screen's foot that bobs slowly; it fades out once
-   the page is scrolled (main.js sets .scrolled) and stands still with reduced motion. */
-.scroll-cue {
-  position: absolute; z-index: 2; left: 50%; bottom: clamp(18px, 4vh, 44px);
-  display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%;
-  color: var(--muted); opacity: 0.55; transition: opacity 0.4s ease, color 0.2s ease;
+
+/* The window: the frame (title bar) over the player's picture, at the width it is shown (no scaling).
+   Its width also follows the viewport's height, so the top half is on the first screen. */
+.stage {
+  position: relative; z-index: 1; margin: clamp(32px, 6vh, 64px) auto 0;
+  width: min(1240px, 100%, (100vh - var(--header)) * 1.56);
+  perspective: 1600px; perspective-origin: 50% 0%;
 }
-.scroll-cue svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.scroll-cue:hover, .scroll-cue:focus-visible { color: var(--text); opacity: 0.9; }
-:root.scrolled .scroll-cue { opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-cue svg { animation: cue-bob 2.8s ease-in-out infinite; }
+.card {
+  position: relative; aspect-ratio: var(--ar, 2220 / 1390); border-radius: var(--win-radius); overflow: hidden; background: var(--ink-2);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 30px 70px -30px rgba(0, 0, 0, 0.8), 0 0 80px -24px rgba(250, 10, 168, 0.22);
+  transform-origin: 50% 100%;
 }
-@keyframes cue-bob {
-  0%, 100% { transform: translateY(-3px); opacity: 0.6; }
-  50% { transform: translateY(4px); opacity: 1; }
+/* A fullscreen take (no window frame): the picture alone, its own --ar (build.mjs). */
+.card.is-full { background: #000; }
+.card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot { position: absolute; overflow: hidden; background: #000; }
+.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot video { opacity: 0; transition: opacity 0.4s ease; }
+.shot.is-live video { opacity: 1; }
+/* Wide screens with scroll-driven animations: the window starts tipped back a little and straightens
+   over the first 60 % of a screen of scrolling. Phones, reduced motion and other browsers: flat. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    .card { animation: straighten linear both; animation-timeline: scroll(root block); animation-range: 0 60vh; }
+  }
 }
+@keyframes straighten { from { transform: rotateX(14deg) scale(0.95); } to { transform: none; } }
 .hero h1 { font-size: var(--t-hero); font-weight: 700; letter-spacing: -0.045em; max-width: 19em; margin: 0 auto; }
 :root:is([lang="zh-Hans"], [lang="zh-Hant"], [lang="ja"], [lang="ko"]) .hero h1 { letter-spacing: 0.01em; }
 .hero h1::after { content: ""; display: block; width: 96px; height: 3px; margin: 20px auto 0; border-radius: 2px; background: var(--brand); }
@@ -478,7 +485,8 @@ main { overflow-x: clip; }
   .brand span { display: none; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   /* The stacked buttons are tall already: less room above the headline and before the features. */
-  .pin { padding-top: calc(var(--header) + 28px); padding-bottom: 84px; }
+  .stage { margin-top: 28px; }
+  .pin { padding-top: calc(var(--header) + 28px); }
   .themes { padding-top: 64px; }
   .cta { flex-direction: column; align-items: stretch; }
   .cta-btn, .ghost-btn { justify-content: center; }

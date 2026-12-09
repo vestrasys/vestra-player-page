@@ -1,5 +1,5 @@
 {
-  "$comment": "Feature themes and the structured data's screenshot. Paths are relative to the site root (this repository's root at build time). Encode a recording with scripts/encode-clip.mjs and edit only this file; see README.md 'Replacing media' and 'Feature themes'. The full clips (\"slides\", \"Watch the full clip\") were removed on 2026-11-12 (user ruling). The hero's depth stage (\"stage\") was removed in the no-hero variant; \"screenshot\" is the still of the player that structured data names (its former front window).",
+  "$comment": "The hero window and feature themes. Paths are relative to the site root (this repository's root at build time). Encode a recording with scripts/encode-clip.mjs and edit only this file; see README.md 'Replacing media' and 'Feature themes'. The full clips (\"slides\", \"Watch the full clip\") were removed on 2026-11-12 (user ruling).",
   "backdrop": {
     "poster": "media/posters/aurora.webp",
     "sources": [
@@ -44,7 +44,13 @@
       }
     }
   },
-  "screenshot": "media/posters/hero-player.webp",
+  "stage": {
+    "$comment": "The hero window: one player window under the headline (the depth stage's side windows were dropped in this variant). \"center\" is a slide id or a card: {\"poster\", \"sources\"?} over the frame's client area (or the \"area\" it names), \"chrome\" = the main frame re-rendered with its own title, or \"fullscreen\": {width, height} for a take without a frame. Without \"sources\" the window is a still. Current: 03-playlist.png of 2026-12-05, a 2426 x 1400 player capture with Big Buck Bunny, the playlist with thumbnails and the seek preview at 05:30, scaled to 1728 px; \"chrome\" is frame.webp with the title Big Buck Bunny (2008).mp4 - Vestra Player. Its poster is also the structured data's screenshot.",
+    "center": {
+      "poster": "media/posters/hero-player.webp",
+      "chrome": "media/frame/frame-bbb.webp"
+    }
+  },
   "themes": [
     {
       "id": "player",

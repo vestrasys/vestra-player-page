@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="{{var:css}}">
+<link rel="preload" as="image" href="{{var:lcpImage}}" imagesrcset="{{var:lcpSrcset}}" imagesizes="{{var:lcpSizes}}" fetchpriority="high">
 <script src="{{var:js}}" defer></script>
 </head>
 <body>
@@ -39,8 +40,9 @@
 </header>
 
 <main id="main">
-  <!-- The first screen: the headline and the download buttons, centred in the viewport, and a
-       scroll cue down to the features, which follow with ordinary scrolling. -->
+  <!-- The first screen: the headline and the download buttons, then one player window whose lower
+       half runs past the fold. On wide screens with scroll-driven animations it starts tipped back
+       and straightens as the page scrolls; otherwise (phones, reduced motion) it lies flat. -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="pin">
       <div class="hero-copy">
@@ -50,7 +52,9 @@
 {{slot:heroSource}}
         </div>
       </div>
-      <a class="scroll-cue" href="#features" aria-label="{{t:hero.scrollCue}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
+      <div class="stage">
+{{slot:stage}}
+      </div>
     </div>
   </section>
 
