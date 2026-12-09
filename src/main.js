@@ -92,6 +92,16 @@
     for (const b of buttons) io.observe(b);
   })();
 
+  // ---- Scroll cue: the hero's chevron fades out once the page is scrolled (styles.css .scrolled) ----
+
+  (() => {
+    if (!$(".scroll-cue")) return;
+    let queued = 0;
+    const update = () => { queued = 0; root.classList.toggle("scrolled", window.scrollY > 24); };
+    addEventListener("scroll", () => { if (!queued) queued = requestAnimationFrame(update); }, { passive: true });
+    update();
+  })();
+
   // ---- Other platforms: a dialog (the release page without script) ----
 
   (() => {

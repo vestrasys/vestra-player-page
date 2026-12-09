@@ -39,7 +39,8 @@
 </header>
 
 <main id="main">
-  <!-- The first screen: the headline and the download buttons; the features follow right below. -->
+  <!-- The first screen: the headline and the download buttons, centred in the viewport, and a
+       scroll cue down to the features, which follow with ordinary scrolling. -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="pin">
       <div class="hero-copy">
@@ -49,6 +50,7 @@
 {{slot:heroSource}}
         </div>
       </div>
+      <a class="scroll-cue" href="#features" aria-label="{{t:hero.scrollCue}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
     </div>
   </section>
 

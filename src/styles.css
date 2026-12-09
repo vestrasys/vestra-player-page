@@ -148,22 +148,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .text-link { color: var(--accent-hi); text-decoration: none; font-weight: 600; }
 .text-link:hover { text-decoration: underline; }
 
-/* ---- Hero: the headline and the download buttons, a compact first screen; the features follow ---- */
+/* ---- Hero: the headline and the download buttons centred in the first screen, a scroll cue at
+   its foot; the features follow with ordinary scrolling (no snapping) ---- */
 
 .hero { position: relative; }
 .pin {
-  position: relative; overflow: hidden; isolation: isolate;
-  padding: calc(var(--header) + clamp(48px, 11vh, 112px)) var(--gutter) clamp(24px, 5vh, 56px);
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 100vh; min-height: 100svh;
+  /* The header covers the top: the copy is centred in the room below it, with a band at the foot
+     for the cue. Both scale with the viewport's height. */
+  padding: calc(var(--header) + clamp(32px, 6vh, 72px)) var(--gutter) clamp(88px, 13vh, 150px);
 }
-/* The projector: warm light under the buttons, a cool rim above. */
+/* The projector: warm light behind the buttons, a cool rim above. The layer reaches well below the
+   hero, nothing clips it, and every glow fades to nothing inside it: no edge where the features start. */
 .pin::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: 0 0 -200px; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(46% 60% at 50% 88%, rgba(250, 10, 168, 0.14), transparent 72%),
-    radial-gradient(34% 50% at 32% 92%, rgba(122, 10, 250, 0.10), transparent 70%),
-    radial-gradient(70% 60% at 50% 0%, rgba(16, 168, 252, 0.10), transparent 70%);
+    radial-gradient(44% 40% at 50% 45%, rgba(250, 10, 168, 0.12), rgba(250, 10, 168, 0.05) 45%, transparent 100%),
+    radial-gradient(28% 32% at 36% 50%, rgba(122, 10, 250, 0.09), rgba(122, 10, 250, 0.035) 45%, transparent 100%),
+    radial-gradient(46% 38% at 50% 0%, rgba(16, 168, 252, 0.08), rgba(16, 168, 252, 0.03) 45%, transparent 100%);
 }
-.hero-copy { position: relative; z-index: 2; text-align: center; max-width: 1200px; margin: 0 auto; }
+.hero-copy { position: relative; z-index: 2; text-align: center; width: 100%; max-width: 1200px; margin: 0 auto; }
+/* The scroll cue: a quiet chevron at the first screen's foot that bobs slowly; it fades out once
+   the page is scrolled (main.js sets .scrolled) and stands still with reduced motion. */
+.scroll-cue {
+  position: absolute; z-index: 2; left: 50%; bottom: clamp(18px, 4vh, 44px);
+  display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%;
+  color: var(--muted); opacity: 0.55; transition: opacity 0.4s ease, color 0.2s ease;
+}
+.scroll-cue svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-cue:hover, .scroll-cue:focus-visible { color: var(--text); opacity: 0.9; }
+:root.scrolled .scroll-cue { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg { animation: cue-bob 2.8s ease-in-out infinite; }
+}
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(-3px); opacity: 0.6; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
 .hero h1 { font-size: var(--t-hero); font-weight: 700; letter-spacing: -0.045em; max-width: 19em; margin: 0 auto; }
 :root:is([lang="zh-Hans"], [lang="zh-Hant"], [lang="ja"], [lang="ko"]) .hero h1 { letter-spacing: 0.01em; }
 .hero h1::after { content: ""; display: block; width: 96px; height: 3px; margin: 20px auto 0; border-radius: 2px; background: var(--brand); }
@@ -194,31 +217,32 @@ a.cta-btn:hover { transform: translateY(-1px); }
 .ghost-btn:hover { border-color: var(--muted); background: rgba(255, 255, 255, 0.05); }
 
 /* ---- Quiet backgrounds for the middle sections (the hero's and the end's language, fainter):
-   a thin spectrum divider on top and a dot grid at the page's edges that fades in and out.
-   Static: nothing moves. ---- */
+   a dot grid at the page's edges that fades in and out behind the features (no divider: the hero
+   flows into them), and a thin spectrum divider above open source. Static: nothing moves. ---- */
 
 /* The glows reach past the viewport's sides: clipped here (body's clip alone still lets a phone
    widen its layout viewport). clip, not hidden: no scroll container. */
 main { overflow-x: clip; }
 .chapters, .open { position: relative; isolation: isolate; }
 /* Full-bleed layers inside the centred sections (body clips the overflow). */
-.chapters::before, .chapters::after, .open::before, .open::after {
+.chapters::before, .open::before, .open::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; width: 100vw; margin-left: -50vw;
 }
 /* The spectrum divider: the brand line, fading out at both ends. */
-.chapters::after, .open::before {
+.open::before {
   top: 0; height: 1px; left: 50%; width: min(960px, 100vw - 2 * var(--gutter)); margin-left: max(-480px, var(--gutter) - 50vw);
   background: var(--brand); opacity: 0.45;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
 }
-/* The dot grid: faint dots at the edges only (clear of the copy and the clips). */
+/* The dot grid: faint dots at the edges only (clear of the copy and the clips). It starts up behind
+   the hero and fades in over several hundred pixels, so it never begins at a line. */
 .chapters::before {
-  top: 0; bottom: 0; z-index: -2;
+  top: -320px; bottom: 0; z-index: -2;
   background: radial-gradient(circle, rgba(214, 160, 255, 0.2) 1px, transparent 1.6px) 50% 0 / 30px 30px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, transparent 34%, #000 58%, transparent 80%, #000 92%, transparent), linear-gradient(to right, #000, transparent 28%, transparent 72%, #000);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 160px, #000 820px, transparent 34%, #000 58%, transparent 80%, #000 92%, transparent), linear-gradient(to right, #000, transparent 28%, transparent 72%, #000);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, transparent 34%, #000 58%, transparent 80%, #000 92%, transparent), linear-gradient(to right, #000, transparent 28%, transparent 72%, #000);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 160px, #000 820px, transparent 34%, #000 58%, transparent 80%, #000 92%, transparent), linear-gradient(to right, #000, transparent 28%, transparent 72%, #000);
   mask-composite: intersect;
 }
 /* Open source: a cool rim from the left, a warm one low on the right (the end's glow takes over below). */
@@ -454,7 +478,7 @@ main { overflow-x: clip; }
   .brand span { display: none; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   /* The stacked buttons are tall already: less room above the headline and before the features. */
-  .pin { padding-top: calc(var(--header) + 36px); padding-bottom: 28px; }
+  .pin { padding-top: calc(var(--header) + 28px); padding-bottom: 84px; }
   .themes { padding-top: 64px; }
   .cta { flex-direction: column; align-items: stretch; }
   .cta-btn, .ghost-btn { justify-content: center; }
