@@ -611,7 +611,6 @@ function renderLlmsFull() {
   para(markdown(text["ft.licence"]));
   heading(2, text["ft.credits"]);
   para(creditLines("en").map((line) => `- ${line}`).join("\n"));
-  para(text["ft.creditsNote"]);
   para(text["ft.trademark"]);
   return out.join("\n\n") + "\n";
 }
