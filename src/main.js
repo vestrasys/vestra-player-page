@@ -79,7 +79,7 @@
       root.classList.add("nav-dl-on");
       return;
     }
-    // Every download button on the page (the hero's and the closing section's) counts.
+    // Every download button on the page (the hero's) counts; below them the header's shows.
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {

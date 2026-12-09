@@ -454,15 +454,13 @@ main { overflow-x: clip; }
 .os-card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
 .os-card p a { color: var(--text); }
 
-/* ---- Closing: one sentence, one button, the floor again ---- */
+/* ---- The not-found page's block (the page's closing section was removed on 2026-12-09) ---- */
 
 .end { position: relative; overflow: hidden; isolation: isolate; margin-top: 80px; padding: 140px var(--gutter) 160px; text-align: center; }
 .end::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 50% at 50% 70%, rgba(250, 10, 168, 0.13), transparent 75%), radial-gradient(40% 40% at 65% 80%, rgba(122, 10, 250, 0.12), transparent 75%); }
-.end h2 { position: relative; z-index: 1; font-size: var(--t-h2); max-width: 15em; margin: 0 auto; }
 .end .cta { position: relative; z-index: 1; margin-top: 36px; }
-.floor-end { bottom: 0; height: 100%; z-index: -1; transform: perspective(600px) rotateX(50deg); }
 
-/* ---- Not found (dist/404.html): the closing section's look, filling the screen ---- */
+/* ---- Not found (dist/404.html): that block filling the screen ---- */
 
 .end.nf { margin-top: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--header) + 48px); }
 .nf h1 { font-size: var(--t-h2); max-width: 15em; margin: 0 auto; }
@@ -494,10 +492,8 @@ main { overflow-x: clip; }
 .pf-item { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; background: var(--ink-2); border: 1px solid var(--line); }
 .pf-text { flex: 1; min-width: 0; }
 .pf-name { margin: 0; font-size: 0.95rem; }
-.pf-note { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
-.pf-note b { color: var(--text); font-weight: 600; }
+.pf-fact { white-space: nowrap; }
 .pf-get { flex: none; padding: 7px 15px; border-radius: 10px; font-weight: 650; font-size: 0.88rem; color: var(--text); text-decoration: none; border: 1.5px solid transparent; background: var(--dl-fill), var(--brand) border-box; }
-.pf-req { margin: 14px 0 0; font-size: 0.82rem; color: var(--muted); }
 
 /* ---- Reveals: each block rises into place once (main.js adds .reveals, then .in per block) ---- */
 

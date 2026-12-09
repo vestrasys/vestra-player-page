@@ -265,5 +265,29 @@ async function fromLatestJson(config, { file = null } = {}) {
     if (!entry) continue;
     assets[wanted.id] = { name: entry.file, url: `${base}/latest/download/${encodeURIComponent(entry.file)}`, size: entry.size, sha256: entry.sha256 };
   }
+  // Files latest.json does not list (no latestKey, e.g. the portable zip, published under its
+  // versioned name only): found by pattern in the release's SHA256SUMS, linked by tag; the size
+  // from the download's Content-Length. Unreachable: a warning, and the entry links the release page.
+  const unlisted = config.assets.filter((a) => a.enabled && !a.latestKey);
+  if (unlisted.length && !file) {
+    const tagBase = `${base}/download/v${version}`;
+    try {
+      const sums = parseSums(await get(`${tagBase}/SHA256SUMS`, {}, "text"));
+      for (const wanted of unlisted) {
+        const name = Object.keys(sums).find((n) => new RegExp(wanted.pattern).test(n));
+        if (!name) continue;
+        const url = `${tagBase}/${encodeURIComponent(safeName(name, `SHA256SUMS ${wanted.id} name`))}`;
+        let size = null;
+        try {
+          const head = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(20000) });
+          const length = Number(head.headers.get("content-length"));
+          if (head.ok && length > 0) size = length;
+        } catch { /* no size */ }
+        assets[wanted.id] = { name, url, size, sha256: sums[name] };
+      }
+    } catch (error) {
+      console.warn(`warning: SHA256SUMS: ${error.message}`);
+    }
+  }
   return { ok: true, version, date: published ? published.slice(0, 10) : null, notesUrl, prerelease: false, assets, latest };
 }
