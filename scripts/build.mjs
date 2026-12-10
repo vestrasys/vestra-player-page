@@ -863,9 +863,6 @@ function renderCta(where) {
         <span class="cta-text">${t(title, "span", ' class="cta-title"')}${t(`hero.sub.${os}`, "small", ' class="cta-sub"')}</span>
       </a>`;
   });
-  if (!stableUrl("linux")) buttons.push(`      <span class="cta-btn cta-soon" role="link" aria-disabled="true">
-        <span class="cta-text">${t("hero.linux", "span", ' class="cta-title"')}${t("hero.linuxSoon", "small", ' class="cta-sub"')}</span>
-      </span>`);
   return buttons.join("\n");
 }
 

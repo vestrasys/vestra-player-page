@@ -14,7 +14,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="{{var:css}}">
-<link rel="preload" as="image" href="{{var:lcpImage}}" imagesrcset="{{var:lcpSrcset}}" imagesizes="{{var:lcpSizes}}" fetchpriority="high">
+<link rel="stylesheet" href="hero/tiles.css">
+<link rel="stylesheet" href="hero/tiles7.css">
+<link rel="stylesheet" href="hero/layout.css">
+<script src="hero/tiles7.js" defer></script>
 <script src="{{var:js}}" defer></script>
 </head>
 <body>
@@ -40,25 +43,26 @@
 </header>
 
 <main id="main">
-  <!-- The depth stage: a tall track whose sticky viewport holds the copy and the fanned windows.
-       With scroll-driven animations the fan gathers into one front window; otherwise (and on
-       phones) the copy sits above one flat window. -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="pin">
-      <div class="floor" aria-hidden="true"></div>
-      <div class="hero-copy">
+    <!-- Concept I7c. The player on the left, its plugins on the right, the copy between them. The tiles are not links. -->
+    <div class="ix" data-hero-visual>
+      <div class="ix-copy">
+        <div class="hero-copy">
         <h1 id="hero-title">{{t:hero.title}}<br>{{t:hero.title2}}</h1>
         <div class="cta">
 {{slot:cta}}
 {{slot:heroSource}}
         </div>
       </div>
-      <div class="stage">
-        <div class="tilt">
-          <div class="fan">
-{{slot:stage}}
-          </div>
-        </div>
+      </div>
+      <div class="ix-tiles">
+        <div class="tl tl-seek tl-still" role="img" aria-label="Seek preview: move the pointer across the picture to see any moment of the film"><img src="hero/m/f1-08.jpg" alt=""><span class="pop"><img src="hero/m/h1-18.jpg" alt=""><span>06:31</span></span><span class="bar"><span class="trk"><span class="fill"></span><span class="tick"></span></span></span></div>
+        <div class="tl tl-store" role="group" aria-label="Plugin Store"><span class="tl-icons"><img src="hero/m/ic-amdmotion.webp" alt="AMD Motion Smoothing" data-desc="Doubles the frame rate on AMD Radeon GPUs." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-autoframe.webp" alt="Auto Frame" data-desc="Crops away empty borders so the picture fills." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-clipexport.webp" alt="Clip Export" data-desc="Saves and joins your best moments." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-loudness.webp" alt="Loudness" data-desc="Measures loudness the way broadcasters do." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-nvidiamotion.webp" alt="NVIDIA Motion Smoothing" data-desc="Doubles the frame rate on NVIDIA RTX GPUs." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-shaderupscale.webp" alt="Shader Upscale" data-desc="Makes video sharper as it plays." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-silenceskip.webp" alt="Silence Skipper" data-desc="Skips the pauses in talks and lectures." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-vestranes.webp" alt="VestraNES" data-desc="Plays NES games right in the player." tabindex="0" aria-describedby="tl-tip"><img src="hero/m/ic-vestratube.webp" alt="VestraTube" data-desc="Search YouTube and watch it in the player." tabindex="0" aria-describedby="tl-tip"></span><span class="tl-tip" id="tl-tip" role="tooltip"><b></b><span></span></span><span class="tl-label">Plugin Store</span></div>
+        <div class="tl tl-vid tl-ms" role="img" aria-label="Motion Smoothing: the same pan before and after, slowed down"><video src="hero/m/motion.mp4" poster="hero/m/motion-poster.jpg" muted loop playsinline preload="metadata"></video><span class="tl-tag" style="top:10px">Before</span><span class="tl-tag" style="top:calc(50% + 10px)">After</span><span class="tl-label">Motion Smoothing</span></div>
+        <div class="tl tl-cx" role="img" aria-label="Clip Export: three movie clips joined with crossfades, playing as one video"><div class="cx-pic"><video src="hero/m/merged.mp4" poster="hero/m/merged-poster.jpg" muted loop playsinline preload="metadata"></video><span class="tl-label">Clip Export</span></div><div class="cx-strip"><div class="cx-row"><span class="cx-part"><span class="cx-trk"><b></b></span><span class="cx-name">Movie clip 1</span></span><span class="cx-join" title="Crossfade"><i></i></span><span class="cx-part"><span class="cx-trk"><b></b></span><span class="cx-name">Movie clip 2</span></span><span class="cx-join" title="Crossfade"><i></i></span><span class="cx-part"><span class="cx-trk"><b></b></span><span class="cx-name">Movie clip 3</span></span><em class="cx-ph"></em></div></div></div>
+        <div class="tl tl-up tl-ge tl-ge7" role="img" aria-label="Shader Upscale: the original picture beside the sharpened one"><img src="hero/m/ge-off.png" alt=""><img class="on" src="hero/m/ge-on.png" alt=""><i></i><span class="tl-label">Original</span><span class="tl-label r">Shader Upscale</span></div>
+        <div class="tl tl-nes" role="img" aria-label="VestraNES: a NES game running in the player"><video src="hero/m/nes.mp4" poster="hero/m/nes-poster.jpg" muted loop playsinline preload="metadata"></video><span class="tl-label">VestraNES</span></div>
+        
       </div>
     </div>
   </section>
