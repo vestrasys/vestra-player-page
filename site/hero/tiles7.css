@@ -1,0 +1,46 @@
+/* ---- I7 (loaded after tiles.css) ---- */
+/* The wall is to look at, not to click: no tile is a link, and the pointer never changes shape. */
+[data-hero-visual] .tl, [data-hero-visual] .tl *, [data-hero-visual] .tl-pp { cursor: default !important; }
+
+/* Shader Upscale: the divider drifts between 45 % and 55 % of the width (I6: 38 % to 66 %). */
+.tl-ge7 { animation-name: tl-sweep7; }
+@keyframes tl-sweep7 { 0%, 100% { --cut: 50%; } 25% { --cut: 55%; } 75% { --cut: 45%; } }
+
+/* Plugin Store: hovering or focusing an icon names it. The card stops its own cycling meanwhile. */
+.tl-icons img { outline: none; }
+.tl-store.hold .tl-icons img { transition-duration: 0.22s; }
+.tl-tip { position: absolute; z-index: 5; left: 0; top: 0; width: max-content; max-width: min(268px, calc(100% - 16px)); padding: 8px 12px 9px; border-radius: 11px; background: #2a1b63; color: #fff; box-shadow: 0 10px 26px rgba(42, 27, 99, 0.35); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity 0.14s ease, transform 0.14s ease; }
+.tl-tip.on { opacity: 1; transform: none; }
+.tl-tip b { display: block; font: 700 0.84rem/1.25 var(--display); letter-spacing: 0.005em; }
+.tl-tip span { display: block; text-wrap: balance; margin-top: 3px; font: 450 0.76rem/1.35 var(--font); color: rgba(255, 255, 255, 0.8); }
+/* The little arrow points at the icon; --ax is its x inside the tip. */
+.tl-tip::after { content: ""; position: absolute; left: var(--ax, 50%); width: 10px; height: 10px; margin-left: -5px; background: #2a1b63; transform: rotate(45deg); border-radius: 2px; }
+.tl-tip.up::after { bottom: -4px; }
+.tl-tip.down::after { top: -4px; }
+
+/* Clip Export: the real merged clip plays above; below it, a player-style strip with one bar for
+   the exported video, in three parts named under it, and a crossfade mark in each join. The
+   playhead keeps the clip's own time: it crosses a join exactly while the two shots blend. */
+.tl-cx { display: flex; flex-direction: column; background: #16141c; }
+.tl-cx .cx-pic { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.tl-cx video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tl-cx .cx-pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(to top, rgba(9, 8, 13, 0.55), transparent); }
+.tl-cx .cx-strip { flex: 0 0 auto; position: relative; padding: 13px max(16px, 3.4cqw) 11px; border-top: 2px solid #2b2734; }
+.tl-cx .cx-row { position: relative; display: flex; align-items: flex-start; }
+.tl-cx .cx-part { flex: 1 1 0; min-width: 0; }
+.tl-cx .cx-trk { display: block; position: relative; height: 6px; border-radius: 3px; background: #2b2734; overflow: hidden; }
+.tl-cx .cx-trk b { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--f, 0) * 100%); border-radius: 3px; background: linear-gradient(90deg, #fcc402, #fb5a35 30%, #fa0aa8 65%, #7a0afa); }
+.tl-cx .cx-part:nth-of-type(2) .cx-trk b { background: linear-gradient(90deg, #fb5a35, #fa0aa8 40%, #7a0afa 80%, #10a8fc); }
+.tl-cx .cx-part:nth-of-type(3) .cx-trk b { background: linear-gradient(90deg, #fa0aa8, #7a0afa 45%, #10a8fc); }
+.tl-cx .cx-name { display: block; margin-top: 8px; font: 600 0.74rem/1.2 var(--display); letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.25s ease; }
+.tl-cx .cx-part.on .cx-name { color: #fff; }
+/* A join: the crossfade glyph, two frames overlapping, one fading into the next. */
+.tl-cx .cx-join { flex: 0 0 clamp(26px, 6.5cqw, 40px); position: relative; z-index: 3; height: 6px; }
+.tl-cx .cx-join i { position: absolute; left: 50%; top: 50%; width: 18px; height: 12px; margin: -6px 0 0 -9px; }
+.tl-cx .cx-join i::before, .tl-cx .cx-join i::after { content: ""; position: absolute; top: 0; width: 11px; height: 12px; border-radius: 2.5px; }
+.tl-cx .cx-join i::before { left: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35)); }
+.tl-cx .cx-join i::after { right: 0; background: linear-gradient(90deg, rgba(250, 10, 168, 0.25), #fa0aa8); box-shadow: 0 0 0 1px rgba(22, 20, 28, 0.6); }
+.tl-cx .cx-join.on i::after { box-shadow: 0 0 0 1px rgba(22, 20, 28, 0.6), 0 0 10px rgba(250, 10, 168, 0.9); }
+/* The playhead: the seek card's knob, small. */
+.tl-cx .cx-ph { position: absolute; z-index: 2; top: 3px; left: var(--x, 0px); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; border: 3px solid #fa1793; box-sizing: border-box; box-shadow: 0 0 8px rgba(250, 23, 147, 0.6); }
+@media (max-width: 860px) { .ix .tl-cx { grid-column: 1 / -1 !important; aspect-ratio: 16 / 10; } }
