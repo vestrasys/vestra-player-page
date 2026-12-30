@@ -11,6 +11,20 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("still");
   const mm = (t) => String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 
+  const comparison = wall.querySelector(".tl-ge7");
+  if (comparison) {
+    const follow = (event) => {
+      const bounds = comparison.getBoundingClientRect();
+      const position = (event.clientX - bounds.left) / bounds.width;
+      comparison.style.setProperty("--pointer-cut", Math.max(0, Math.min(1, position)) * 100 + "%");
+    };
+    const reset = () => comparison.style.removeProperty("--pointer-cut");
+    comparison.addEventListener("pointerdown", follow);
+    comparison.addEventListener("pointermove", follow);
+    comparison.addEventListener("pointerleave", reset);
+    comparison.addEventListener("pointercancel", reset);
+  }
+
   // Seek preview (as I6): the thumbnail follows the pointer anywhere over the card, instantly.
   const seek = wall.querySelector(".tl-still");
   if (seek) {
@@ -79,6 +93,11 @@
       im.addEventListener("blur", () => { if (shown === im) hide(); });
     });
     store.addEventListener("keydown", (e) => { if (e.key === "Escape" && shown) { const im = shown; hide(); im.blur(); } });
+  }
+
+  // Two identical sets let each lane wrap after exactly one set.
+  for (const row of wall.querySelectorAll(".tv-row")) {
+    row.append(...Array.from(row.children, (badge) => badge.cloneNode(true)));
   }
 
   const vids = [...wall.querySelectorAll("video")];

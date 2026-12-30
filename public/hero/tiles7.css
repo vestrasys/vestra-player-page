@@ -44,3 +44,50 @@
 /* The playhead: the seek card's knob, small. */
 .tl-cx .cx-ph { position: absolute; z-index: 2; top: 3px; left: var(--x, 0px); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; border: 3px solid #fa1793; box-sizing: border-box; box-shadow: 0 0 8px rgba(250, 23, 147, 0.6); }
 @media (max-width: 860px) { .ix .tl-cx { grid-column: 1 / -1 !important; aspect-ratio: 16 / 10; } }
+
+/* Live TV follows the wall's shared offscreen and reduced-motion pause. */
+.tl-tv {
+  background: radial-gradient(ellipse at 75% 15%, #483081, #201636 72%, #150f24);
+}
+.tv-wall {
+  position: absolute;
+  inset: 5% 0 36px;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 2.5cqh;
+  mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+}
+.tv-row {
+  display: flex;
+  width: max-content;
+  animation: tv-drift 23s linear infinite;
+  animation-delay: -3s;
+}
+.tv-row:nth-child(even) { animation-direction: reverse; animation-delay: -9s; }
+.tv-row:nth-child(2) { animation-duration: 27s; }
+.tv-row:nth-child(3) { animation-duration: 26s; animation-delay: -13s; }
+.tv-row span {
+  display: grid;
+  place-items: center;
+  width: clamp(29cqw, 30cqh, 45cqw);
+  margin-right: 2.5cqh;
+  border-radius: min(3cqw, 3cqh);
+  background: #fff;
+}
+.tv-row img { width: 79%; height: 70%; min-height: 0; object-fit: contain; }
+.tl-tv .tl-label::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #ff4865;
+  box-shadow: 0 0 9px #ff486588;
+}
+@keyframes tv-drift { to { transform: translateX(-50%); } }
+
+[data-hero-visual] .tl-ge7 { touch-action: pan-y; cursor: ew-resize !important; }
+.tl-ge7 > * { pointer-events: none; }
+.tl-ge7 .on { clip-path: inset(0 0 0 var(--pointer-cut, var(--cut))); }
+.tl-ge7 i { left: var(--pointer-cut, var(--cut)); }
