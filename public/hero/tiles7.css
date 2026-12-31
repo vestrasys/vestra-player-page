@@ -87,7 +87,7 @@
 }
 @keyframes tv-drift { to { transform: translateX(-50%); } }
 
-[data-hero-visual] .tl-ge7 { touch-action: pan-y; cursor: ew-resize !important; }
+[data-hero-visual] .tl-ge7 { touch-action: pan-y; }
 .tl-ge7 > * { pointer-events: none; }
 .tl-ge7 .on { clip-path: inset(0 0 0 var(--pointer-cut, var(--cut))); }
 .tl-ge7 i { left: var(--pointer-cut, var(--cut)); }
